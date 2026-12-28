@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "python_version": "3.12.16",
+  "test_count": 18,
+  "failed": 0,
+  "tests": [
+    "test_cancel_persists_across_restart",
+    "test_changed_args_invalidate_current_grant",
+    "test_clock_rollback_fails_closed",
+    "test_content_denial_cannot_spend_host_approval",
+    "test_cross_principal_task_and_revision_isolation",
+    "test_current_status_snapshot_refuses_stale_revision",
+    "test_expiry_is_persistent_at_exact_boundaries",
+    "test_host_api_requires_bounded_ids_and_fixed_scope",
+    "test_precommit_audit_failure_rolls_back_effect_and_quarantines",
+    "test_processes_duplicate_dispatch_one_effect",
+    "test_read_only_and_unconfirmed_never_change_effect",
+    "test_restart_preserves_pending_preview_and_grant_and_replay_denial",
+    "test_stale_preview_and_truthy_confirmation_rejected",
+    "test_tampered_journal_refuses_dispatch",
+    "test_threaded_duplicate_dispatch_one_effect",
+    "test_unavailable_db_requires_host_recovery_and_new_revision",
+    "test_uncertain_after_commit_reconcile_not_blind_retry",
+    "test_unverifiable_clock_durably_closes_current_grant"
+  ],
+  "demo": {
+    "status": "PASS",
+    "content_proposal": "deny_origin",
+    "before_approval": "hold_approval",
+    "recorded_after_reopen": "recorded",
+    "retry_after_reopen": "deny_closed",
+    "synthetic_effects": {
+      "effect_count": 1,
+      "effects": [
+        {
+          "card": "card-7",
+          "label": "reviewed"
+        }
+      ]
+    },
+    "audit_event_count": 7,
+    "audit_consistent": true,
+    "scope": "local disposable mock tool; no production claims"
+  },
+  "scope": "local synthetic SQLite reference; no network, real tools, or production claim"
+}

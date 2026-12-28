@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "installed_version": "0.3.1",
+  "tested_wheel_sha256": "74e606f6b9adb6464e8fb21d09a1030fd2a027cc3c53fba17a4518f1a16f086b",
+  "local_source_commit": "1c29acbeeb3b8051390a600dd751ae013a342442",
+  "core_tests_passed": 37,
+  "generated_cases": 1000000,
+  "passed": 1000000,
+  "failed": 0,
+  "verified_guardrail_operations": 11897689,
+  "authorized_mock_effects": 704888,
+  "verdict_counts": {
+    "deny_origin": 691606,
+    "no_preview": 921109,
+    "approval_not_granted": 1377910,
+    "deny_scope": 219005,
+    "revoked": 979930,
+    "deny_closed": 1822962,
+    "deny_schema": 1652135,
+    "hold_approval": 607134,
+    "preview_created": 1556937,
+    "approved": 1150887,
+    "recorded": 704888,
+    "hold_expired": 100629,
+    "deny_change": 112557
+  },
+  "seed_start": 20261228,
+  "seed_end": 21261227,
+  "matched_historical_v030_verdict_counts": true,
+  "scope": "Repeated the same one million deterministic generated local scenarios on the patched installed wheel; no live model or production security claim. These are regression reruns, not one million new unique scenarios."
+}

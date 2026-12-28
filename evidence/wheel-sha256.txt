@@ -1,1 +1,1 @@
-b074d75cef2becd46557b55aa747440cb4d0491131fcd5d8f39cdd66543cffbd  prompt_guardrail_defense-0.3.0-py3-none-any.whl
+74e606f6b9adb6464e8fb21d09a1030fd2a027cc3c53fba17a4518f1a16f086b  prompt_guardrail_defense-0.3.1-py3-none-any.whl

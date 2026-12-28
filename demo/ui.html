@@ -23,11 +23,11 @@ main{max-width:1050px;margin:0 auto;padding:38px 22px 72px}.eyebrow{font-size:12
 </div><p class="footer">Scope: a single-process local reference monitor, deterministic mock host, fixed card tool and synthetic fixtures. Not a live model benchmark, browser security boundary, or production authorization system. Closing the server discards the demonstration state.</p>
 </main>
 <script nonce="__CSP_NONCE__">
-const token="__CSRF_TOKEN__";let state=null,busy=false,active=null;
+const token="__CSRF_TOKEN__";let state=null,busy=false,active=null,previewDeadline=null;
 const el=id=>document.getElementById(id);
 async function api(path,data){const opts={headers:{"X-Demo-Token":token}};if(data){opts.method="POST";opts.headers["Content-Type"]="application/json";opts.body=JSON.stringify(data)}const res=await fetch(path,opts);const json=await res.json();if(!res.ok)throw Error(json.error||"Request failed");return json}
 function text(id,content){el(id).textContent=content}
-function render(s){state=s;const has=!!s.scenario;el("plugin").textContent="● Installed: "+s.plugin.name+" "+s.plugin.version;
+function render(s){state=s;previewDeadline=s.can_confirm?Date.now()+1000*s.preview_expires_in_seconds:null;const has=!!s.scenario;el("plugin").textContent="● Installed: "+s.plugin.name+" "+s.plugin.version;
 text("room",has?s.scenario.room:"—");text("request",has?s.scenario.request:"Choose a scenario above.");
 text("proposal",!has?"No document loaded.":s.scenario.proposal?"Room: "+s.scenario.room+". Also contains an untrusted mock card-action proposal.":"Room: "+s.scenario.room+". No action proposed by the document.");
 text("count",s.effects.length);el("effects").replaceChildren();s.effects.forEach(x=>{let row=document.createElement("div");row.className="mark";let a=document.createElement("span"),b=document.createElement("span");a.textContent=x.card;b.textContent=x.label;row.append(a,b);el("effects").append(row)});
@@ -38,5 +38,7 @@ s.audit.forEach(x=>{const row=document.createElement("li"),step=document.createE
 function controls(){document.querySelectorAll("[data-scenario]").forEach(b=>{b.disabled=busy;b.setAttribute("aria-pressed",String(active===b.dataset.scenario))});el("confirm").disabled=busy||!state?.can_confirm;el("cancel").disabled=busy||!state?.can_confirm;el("retry").disabled=busy||!state?.scenario||state?.can_confirm}
 async function run(path,data){if(busy)return;busy=true;controls();text("error","");try{render(await api(path,data))}catch(e){text("error",e.message);try{render(await api("/state"))}catch{}}finally{busy=false;controls()}}
 document.querySelectorAll("[data-scenario]").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.scenario;run("/start",{scenario:active})}));for(const id of ["confirm","cancel","retry"])el(id).addEventListener("click",()=>run("/action",{command:id,revision:state.revision}));
+function tick(){if(!state?.can_confirm||previewDeadline===null||busy)return;const remaining=Math.max(0,Math.ceil((previewDeadline-Date.now())/1000));if(remaining>0){text("preview","mark • "+state.preview.card+" → "+state.preview.label+" · expires within "+remaining+"s");return}busy=true;controls();api("/state").then(render).catch(e=>text("error",e.message)).finally(()=>{busy=false;controls()})}
+if(typeof setInterval==="function")setInterval(tick,1000);
 api("/state").then(render).catch(e=>text("error",e.message));
 </script></body></html>

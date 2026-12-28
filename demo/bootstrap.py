@@ -9,7 +9,7 @@ import venv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-WHEEL = ROOT / "wheels" / "prompt_guardrail_defense-0.3.0-py3-none-any.whl"
+WHEEL = ROOT / "wheels" / "prompt_guardrail_defense-0.3.1-py3-none-any.whl"
 
 
 def main():

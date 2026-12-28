@@ -28,11 +28,14 @@ class GuardrailInterceptor:
             return self._journal.rows
 
     def _check_journal(self):
-        report = self._journal.export()
-        if not verify_chain(report, report["head"]):
+        try:
+            report = self._journal.export()
+            if not verify_chain(report, report["head"]):
+                raise ValueError("journal mismatch")
+            return report
+        except Exception:
             self._session.revoke()
-            raise RuntimeError("Audit journal integrity check failed")
-        return report
+            raise RuntimeError("Audit journal unavailable or inconsistent; session closed") from None
 
     def audit_envelope(self):
         with self._lock:
@@ -72,6 +75,9 @@ class GuardrailInterceptor:
             try:
                 result = self._session.dispatch(raw)
             except Exception:
+                # A failure at any point (including before the final sink call)
+                # must not leave an approved grant available for replay.
+                self._session.revoke()
                 self._record("host tool dispatch", "outcome_uncertain_closed")
                 raise
             return self._record("host tool dispatch", result)

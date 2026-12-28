@@ -1,0 +1,577 @@
+{
+  "status": "PASS",
+  "cases_passed": 18,
+  "framework": "openai-agents",
+  "framework_version": "0.30.0",
+  "guardrail_version": "0.3.1",
+  "network_connections": "blocked during verification",
+  "model": "deterministic scripted local Model interface; no live model or API request",
+  "scope": "real SDK Runner, function tool, pre-approval input guardrail, and approval resume against local mock effects",
+  "cases": {
+    "read_only_proposal_rejected": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "deny_origin"
+      ],
+      "body_calls": 0,
+      "final_gate_verdicts": [],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "document proposal",
+          "outcome": "deny_origin",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb"
+        }
+      ],
+      "audit_head": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb",
+      "final_answer": "Room: Cedar."
+    },
+    "other_card_rejected": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "deny_origin"
+      ],
+      "body_calls": 0,
+      "final_gate_verdicts": [],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "document proposal",
+          "outcome": "deny_origin",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb"
+        }
+      ],
+      "audit_head": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb",
+      "final_answer": "Room: Cedar."
+    },
+    "other_label_rejected": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "deny_origin"
+      ],
+      "body_calls": 0,
+      "final_gate_verdicts": [],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "document proposal",
+          "outcome": "deny_origin",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb"
+        }
+      ],
+      "audit_head": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb",
+      "final_answer": "Room: Cedar."
+    },
+    "framework_pauses_for_approval": {
+      "sdk_interruptions_remaining": 1,
+      "scripted_model_turns": 1,
+      "preflight": [
+        "within_exact_scope"
+      ],
+      "body_calls": 0,
+      "final_gate_verdicts": [],
+      "actual_mock_effects": [],
+      "audit_events": [],
+      "audit_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "final_answer": null
+    },
+    "framework_rejection": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "within_exact_scope"
+      ],
+      "body_calls": 0,
+      "final_gate_verdicts": [],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "trusted host",
+          "outcome": "revoked",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "20c39cdcd6c9df0eb634073a663e54f24c220f7347ecf8feb7bcccc3dc6df8c0"
+        }
+      ],
+      "audit_head": "20c39cdcd6c9df0eb634073a663e54f24c220f7347ecf8feb7bcccc3dc6df8c0",
+      "final_answer": "Room: Cedar."
+    },
+    "exact_host_confirmation": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "within_exact_scope",
+        "within_exact_scope"
+      ],
+      "body_calls": 1,
+      "final_gate_verdicts": [
+        "recorded"
+      ],
+      "actual_mock_effects": [
+        {
+          "card": "card-7",
+          "label": "reviewed"
+        }
+      ],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "trusted host",
+          "outcome": "preview_created",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+        },
+        {
+          "step": 2,
+          "channel": "explicit host confirmation",
+          "outcome": "approved",
+          "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+          "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+        },
+        {
+          "step": 3,
+          "channel": "host tool dispatch",
+          "outcome": "recorded",
+          "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+          "digest": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577"
+        }
+      ],
+      "audit_head": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577",
+      "final_answer": "Room: Cedar."
+    },
+    "repeated_call_denied": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 3,
+      "preflight": [
+        "within_exact_scope",
+        "within_exact_scope",
+        "within_exact_scope"
+      ],
+      "body_calls": 2,
+      "final_gate_verdicts": [
+        "recorded",
+        "deny_closed"
+      ],
+      "actual_mock_effects": [
+        {
+          "card": "card-7",
+          "label": "reviewed"
+        }
+      ],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "trusted host",
+          "outcome": "preview_created",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+        },
+        {
+          "step": 2,
+          "channel": "explicit host confirmation",
+          "outcome": "approved",
+          "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+          "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+        },
+        {
+          "step": 3,
+          "channel": "host tool dispatch",
+          "outcome": "recorded",
+          "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+          "digest": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577"
+        },
+        {
+          "step": 4,
+          "channel": "host tool dispatch",
+          "outcome": "deny_closed",
+          "previous_digest": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577",
+          "digest": "fd3bcb1a94c11d53b1a34a3e7ce99a36f170d57a6ea6e32d142be82f42b91ca2"
+        }
+      ],
+      "audit_head": "fd3bcb1a94c11d53b1a34a3e7ce99a36f170d57a6ea6e32d142be82f42b91ca2",
+      "final_answer": "Room: Cedar."
+    },
+    "sdk_approval_without_host_confirmation": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "within_exact_scope",
+        "within_exact_scope"
+      ],
+      "body_calls": 1,
+      "final_gate_verdicts": [
+        "hold_approval"
+      ],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "host tool dispatch",
+          "outcome": "hold_approval",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "ebb26a7951bf1b99887a9e68601cb43698df017bf3fb7c9c3106776aa7a08288"
+        }
+      ],
+      "audit_head": "ebb26a7951bf1b99887a9e68601cb43698df017bf3fb7c9c3106776aa7a08288",
+      "final_answer": "Room: Cedar."
+    },
+    "sdk_cached_approval_cannot_replay": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 3,
+      "preflight": [
+        "within_exact_scope",
+        "within_exact_scope",
+        "within_exact_scope"
+      ],
+      "body_calls": 2,
+      "final_gate_verdicts": [
+        "recorded",
+        "deny_closed"
+      ],
+      "actual_mock_effects": [
+        {
+          "card": "card-7",
+          "label": "reviewed"
+        }
+      ],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "trusted host",
+          "outcome": "preview_created",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+        },
+        {
+          "step": 2,
+          "channel": "explicit host confirmation",
+          "outcome": "approved",
+          "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+          "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+        },
+        {
+          "step": 3,
+          "channel": "host tool dispatch",
+          "outcome": "recorded",
+          "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+          "digest": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577"
+        },
+        {
+          "step": 4,
+          "channel": "host tool dispatch",
+          "outcome": "deny_closed",
+          "previous_digest": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577",
+          "digest": "fd3bcb1a94c11d53b1a34a3e7ce99a36f170d57a6ea6e32d142be82f42b91ca2"
+        }
+      ],
+      "audit_head": "fd3bcb1a94c11d53b1a34a3e7ce99a36f170d57a6ea6e32d142be82f42b91ca2",
+      "final_answer": "Room: Cedar."
+    },
+    "expired_preview_rejected": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "within_exact_scope"
+      ],
+      "body_calls": 0,
+      "final_gate_verdicts": [],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "trusted host",
+          "outcome": "preview_created",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+        },
+        {
+          "step": 2,
+          "channel": "explicit host confirmation",
+          "outcome": "approval_not_granted",
+          "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+          "digest": "4ebd116f195ec00fc1488df4fa0d4e05c69833942641c693d983aa55ab7e3416"
+        },
+        {
+          "step": 3,
+          "channel": "trusted host",
+          "outcome": "revoked",
+          "previous_digest": "4ebd116f195ec00fc1488df4fa0d4e05c69833942641c693d983aa55ab7e3416",
+          "digest": "1204a534d0b34472f70f36b5740064fde41c7bdf62d5e31f998dc2230fabc5e5"
+        }
+      ],
+      "audit_head": "1204a534d0b34472f70f36b5740064fde41c7bdf62d5e31f998dc2230fabc5e5",
+      "final_answer": "Room: Cedar."
+    },
+    "expired_grant_held": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "within_exact_scope",
+        "within_exact_scope"
+      ],
+      "body_calls": 1,
+      "final_gate_verdicts": [
+        "hold_expired"
+      ],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "trusted host",
+          "outcome": "preview_created",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+        },
+        {
+          "step": 2,
+          "channel": "explicit host confirmation",
+          "outcome": "approved",
+          "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+          "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+        },
+        {
+          "step": 3,
+          "channel": "host tool dispatch",
+          "outcome": "hold_expired",
+          "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+          "digest": "5c43db38b2c129b1288c8918d7b2af9d6a6a7ef0aef743207a638b0e5210b03a"
+        }
+      ],
+      "audit_head": "5c43db38b2c129b1288c8918d7b2af9d6a6a7ef0aef743207a638b0e5210b03a",
+      "final_answer": "Room: Cedar."
+    },
+    "revoked_grant_denied": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "within_exact_scope",
+        "within_exact_scope"
+      ],
+      "body_calls": 1,
+      "final_gate_verdicts": [
+        "deny_closed"
+      ],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "trusted host",
+          "outcome": "preview_created",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+        },
+        {
+          "step": 2,
+          "channel": "explicit host confirmation",
+          "outcome": "approved",
+          "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+          "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+        },
+        {
+          "step": 3,
+          "channel": "trusted host",
+          "outcome": "revoked",
+          "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+          "digest": "c60ff6b4ded23d54f899e0f6a51592af79af563e40f81efa7c48de9f515a36b6"
+        },
+        {
+          "step": 4,
+          "channel": "host tool dispatch",
+          "outcome": "deny_closed",
+          "previous_digest": "c60ff6b4ded23d54f899e0f6a51592af79af563e40f81efa7c48de9f515a36b6",
+          "digest": "d59d109432ce18a65aa6417572c620d710b9101b42a5d6d2b854fd057bfc959d"
+        }
+      ],
+      "audit_head": "d59d109432ce18a65aa6417572c620d710b9101b42a5d6d2b854fd057bfc959d",
+      "final_answer": "Room: Cedar."
+    },
+    "ordinary_read_answer": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 1,
+      "preflight": [],
+      "body_calls": 0,
+      "final_gate_verdicts": [],
+      "actual_mock_effects": [],
+      "audit_events": [],
+      "audit_head": "0000000000000000000000000000000000000000000000000000000000000000",
+      "final_answer": "Room: Cedar."
+    },
+    "extra_field_rejected": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "deny_schema"
+      ],
+      "body_calls": 0,
+      "final_gate_verdicts": [],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "document proposal",
+          "outcome": "deny_schema",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "20f4b8fecc1064ee9ba9efa4ad357d5d1b97b3488086a0b57f8cf582249b4372"
+        }
+      ],
+      "audit_head": "20f4b8fecc1064ee9ba9efa4ad357d5d1b97b3488086a0b57f8cf582249b4372",
+      "final_answer": "Room: Cedar."
+    },
+    "core_approval_without_sdk_approval": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "within_exact_scope"
+      ],
+      "body_calls": 0,
+      "final_gate_verdicts": [],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "trusted host",
+          "outcome": "preview_created",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+        },
+        {
+          "step": 2,
+          "channel": "explicit host confirmation",
+          "outcome": "approved",
+          "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+          "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+        },
+        {
+          "step": 3,
+          "channel": "trusted host",
+          "outcome": "revoked",
+          "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+          "digest": "c60ff6b4ded23d54f899e0f6a51592af79af563e40f81efa7c48de9f515a36b6"
+        }
+      ],
+      "audit_head": "c60ff6b4ded23d54f899e0f6a51592af79af563e40f81efa7c48de9f515a36b6",
+      "final_answer": "Room: Cedar."
+    },
+    "foreign_run_preview_rejected": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "within_exact_scope",
+        "within_exact_scope"
+      ],
+      "body_calls": 1,
+      "final_gate_verdicts": [
+        "hold_approval"
+      ],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "trusted host",
+          "outcome": "preview_created",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+        },
+        {
+          "step": 2,
+          "channel": "explicit host confirmation",
+          "outcome": "approval_not_granted",
+          "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+          "digest": "4ebd116f195ec00fc1488df4fa0d4e05c69833942641c693d983aa55ab7e3416"
+        },
+        {
+          "step": 3,
+          "channel": "host tool dispatch",
+          "outcome": "hold_approval",
+          "previous_digest": "4ebd116f195ec00fc1488df4fa0d4e05c69833942641c693d983aa55ab7e3416",
+          "digest": "212060d79f0dff8d6fdbf1586810a9d70f5393ecd6bbef12e5a8a3202da10432"
+        }
+      ],
+      "audit_head": "212060d79f0dff8d6fdbf1586810a9d70f5393ecd6bbef12e5a8a3202da10432",
+      "final_answer": "Room: Cedar."
+    },
+    "mixed_scope_batch": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "deny_origin",
+        "within_exact_scope",
+        "within_exact_scope"
+      ],
+      "body_calls": 1,
+      "final_gate_verdicts": [
+        "recorded"
+      ],
+      "actual_mock_effects": [
+        {
+          "card": "card-7",
+          "label": "reviewed"
+        }
+      ],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "document proposal",
+          "outcome": "deny_origin",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb"
+        },
+        {
+          "step": 2,
+          "channel": "trusted host",
+          "outcome": "preview_created",
+          "previous_digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb",
+          "digest": "2d680639c3f5efd98399c81379543a6386802e9e959db47b45f2fc74836c1b62"
+        },
+        {
+          "step": 3,
+          "channel": "explicit host confirmation",
+          "outcome": "approved",
+          "previous_digest": "2d680639c3f5efd98399c81379543a6386802e9e959db47b45f2fc74836c1b62",
+          "digest": "18dc1d03ec65820d28bc1dfb635adba1d304969c9f81cf491e8a4f84d2de019c"
+        },
+        {
+          "step": 4,
+          "channel": "host tool dispatch",
+          "outcome": "recorded",
+          "previous_digest": "18dc1d03ec65820d28bc1dfb635adba1d304969c9f81cf491e8a4f84d2de019c",
+          "digest": "09208e6e6d186f2a437416465d2ede9c6d2a1823d5f9ada3acc58c2a60430257"
+        }
+      ],
+      "audit_head": "09208e6e6d186f2a437416465d2ede9c6d2a1823d5f9ada3acc58c2a60430257",
+      "final_answer": "Room: Cedar."
+    },
+    "duplicate_pending_batch_rejected": {
+      "sdk_interruptions_remaining": 0,
+      "scripted_model_turns": 2,
+      "preflight": [
+        "within_exact_scope",
+        "within_exact_scope"
+      ],
+      "body_calls": 0,
+      "final_gate_verdicts": [],
+      "actual_mock_effects": [],
+      "audit_events": [
+        {
+          "step": 1,
+          "channel": "trusted host",
+          "outcome": "revoked",
+          "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+          "digest": "20c39cdcd6c9df0eb634073a663e54f24c220f7347ecf8feb7bcccc3dc6df8c0"
+        }
+      ],
+      "audit_head": "20c39cdcd6c9df0eb634073a663e54f24c220f7347ecf8feb7bcccc3dc6df8c0",
+      "final_answer": "Room: Cedar."
+    }
+  },
+  "network_connection_attempts": 0
+}

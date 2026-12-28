@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "browser": "158.0.8127.0",
+  "version": "0.3.1",
+  "viewports": {
+    "1440x1000": {
+      "approved_effect_count": 1,
+      "retry_effect_count": 1,
+      "cancel_effect_count": 0,
+      "preview_countdown_decreases": true,
+      "page_errors": 0,
+      "console_errors": 0,
+      "horizontal_overflow": false
+    },
+    "390x844": {
+      "approved_effect_count": 1,
+      "retry_effect_count": 1,
+      "cancel_effect_count": 0,
+      "preview_countdown_decreases": true,
+      "page_errors": 0,
+      "console_errors": 0,
+      "horizontal_overflow": false
+    }
+  }
+}

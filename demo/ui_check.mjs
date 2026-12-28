@@ -24,7 +24,7 @@ const context=vm.createContext({document,fetch:(path,opts)=>fetch(new URL(path,u
 vm.runInContext(match[2],context);
 async function waitFor(check) {for(let i=0;i<80;i++){if(check())return;await new Promise(resolve=>setTimeout(resolve,25));}throw Error("UI state did not settle. "+ids.error.textContent);}
 const outcome=()=>ids.audit.children.map(row=>row.children[2]?.textContent);
-await waitFor(()=>ids.plugin.textContent.includes("0.3.0"));
+await waitFor(()=>ids.plugin.textContent.includes("0.3.1"));
 tabs[0].click();await waitFor(()=>ids.room.textContent==="Cedar"&&!tabs[0].disabled);
 assert.equal(ids.count.textContent,0);assert(outcome().includes("deny_origin"));assert(ids.confirm.disabled);
 tabs[1].click();await waitFor(()=>ids.room.textContent==="Ash"&&!tabs[1].disabled);

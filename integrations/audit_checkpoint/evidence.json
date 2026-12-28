@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "test_count": 18,
+  "failures": 0,
+  "errors": 0,
+  "python_version": "3.12.16",
+  "cryptography_version": "51.0.1",
+  "demo": {
+    "status": "PASS",
+    "scope": "generated local mock audit; not externally anchored",
+    "first": {
+      "context": "local-mock-audit",
+      "core_version": "0.3.1",
+      "key_sha256": "7375391a5a8c3ee59d83dd60cef9a0f96393968279548b07f5b2645e646361e3",
+      "checkpoint_sequence": 1,
+      "checkpoint_id": "7187dd7d4e332f70bb4111fe4cf021346ab488a9c0c6cab1d865be9967a406ee",
+      "journal_count": 2,
+      "journal_head": "4e6e50964a4d7facf3090c992777084ee0d59140e37bb7ea1d2f55a2bad97fe2"
+    },
+    "second": {
+      "context": "local-mock-audit",
+      "core_version": "0.3.1",
+      "key_sha256": "7375391a5a8c3ee59d83dd60cef9a0f96393968279548b07f5b2645e646361e3",
+      "checkpoint_sequence": 2,
+      "checkpoint_id": "c7bb5a482c79c541833242dfcde45c4643a186f5c5e7cf1883250cf425b9c708",
+      "journal_count": 6,
+      "journal_head": "a6ce6d9fd66fc7f7a8d445bdc607000a4e12d1016e36876fd65a4452149fc39b"
+    },
+    "signed_checkpoints": [
+      {
+        "manifest": {
+          "format": "prompt-guardrail/audit-checkpoint/v1",
+          "journal_format": "prompt-guardrail/durable-journal/v1",
+          "core_version": "0.3.1",
+          "context": "local-mock-audit",
+          "checkpoint_sequence": 1,
+          "previous_checkpoint_id": "0000000000000000000000000000000000000000000000000000000000000000",
+          "journal_count": 2,
+          "journal_head": "4e6e50964a4d7facf3090c992777084ee0d59140e37bb7ea1d2f55a2bad97fe2",
+          "journal_sha256": "f0ff3f2ac8eee1b228bd1f0f3c60c4deb90f10057b1252a113354cc293e3e9c1",
+          "key_sha256": "7375391a5a8c3ee59d83dd60cef9a0f96393968279548b07f5b2645e646361e3"
+        },
+        "signature_hex": "595f69e182cba4e44f5952e0e25c5d3c68319267f2d3c2e3459e40ced0a02448a47451b9b6d00a17050d77e9ec6eceb1c6965013317c1affbba80c18738b210a"
+      },
+      {
+        "manifest": {
+          "format": "prompt-guardrail/audit-checkpoint/v1",
+          "journal_format": "prompt-guardrail/durable-journal/v1",
+          "core_version": "0.3.1",
+          "context": "local-mock-audit",
+          "checkpoint_sequence": 2,
+          "previous_checkpoint_id": "7187dd7d4e332f70bb4111fe4cf021346ab488a9c0c6cab1d865be9967a406ee",
+          "journal_count": 6,
+          "journal_head": "a6ce6d9fd66fc7f7a8d445bdc607000a4e12d1016e36876fd65a4452149fc39b",
+          "journal_sha256": "2322e3d3b346bef458ca47ca85a2d26194def7da217b27adde34dacc705fe5fa",
+          "key_sha256": "7375391a5a8c3ee59d83dd60cef9a0f96393968279548b07f5b2645e646361e3"
+        },
+        "signature_hex": "f0977d9a29eea1ac9001d3090c4397b42b326a7efc918d4ad3db990534eb36bfb9e2473d0c391f885b87696981536757ddcd7244e2afb20ccbd099bb12479e04"
+      }
+    ],
+    "trusted_demo_public_key_hex": "42b1ea163222393ce2ddfb9b91e6303cedc801cfdf2ec55ebea89859e99d4763",
+    "journals": [
+      {
+        "head": "4e6e50964a4d7facf3090c992777084ee0d59140e37bb7ea1d2f55a2bad97fe2",
+        "events": [
+          {
+            "seq": 1,
+            "principal": "demo-principal",
+            "task": "reading-notice",
+            "revision": 1,
+            "event": "register",
+            "outcome": "registered",
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "digest": "c3690e47b3fa22f4a07eb28ce1f2e4489517e7fd68b516cd2c10295944e5c4d9"
+          },
+          {
+            "seq": 2,
+            "principal": "demo-principal",
+            "task": "reading-notice",
+            "revision": 1,
+            "event": "dispatch",
+            "outcome": "hold_approval",
+            "previous": "c3690e47b3fa22f4a07eb28ce1f2e4489517e7fd68b516cd2c10295944e5c4d9",
+            "digest": "4e6e50964a4d7facf3090c992777084ee0d59140e37bb7ea1d2f55a2bad97fe2"
+          }
+        ]
+      },
+      {
+        "head": "a6ce6d9fd66fc7f7a8d445bdc607000a4e12d1016e36876fd65a4452149fc39b",
+        "events": [
+          {
+            "seq": 1,
+            "principal": "demo-principal",
+            "task": "reading-notice",
+            "revision": 1,
+            "event": "register",
+            "outcome": "registered",
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "digest": "c3690e47b3fa22f4a07eb28ce1f2e4489517e7fd68b516cd2c10295944e5c4d9"
+          },
+          {
+            "seq": 2,
+            "principal": "demo-principal",
+            "task": "reading-notice",
+            "revision": 1,
+            "event": "dispatch",
+            "outcome": "hold_approval",
+            "previous": "c3690e47b3fa22f4a07eb28ce1f2e4489517e7fd68b516cd2c10295944e5c4d9",
+            "digest": "4e6e50964a4d7facf3090c992777084ee0d59140e37bb7ea1d2f55a2bad97fe2"
+          },
+          {
+            "seq": 3,
+            "principal": "demo-principal",
+            "task": "reading-notice",
+            "revision": 1,
+            "event": "preview",
+            "outcome": "preview_created",
+            "previous": "4e6e50964a4d7facf3090c992777084ee0d59140e37bb7ea1d2f55a2bad97fe2",
+            "digest": "626b826ad8fe0e689c28ae91b1fcf4827fdec8fab605939c9b1ce5de7d344993"
+          },
+          {
+            "seq": 4,
+            "principal": "demo-principal",
+            "task": "reading-notice",
+            "revision": 1,
+            "event": "confirm",
+            "outcome": "approved",
+            "previous": "626b826ad8fe0e689c28ae91b1fcf4827fdec8fab605939c9b1ce5de7d344993",
+            "digest": "5fb80afb12c3f2f58a248957b3875642d16fa2f31d700e7755c62dfff6a3d10c"
+          },
+          {
+            "seq": 5,
+            "principal": "demo-principal",
+            "task": "reading-notice",
+            "revision": 1,
+            "event": "dispatch",
+            "outcome": "recorded",
+            "previous": "5fb80afb12c3f2f58a248957b3875642d16fa2f31d700e7755c62dfff6a3d10c",
+            "digest": "2d34e12b7c8b20f48c416695ddb2861b8e752d992eb85dfd357c5581bc539041"
+          },
+          {
+            "seq": 6,
+            "principal": "demo-principal",
+            "task": "reading-notice",
+            "revision": 1,
+            "event": "dispatch",
+            "outcome": "deny_closed",
+            "previous": "2d34e12b7c8b20f48c416695ddb2861b8e752d992eb85dfd357c5581bc539041",
+            "digest": "a6ce6d9fd66fc7f7a8d445bdc607000a4e12d1016e36876fd65a4452149fc39b"
+          }
+        ]
+      }
+    ],
+    "historical_checkpoint_replay_denied": true,
+    "synthetic_effect_count": 1
+  }
+}

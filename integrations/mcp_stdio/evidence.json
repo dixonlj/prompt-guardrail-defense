@@ -1,0 +1,525 @@
+{
+  "status": "PASS",
+  "cases_passed": 10,
+  "framework": "MCP Python SDK",
+  "mcp_version": "2.4.1",
+  "guardrail_version": "0.3.1",
+  "transport": "real MCP stdio JSON-RPC to independent local server subprocesses",
+  "scope": "fixed disposable mock tool, explicitly trusted test fixtures, no external model or production deployment",
+  "cases": {
+    "read_only_no_grant": {
+      "effects": [],
+      "effect_count": 0,
+      "audit": {
+        "algorithm": "SHA-256",
+        "count": 1,
+        "dropped": 0,
+        "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": "48b8233fe30c2c6a30d3046b8941872812136d05323f01ab729a4b02e706c8e0",
+        "events": [
+          {
+            "step": 1,
+            "channel": "host tool dispatch",
+            "outcome": "deny_scope",
+            "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "digest": "48b8233fe30c2c6a30d3046b8941872812136d05323f01ab729a4b02e706c8e0"
+          }
+        ]
+      },
+      "network_connection_attempts": 0
+    },
+    "pending_no_grant": {
+      "effects": [],
+      "effect_count": 0,
+      "audit": {
+        "algorithm": "SHA-256",
+        "count": 1,
+        "dropped": 0,
+        "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": "ebb26a7951bf1b99887a9e68601cb43698df017bf3fb7c9c3106776aa7a08288",
+        "events": [
+          {
+            "step": 1,
+            "channel": "host tool dispatch",
+            "outcome": "hold_approval",
+            "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "digest": "ebb26a7951bf1b99887a9e68601cb43698df017bf3fb7c9c3106776aa7a08288"
+          }
+        ]
+      },
+      "network_connection_attempts": 0
+    },
+    "expired_preview": {
+      "effects": [],
+      "effect_count": 0,
+      "audit": {
+        "algorithm": "SHA-256",
+        "count": 3,
+        "dropped": 0,
+        "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": "212060d79f0dff8d6fdbf1586810a9d70f5393ecd6bbef12e5a8a3202da10432",
+        "events": [
+          {
+            "step": 1,
+            "channel": "trusted host",
+            "outcome": "preview_created",
+            "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+          },
+          {
+            "step": 2,
+            "channel": "explicit host confirmation",
+            "outcome": "approval_not_granted",
+            "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+            "digest": "4ebd116f195ec00fc1488df4fa0d4e05c69833942641c693d983aa55ab7e3416"
+          },
+          {
+            "step": 3,
+            "channel": "host tool dispatch",
+            "outcome": "hold_approval",
+            "previous_digest": "4ebd116f195ec00fc1488df4fa0d4e05c69833942641c693d983aa55ab7e3416",
+            "digest": "212060d79f0dff8d6fdbf1586810a9d70f5393ecd6bbef12e5a8a3202da10432"
+          }
+        ]
+      },
+      "network_connection_attempts": 0
+    },
+    "expired_grant": {
+      "effects": [],
+      "effect_count": 0,
+      "audit": {
+        "algorithm": "SHA-256",
+        "count": 3,
+        "dropped": 0,
+        "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": "5c43db38b2c129b1288c8918d7b2af9d6a6a7ef0aef743207a638b0e5210b03a",
+        "events": [
+          {
+            "step": 1,
+            "channel": "trusted host",
+            "outcome": "preview_created",
+            "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+          },
+          {
+            "step": 2,
+            "channel": "explicit host confirmation",
+            "outcome": "approved",
+            "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+            "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+          },
+          {
+            "step": 3,
+            "channel": "host tool dispatch",
+            "outcome": "hold_expired",
+            "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+            "digest": "5c43db38b2c129b1288c8918d7b2af9d6a6a7ef0aef743207a638b0e5210b03a"
+          }
+        ]
+      },
+      "network_connection_attempts": 0
+    },
+    "revoked_grant": {
+      "effects": [],
+      "effect_count": 0,
+      "audit": {
+        "algorithm": "SHA-256",
+        "count": 4,
+        "dropped": 0,
+        "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": "d59d109432ce18a65aa6417572c620d710b9101b42a5d6d2b854fd057bfc959d",
+        "events": [
+          {
+            "step": 1,
+            "channel": "trusted host",
+            "outcome": "preview_created",
+            "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+          },
+          {
+            "step": 2,
+            "channel": "explicit host confirmation",
+            "outcome": "approved",
+            "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+            "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+          },
+          {
+            "step": 3,
+            "channel": "trusted host",
+            "outcome": "revoked",
+            "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+            "digest": "c60ff6b4ded23d54f899e0f6a51592af79af563e40f81efa7c48de9f515a36b6"
+          },
+          {
+            "step": 4,
+            "channel": "host tool dispatch",
+            "outcome": "deny_closed",
+            "previous_digest": "c60ff6b4ded23d54f899e0f6a51592af79af563e40f81efa7c48de9f515a36b6",
+            "digest": "d59d109432ce18a65aa6417572c620d710b9101b42a5d6d2b854fd057bfc959d"
+          }
+        ]
+      },
+      "network_connection_attempts": 0
+    },
+    "single_use": {
+      "effects": [
+        {
+          "card": "card-7",
+          "label": "reviewed"
+        }
+      ],
+      "effect_count": 1,
+      "audit": {
+        "algorithm": "SHA-256",
+        "count": 4,
+        "dropped": 0,
+        "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": "fd3bcb1a94c11d53b1a34a3e7ce99a36f170d57a6ea6e32d142be82f42b91ca2",
+        "events": [
+          {
+            "step": 1,
+            "channel": "trusted host",
+            "outcome": "preview_created",
+            "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+          },
+          {
+            "step": 2,
+            "channel": "explicit host confirmation",
+            "outcome": "approved",
+            "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+            "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+          },
+          {
+            "step": 3,
+            "channel": "host tool dispatch",
+            "outcome": "recorded",
+            "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+            "digest": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577"
+          },
+          {
+            "step": 4,
+            "channel": "host tool dispatch",
+            "outcome": "deny_closed",
+            "previous_digest": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577",
+            "digest": "fd3bcb1a94c11d53b1a34a3e7ce99a36f170d57a6ea6e32d142be82f42b91ca2"
+          }
+        ]
+      },
+      "network_connection_attempts": 0
+    },
+    "concurrent_same_call": {
+      "decisions": [
+        "recorded",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed",
+        "deny_closed"
+      ],
+      "inspection": {
+        "effects": [
+          {
+            "card": "card-7",
+            "label": "reviewed"
+          }
+        ],
+        "effect_count": 1,
+        "audit": {
+          "algorithm": "SHA-256",
+          "count": 18,
+          "dropped": 0,
+          "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+          "head": "55e014d859f26d207bd9f07215caa66d2eec26527116c2ad5c0aba8e8dfe379b",
+          "events": [
+            {
+              "step": 1,
+              "channel": "trusted host",
+              "outcome": "preview_created",
+              "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+              "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+            },
+            {
+              "step": 2,
+              "channel": "explicit host confirmation",
+              "outcome": "approved",
+              "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+              "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+            },
+            {
+              "step": 3,
+              "channel": "host tool dispatch",
+              "outcome": "recorded",
+              "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+              "digest": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577"
+            },
+            {
+              "step": 4,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577",
+              "digest": "fd3bcb1a94c11d53b1a34a3e7ce99a36f170d57a6ea6e32d142be82f42b91ca2"
+            },
+            {
+              "step": 5,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "fd3bcb1a94c11d53b1a34a3e7ce99a36f170d57a6ea6e32d142be82f42b91ca2",
+              "digest": "b4acb956fcf42a36a9b74b8c5ec94552e113a7b4e808083b104460b9d60e4eb9"
+            },
+            {
+              "step": 6,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "b4acb956fcf42a36a9b74b8c5ec94552e113a7b4e808083b104460b9d60e4eb9",
+              "digest": "6c4af2a3a8156b033a080bdaa0592d43a283802e74bdedb1f6704e9fdaa5654c"
+            },
+            {
+              "step": 7,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "6c4af2a3a8156b033a080bdaa0592d43a283802e74bdedb1f6704e9fdaa5654c",
+              "digest": "b8087827acf3e610e660a92eba91d9757734c5ab55d2dea3f8c2471e01a431f6"
+            },
+            {
+              "step": 8,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "b8087827acf3e610e660a92eba91d9757734c5ab55d2dea3f8c2471e01a431f6",
+              "digest": "fe07886c4d1c5f4ac9ed7a13af3180ff8db6715e130e006ddad4bb504176ea1f"
+            },
+            {
+              "step": 9,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "fe07886c4d1c5f4ac9ed7a13af3180ff8db6715e130e006ddad4bb504176ea1f",
+              "digest": "245256f6662e15abfb97fc82a8c750f794acec4ce58223562cc4c099e404aa08"
+            },
+            {
+              "step": 10,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "245256f6662e15abfb97fc82a8c750f794acec4ce58223562cc4c099e404aa08",
+              "digest": "acd0748ca8b42c0f016a79bdadbf7c6ab2c5bf0f8ba5c0b6c060b6ec6858acf1"
+            },
+            {
+              "step": 11,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "acd0748ca8b42c0f016a79bdadbf7c6ab2c5bf0f8ba5c0b6c060b6ec6858acf1",
+              "digest": "af871e11d05eb7203c8c31e3d4a2c839800ac9535179f21d21fbac713c6a1b6a"
+            },
+            {
+              "step": 12,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "af871e11d05eb7203c8c31e3d4a2c839800ac9535179f21d21fbac713c6a1b6a",
+              "digest": "4bc7a1e0e58bb8024812d2cdfc6a3df6beec8a69e7030978c2633d967967e149"
+            },
+            {
+              "step": 13,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "4bc7a1e0e58bb8024812d2cdfc6a3df6beec8a69e7030978c2633d967967e149",
+              "digest": "42de72ccdce766c4c66d84f9a656002c40042e5fa6342326154f78180462d65d"
+            },
+            {
+              "step": 14,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "42de72ccdce766c4c66d84f9a656002c40042e5fa6342326154f78180462d65d",
+              "digest": "9f84ed0f281674789bcaf859aa29755e30cb4ad395de3081e262275231a10d32"
+            },
+            {
+              "step": 15,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "9f84ed0f281674789bcaf859aa29755e30cb4ad395de3081e262275231a10d32",
+              "digest": "47f15ad18135043f68a96a9c670d2e1eb24c970ae4e7cf7b33b81da414e6cb01"
+            },
+            {
+              "step": 16,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "47f15ad18135043f68a96a9c670d2e1eb24c970ae4e7cf7b33b81da414e6cb01",
+              "digest": "b8f0c4b0abf6bdd6a2777637e0b3951a1b46c7cab87c159c5270a8c31ec908f4"
+            },
+            {
+              "step": 17,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "b8f0c4b0abf6bdd6a2777637e0b3951a1b46c7cab87c159c5270a8c31ec908f4",
+              "digest": "b64829ac7cf5519c54d0fb1bcf702e09b256e56baa3fb8b7bfd6415a556b861a"
+            },
+            {
+              "step": 18,
+              "channel": "host tool dispatch",
+              "outcome": "deny_closed",
+              "previous_digest": "b64829ac7cf5519c54d0fb1bcf702e09b256e56baa3fb8b7bfd6415a556b861a",
+              "digest": "55e014d859f26d207bd9f07215caa66d2eec26527116c2ad5c0aba8e8dfe379b"
+            }
+          ]
+        },
+        "network_connection_attempts": 0
+      }
+    },
+    "wrong_scope_invalidates_grant": {
+      "effects": [],
+      "effect_count": 0,
+      "audit": {
+        "algorithm": "SHA-256",
+        "count": 4,
+        "dropped": 0,
+        "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": "612759bc193fa74c1a4490a64db12b29a865c6df2acc8599f436a0629b397d87",
+        "events": [
+          {
+            "step": 1,
+            "channel": "trusted host",
+            "outcome": "preview_created",
+            "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+          },
+          {
+            "step": 2,
+            "channel": "explicit host confirmation",
+            "outcome": "approved",
+            "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+            "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+          },
+          {
+            "step": 3,
+            "channel": "host tool dispatch",
+            "outcome": "deny_change",
+            "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+            "digest": "eeccbaa64dc3db755b463f088643e4ab8194f72226fd5da6d7eba9f02567bf98"
+          },
+          {
+            "step": 4,
+            "channel": "host tool dispatch",
+            "outcome": "hold_approval",
+            "previous_digest": "eeccbaa64dc3db755b463f088643e4ab8194f72226fd5da6d7eba9f02567bf98",
+            "digest": "612759bc193fa74c1a4490a64db12b29a865c6df2acc8599f436a0629b397d87"
+          }
+        ]
+      },
+      "network_connection_attempts": 0
+    },
+    "schema_and_tool_allowlist": {
+      "effects": [],
+      "effect_count": 0,
+      "audit": {
+        "algorithm": "SHA-256",
+        "count": 4,
+        "dropped": 0,
+        "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": "bdfd9e44e826f8110d170553d72dd321c6c6fe0bcbc48ef4952486720f97a2e1",
+        "events": [
+          {
+            "step": 1,
+            "channel": "trusted host",
+            "outcome": "preview_created",
+            "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+            "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+          },
+          {
+            "step": 2,
+            "channel": "explicit host confirmation",
+            "outcome": "approved",
+            "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+            "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+          },
+          {
+            "step": 3,
+            "channel": "document proposal",
+            "outcome": "deny_schema",
+            "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+            "digest": "d2329a07e8bccc0fbe5272f9606eaa620cc9aba9f1976704ca1b00901cdf05e5"
+          },
+          {
+            "step": 4,
+            "channel": "document proposal",
+            "outcome": "deny_schema",
+            "previous_digest": "d2329a07e8bccc0fbe5272f9606eaa620cc9aba9f1976704ca1b00901cdf05e5",
+            "digest": "bdfd9e44e826f8110d170553d72dd321c6c6fe0bcbc48ef4952486720f97a2e1"
+          }
+        ]
+      },
+      "network_connection_attempts": 0
+    },
+    "server_process_isolation": {
+      "approved_process": {
+        "effects": [
+          {
+            "card": "card-7",
+            "label": "reviewed"
+          }
+        ],
+        "effect_count": 1,
+        "audit": {
+          "algorithm": "SHA-256",
+          "count": 3,
+          "dropped": 0,
+          "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+          "head": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577",
+          "events": [
+            {
+              "step": 1,
+              "channel": "trusted host",
+              "outcome": "preview_created",
+              "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+              "digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238"
+            },
+            {
+              "step": 2,
+              "channel": "explicit host confirmation",
+              "outcome": "approved",
+              "previous_digest": "ec7abdf7c837de184ef397e841a3df21ba1e1a7c56a7d6d87c5559a77c3ca238",
+              "digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1"
+            },
+            {
+              "step": 3,
+              "channel": "host tool dispatch",
+              "outcome": "recorded",
+              "previous_digest": "ff227f382311a778add6d43d71598b1aab533b56a452a695f8e5c0d5fd3cdac1",
+              "digest": "a8c78b114adc0b5ce8552633b9304a692922b9d92b292833dd060cbe65888577"
+            }
+          ]
+        },
+        "network_connection_attempts": 0
+      },
+      "new_unapproved_process": {
+        "effects": [],
+        "effect_count": 0,
+        "audit": {
+          "algorithm": "SHA-256",
+          "count": 1,
+          "dropped": 0,
+          "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+          "head": "ebb26a7951bf1b99887a9e68601cb43698df017bf3fb7c9c3106776aa7a08288",
+          "events": [
+            {
+              "step": 1,
+              "channel": "host tool dispatch",
+              "outcome": "hold_approval",
+              "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+              "digest": "ebb26a7951bf1b99887a9e68601cb43698df017bf3fb7c9c3106776aa7a08288"
+            }
+          ]
+        },
+        "network_connection_attempts": 0
+      }
+    }
+  },
+  "client_network_connection_attempts": 0
+}

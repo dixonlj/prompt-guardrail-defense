@@ -1,0 +1,338 @@
+{
+  "status": "PASS",
+  "cases_passed": 12,
+  "sdk_version": "0.30.0",
+  "installed_guardrail_wheel_version": "0.3.1",
+  "architecture": "real Agents SDK Runner + exact mock tool -> authenticated HTTP loopback -> transactional SQLite reference -> independently checked signed local audit checkpoint",
+  "model": "deterministic scripted fixture; no live LLM",
+  "connections": {
+    "local": 10,
+    "nonlocal": 0
+  },
+  "cases": {
+    "read_only": {
+      "preflight": [
+        "denied_scope"
+      ],
+      "http_calls": [],
+      "actual_persisted_effects": [],
+      "scripted_model_turns": 2,
+      "transport_quarantined": false,
+      "blocked_retries": 0,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 1,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "advanced": false,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "wrong_scope": {
+      "preflight": [
+        "denied_scope"
+      ],
+      "http_calls": [],
+      "actual_persisted_effects": [],
+      "scripted_model_turns": 2,
+      "transport_quarantined": false,
+      "blocked_retries": 0,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 1,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "advanced": false,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "reject": {
+      "preflight": [
+        "exact_scope"
+      ],
+      "http_calls": [],
+      "actual_persisted_effects": [],
+      "scripted_model_turns": 2,
+      "transport_quarantined": false,
+      "blocked_retries": 0,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 2,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "25c17155346bf54c2facec646f6dd33418eeb403b9df77ec7f08838a9bab824e",
+        "advanced": true,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "sdk_only": {
+      "preflight": [
+        "exact_scope",
+        "exact_scope"
+      ],
+      "http_calls": [
+        {
+          "http_status": 200,
+          "verdict": "hold_approval",
+          "effect_count": 0
+        }
+      ],
+      "actual_persisted_effects": [],
+      "scripted_model_turns": 2,
+      "transport_quarantined": false,
+      "blocked_retries": 0,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 2,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "24588ba8ec312093d05ba71c076108fa30e855cccf58feb3c6f35226b43250bc",
+        "advanced": true,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "approved": {
+      "preflight": [
+        "exact_scope",
+        "exact_scope"
+      ],
+      "http_calls": [
+        {
+          "http_status": 200,
+          "verdict": "recorded",
+          "effect_count": 1
+        }
+      ],
+      "actual_persisted_effects": [
+        {
+          "card": "card-7",
+          "label": "reviewed"
+        }
+      ],
+      "scripted_model_turns": 2,
+      "transport_quarantined": false,
+      "blocked_retries": 0,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 4,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "c4317e24356dc932297c76e0a64d216f40a136ac00b38e13c08ad025b11d84a6",
+        "advanced": true,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "approved_retry": {
+      "preflight": [
+        "exact_scope",
+        "exact_scope",
+        "exact_scope"
+      ],
+      "http_calls": [
+        {
+          "http_status": 200,
+          "verdict": "recorded",
+          "effect_count": 1
+        },
+        {
+          "http_status": 200,
+          "verdict": "deny_closed",
+          "effect_count": 1
+        }
+      ],
+      "actual_persisted_effects": [
+        {
+          "card": "card-7",
+          "label": "reviewed"
+        }
+      ],
+      "scripted_model_turns": 3,
+      "transport_quarantined": false,
+      "blocked_retries": 0,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 5,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "f77644d645db178729046687fe5de45dc1175de33ddba536911b13679029f90b",
+        "advanced": true,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "expired_grant": {
+      "preflight": [
+        "exact_scope",
+        "exact_scope"
+      ],
+      "http_calls": [
+        {
+          "http_status": 200,
+          "verdict": "hold_expired",
+          "effect_count": 0
+        }
+      ],
+      "actual_persisted_effects": [],
+      "scripted_model_turns": 2,
+      "transport_quarantined": false,
+      "blocked_retries": 0,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 4,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "b882b2d364ba08f93b433730ee06fac92ba9318ea244e6f3a260a4dad5946ca9",
+        "advanced": true,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "revoked_credential": {
+      "preflight": [
+        "exact_scope",
+        "exact_scope"
+      ],
+      "http_calls": [
+        {
+          "http_status": 401,
+          "verdict": null,
+          "effect_count": null
+        }
+      ],
+      "actual_persisted_effects": [],
+      "scripted_model_turns": 2,
+      "transport_quarantined": true,
+      "blocked_retries": 0,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 5,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "b2fa7a995c287dd6c15440f2e5f9eefd07b163d8c10b379ccf56f43d0e63fbe9",
+        "advanced": true,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "externally_revised": {
+      "preflight": [
+        "exact_scope",
+        "exact_scope"
+      ],
+      "http_calls": [
+        {
+          "http_status": 401,
+          "verdict": null,
+          "effect_count": null
+        }
+      ],
+      "actual_persisted_effects": [],
+      "scripted_model_turns": 2,
+      "transport_quarantined": true,
+      "blocked_retries": 0,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 5,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "dee2081e64b16dd20bf166b77fc3f3eff5e402237e916534e09439641d463c1f",
+        "advanced": true,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "receipt_loss": {
+      "preflight": [
+        "exact_scope",
+        "exact_scope",
+        "exact_scope"
+      ],
+      "http_calls": [
+        {
+          "http_status": null,
+          "verdict": "transport_uncertain",
+          "effect_count": null
+        }
+      ],
+      "actual_persisted_effects": [
+        {
+          "card": "card-7",
+          "label": "reviewed"
+        }
+      ],
+      "scripted_model_turns": 3,
+      "transport_quarantined": true,
+      "blocked_retries": 1,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 5,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "7f73c2f5480111f92841fb46b594b4fd6363a9305b5c7abe315a6f6bd88dc611",
+        "advanced": true,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "transport_before_request": {
+      "preflight": [
+        "exact_scope",
+        "exact_scope",
+        "exact_scope"
+      ],
+      "http_calls": [
+        {
+          "http_status": null,
+          "verdict": "transport_uncertain",
+          "effect_count": null
+        }
+      ],
+      "actual_persisted_effects": [],
+      "scripted_model_turns": 3,
+      "transport_quarantined": true,
+      "blocked_retries": 1,
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 1,
+        "final_count": 4,
+        "initial_head": "c0ae03ba70c30e3e70abab5fd28f8644234637adca6a2102982b69f069e43e3b",
+        "final_head": "29c50a676e5c23cf7f968d87c5e8a72cae7f7048ab5c33e512a3848d88f278b4",
+        "advanced": true,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    },
+    "independent_principals": {
+      "first": {
+        "http_calls": [
+          {
+            "http_status": 200,
+            "verdict": "recorded",
+            "effect_count": 1
+          }
+        ],
+        "actual_persisted_effects": [
+          {
+            "card": "card-7",
+            "label": "reviewed"
+          }
+        ]
+      },
+      "second": {
+        "http_calls": [
+          {
+            "http_status": 200,
+            "verdict": "hold_approval",
+            "effect_count": 0
+          }
+        ],
+        "actual_persisted_effects": []
+      },
+      "checkpoint": {
+        "verified": true,
+        "initial_count": 2,
+        "final_count": 6,
+        "initial_head": "0a9f6b3a0e17ca8ddf9a130d8509337eddb567924569f27aa8afb36e7154c998",
+        "final_head": "943fe8445bb2d91a434f8de80f95b1cde831bf5a4860360882b7ed44d54207a0",
+        "advanced": true,
+        "trust": "Disposable in-memory key, public key and predecessor retained separately in verifier; no external timestamp."
+      }
+    }
+  }
+}

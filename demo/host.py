@@ -17,7 +17,7 @@ from pathlib import Path
 
 GROUP = "prompt_guardrail.interceptors"
 EXPECTED_PACKAGE = "prompt-guardrail-defense"
-EXPECTED_VERSION = "0.3.0"
+EXPECTED_VERSION = "0.3.1"
 MAX_REQUEST_BYTES = 1024
 PREVIEW_TTL_SECONDS = 120
 CALL = {"tool": "mark", "card": "card-7", "label": "reviewed"}
@@ -90,6 +90,13 @@ class DemoHost:
             self.preview_deadline = self.clock()+PREVIEW_TTL_SECONDS if self.can_confirm else None
         return self.state()
 
+    def expire_pending_preview(self):
+        if self.can_confirm and self.preview_deadline is not None and not self.clock()<self.preview_deadline:
+            self.interceptor.revoke()
+            self.preview=self.preview_deadline=None
+            self.can_confirm=False
+            self.last_outcome="revoked"
+
     def action(self, command, revision):
         if type(revision) is not int or revision != self.revision:
             raise ValueError("This preview is stale. Start a new scenario.")
@@ -112,7 +119,10 @@ class DemoHost:
             self.preview_deadline = None
             self.can_confirm = False
             self.last_outcome = "revoked"
-        elif command == "retry" and not self.can_confirm:
+        elif command == "retry":
+            self.expire_pending_preview()
+            if self.can_confirm:
+                raise ValueError("Action is unavailable.")
             # Try only the exact fixed mock host action. The closed or
             # out-of-scope session must refuse it; no new grant is created.
             self.last_outcome = self.interceptor.dispatch(dict(CALL))
@@ -121,6 +131,8 @@ class DemoHost:
         return self.state()
 
     def state(self):
+        if self.interceptor:
+            self.expire_pending_preview()
         chain = self.interceptor.audit_envelope() if self.interceptor else None
         audit = chain.pop("events") if chain else []
         return {"plugin": self.plugin, "revision": self.revision,

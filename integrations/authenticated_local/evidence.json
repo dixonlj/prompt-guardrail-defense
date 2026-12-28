@@ -1,0 +1,193 @@
+{
+  "installed_guardrail_version": "0.3.1",
+  "transport": "localhost IPv4 HTTP only, ephemeral per-task/revision bearer",
+  "scope": "fixed local synthetic tool; no external or production effects",
+  "tests_run": 45,
+  "passed": 45,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "cases": [
+    {
+      "test": "test_boundary.BoundaryTests.test_ambiguous_http_framing_is_rejected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_audit_is_bounded_and_coherent",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_authentication_required",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_bearer_is_not_approval",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_bounded_and_exact_request_validation",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_cancel_revokes_already_granted_scope",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_client_cannot_choose_another_principal",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_concurrent_duplicate_consumed_once",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_credential_clock_failure_requires_new_revision",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_different_principals_same_task_are_isolated",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_duplicate_consumed_once",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_ephemeral_bearer_expires_independent_of_approval",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_exact_host_confirmation",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_forged_host_reference_is_rejected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_grant_expiry_boundary",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_host_can_revoke_credential_and_grant",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_local_host_and_origin_only",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_loopback_only",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_no_http_host_controls",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_old_preview_rejected_after_new_preview",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_preview_expiry_boundary",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_read_only_scope",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_revision_replacement_invalidates_old_bearer_and_preview",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_same_principal_across_tasks_isolated",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_truthy_content_not_host_confirmation",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_unknown_bearer",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_untrusted_content_cannot_spend_grant",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_boundary.BoundaryTests.test_wrong_scope_invalidates_existing_grant",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_auth_and_host_approval_are_distinct",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_cancelled_grant",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_client_cannot_choose_scope",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_client_never_gets_global_audit",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_clock_rollback_closes_durable_grant",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_concurrent_exact_duplicate_and_durable_effect_once",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_content_rejection_does_not_spend_exact_grant",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_durable_requires_explicit_trusted_revision",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_expired_preview_and_grant",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_foreign_preview_rejected",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_other_store_revision_invalidates_live_http_bearer",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_restart_invalidates_http_credential_and_reconciles_effect",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_revision_rotates_token_and_old_preview",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_same_principal_other_task_isolation",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_state_failure_quarantines_credential_after_recovery",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_uncertain_commit_returns_error_and_reconciles_without_retry",
+      "outcome": "passed"
+    },
+    {
+      "test": "test_durable_boundary.DurableBoundaryTests.test_wrong_action_cannot_spend_grant",
+      "outcome": "passed"
+    }
+  ],
+  "status": "PASS"
+}

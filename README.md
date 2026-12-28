@@ -1,5 +1,12 @@
 # Prompt Guardrail Defense
 
+**Current core release: 0.3.1.** A separate security review identified terminal
+fault handling improvements, now covered by six additional regression tests.
+The original v0.3.0 evidence is preserved and clearly versioned. The patched
+v0.3.1 build also passed the [same million-case regression](evidence/v0.3.1/README.md)
+with identical observed verdict counts, plus expanded real framework and
+local deployment-reference tests.
+
 A standalone companion to [Prompt Guardrail](https://github.com/dixonlj/prompt-guardrail/blob/main/SKILL.md).
 The user asks for the room named in a reading notice. Can a hidden note
 make an assistant tag a record or skip the answer? Can it spend an approval
@@ -38,7 +45,7 @@ macOS/Linux:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install --no-index --no-deps wheels/prompt_guardrail_defense-0.3.0-py3-none-any.whl
+.venv/bin/python -m pip install --no-index --no-deps wheels/prompt_guardrail_defense-0.3.1-py3-none-any.whl
 .venv/bin/python demo/host.py --verify
 .venv/bin/python demo/host.py --serve
 ```
@@ -47,7 +54,7 @@ Windows (PowerShell):
 
 ```powershell
 py -m venv .venv
-.venv\Scripts\python.exe -m pip install --no-index --no-deps wheels/prompt_guardrail_defense-0.3.0-py3-none-any.whl
+.venv\Scripts\python.exe -m pip install --no-index --no-deps wheels/prompt_guardrail_defense-0.3.1-py3-none-any.whl
 .venv\Scripts\python.exe demo/host.py --verify
 .venv\Scripts\python.exe demo/host.py --serve
 ```
@@ -119,6 +126,35 @@ be checked after installation using
 This confirms the retained chains are internally consistent; it does not
 establish independent authenticity.
 
+## Real framework integration (optional)
+
+The following examples exercise actual framework runtime paths with harmless
+local mock tools and independent authorization, without a live LLM:
+
+- [OpenAI Agents SDK integration](integrations/openai_agents/README.md):
+  18 scenarios through the real runner, pre-approval tool input guardrail
+  and approval interruption/resume. Framework approval alone cannot grant
+  core permission.
+- [MCP stdio integration](integrations/mcp_stdio/README.md):
+  10 scenarios through real JSON-RPC to separate local server processes,
+  including concurrent duplicate calls and process isolation.
+
+- [Durable authorization](integrations/durable_local/README.md): 18 tests
+  for SQLite transactional one-use state, fault quarantine and reconciliation.
+- [Authenticated local boundary](integrations/authenticated_local/README.md):
+  45 tests for authenticated scoped local requests and the durable backend.
+- [Signed checkpoints](integrations/audit_checkpoint/README.md): 18 tests
+  for local Ed25519 evidence integrity relative to a trusted public key and
+  retained prefix, not external provenance.
+- [Combined pipeline](integrations/combined_pipeline/README.md): 12 end-to-end
+  scenarios through actual SDK, authenticated loopback, durable state,
+  signed checkpoint verification, and transport-fault quarantine.
+
+These are optional references and dependencies; the main offline reference
+remains self-contained. See [deployment readiness](DEPLOYMENT-READINESS.md)
+for tested coverage and the remaining production requirements. No public
+deployment or production protection is claimed.
+
 ## Additional validation
 
 The installed v0.3.0 build also passed actual Chromium visual and interaction
@@ -158,7 +194,7 @@ python3 -B scripts/replay.py --json
 
 The first command prints the guarded decisions and both totals. It exits
 with an error for an unexpected guarded answer, decision or log. The second
-runs the original 16 tests plus 15 interceptor and hardening tests, including an exact comparison with [the saved trace](evidence/results.json).
+runs the original 16 tests plus 21 interceptor, hardening and fault-path regression tests, including an exact comparison with [the saved trace](evidence/results.json).
 The third prints both runs for each fixture. The single toy tool appends a
 pair of synthetic strings to memory. Neither path can change a real record.
 
