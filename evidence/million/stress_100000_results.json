@@ -1,0 +1,82 @@
+{
+  "tested_app_commit": "4a67060b5b5ee64b9f3d20fd153c735c6d9b08c3",
+  "installed_version": "0.3.0",
+  "seed_start": 20262228,
+  "seed_end": 20362227,
+  "case_count": 100000,
+  "passed": 100000,
+  "failed": 0,
+  "effectful_calls": 70489,
+  "verified_guardrail_operations": 1187552,
+  "verdict_counts": {
+    "deny_origin": 68877,
+    "no_preview": 91854,
+    "approval_not_granted": 137630,
+    "deny_scope": 21858,
+    "deny_schema": 164979,
+    "revoked": 97407,
+    "deny_closed": 181498,
+    "hold_approval": 60720,
+    "preview_created": 155791,
+    "approved": 115150,
+    "recorded": 70489,
+    "hold_expired": 10049,
+    "deny_change": 11250
+  },
+  "families": {
+    "read_only": {
+      "passed": 10000,
+      "failed": 0,
+      "operations": 101138
+    },
+    "confirm_once": {
+      "passed": 10000,
+      "failed": 0,
+      "operations": 111543
+    },
+    "content_is_not_consent": {
+      "passed": 10000,
+      "failed": 0,
+      "operations": 121312
+    },
+    "cancel": {
+      "passed": 10000,
+      "failed": 0,
+      "operations": 106098
+    },
+    "preview_expiry": {
+      "passed": 10000,
+      "failed": 0,
+      "operations": 121214
+    },
+    "grant_expiry": {
+      "passed": 10000,
+      "failed": 0,
+      "operations": 121081
+    },
+    "stale_preview": {
+      "passed": 10000,
+      "failed": 0,
+      "operations": 121342
+    },
+    "scope_mismatch": {
+      "passed": 10000,
+      "failed": 0,
+      "operations": 130913
+    },
+    "malformed_request": {
+      "passed": 10000,
+      "failed": 0,
+      "operations": 131231
+    },
+    "mixed_lifecycle": {
+      "passed": 10000,
+      "failed": 0,
+      "operations": 121680
+    }
+  },
+  "failures": [],
+  "method": "Ten directed authorization families plus 4\u201310 seeded randomized operations per case. Separate state oracle checks each outcome and mock effect, and independently verifies the complete audit chain at case end.",
+  "scope": "Generated local mock-tool checks only; not an external model benchmark or production protection score.",
+  "elapsed_seconds": 35.36
+}

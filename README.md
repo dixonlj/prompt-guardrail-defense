@@ -135,7 +135,12 @@ After installing the bundled wheel, run:
 .venv/bin/python demo/stress_1000.py --output evidence/local-stress-results.json
 ```
 
-See the [recorded report](evidence/stress-1000-results.json). These are
+See the [recorded report](evidence/stress-1000-results.json). Two further
+non-overlapping seeded batches expanded the observed total to
+**1,000,000 passing generated cases (zero failures)**, covering
+11,897,689 checked middleware operations and 704,888 authorized mock
+effects. See the [million-case validation and raw reports](evidence/million/README.md)
+for the exact method, seed ranges, results and limitations. These are
 deterministic generated local cases, not a live-model or external security
 benchmark, and do not establish a universal protection percentage.
 

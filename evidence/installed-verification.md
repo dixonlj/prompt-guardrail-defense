@@ -15,7 +15,7 @@ distribution metadata.
 | Front-end script on live local API (`ui_check.mjs`) | PASS; DOM stub checks room answers, control state, audit and mock-effect counter |
 | Audit integrity | PASS; verifies bounded rolling hash chain, detects local inconsistency before dispatch, confirms unknown sink outcome remains closed |
 | Actual Chromium browser visual check | PASS; desktop 1440x1000 and phone-sized 390x844 layouts, all mock effects and retry controls checked; zero page/desktop console errors and no horizontal overflow. [Browser report](visual-browser-check.json) |
-| Additional generated local validation | 1,000/1,000 deterministic randomized cases against an independent authorization-state reference; 31,982 middleware operations and 707 authorized mock effects, with no unauthorized effects. [Stress report](stress-1000-results.json) |
+| Additional generated local validation | 1,000,000/1,000,000 deterministic generated local cases across three non-overlapping seeded batches. 11,897,689 operations, 704,888 authorized mock effects, zero failures. [Aggregate report and method](million/README.md) |
 
 The [machine-readable installed-check evidence](installed-check.json) contains
 actual decisions, journal digests and mock effects from the installed build.

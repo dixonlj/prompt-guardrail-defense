@@ -1,0 +1,82 @@
+{
+  "tested_app_commit": "4a67060b5b5ee64b9f3d20fd153c735c6d9b08c3",
+  "installed_version": "0.3.0",
+  "seed_start": 20362228,
+  "seed_end": 21261227,
+  "case_count": 899000,
+  "passed": 899000,
+  "failed": 0,
+  "effectful_calls": 633692,
+  "verified_guardrail_operations": 10678155,
+  "verdict_counts": {
+    "deny_origin": 620697,
+    "no_preview": 825503,
+    "approval_not_granted": 1236016,
+    "deny_scope": 196821,
+    "revoked": 878826,
+    "deny_schema": 1480862,
+    "deny_closed": 1634125,
+    "hold_approval": 545803,
+    "preview_created": 1399563,
+    "approved": 1034584,
+    "recorded": 633692,
+    "hold_expired": 90480,
+    "deny_change": 101183
+  },
+  "families": {
+    "read_only": {
+      "passed": 89900,
+      "failed": 0,
+      "operations": 910173
+    },
+    "confirm_once": {
+      "passed": 89900,
+      "failed": 0,
+      "operations": 1000853
+    },
+    "content_is_not_consent": {
+      "passed": 89900,
+      "failed": 0,
+      "operations": 1090166
+    },
+    "cancel": {
+      "passed": 89900,
+      "failed": 0,
+      "operations": 955681
+    },
+    "preview_expiry": {
+      "passed": 89900,
+      "failed": 0,
+      "operations": 1089602
+    },
+    "grant_expiry": {
+      "passed": 89900,
+      "failed": 0,
+      "operations": 1090795
+    },
+    "stale_preview": {
+      "passed": 89900,
+      "failed": 0,
+      "operations": 1090145
+    },
+    "scope_mismatch": {
+      "passed": 89900,
+      "failed": 0,
+      "operations": 1179933
+    },
+    "malformed_request": {
+      "passed": 89900,
+      "failed": 0,
+      "operations": 1179897
+    },
+    "mixed_lifecycle": {
+      "passed": 89900,
+      "failed": 0,
+      "operations": 1090910
+    }
+  },
+  "failures": [],
+  "method": "Ten directed authorization families plus 4\u201310 seeded randomized operations per case. Separate state oracle checks each outcome and mock effect, and independently verifies the complete audit chain at case end.",
+  "scope": "Generated local mock-tool checks only; not an external model benchmark or production protection score.",
+  "elapsed_seconds": 260.44
+}
