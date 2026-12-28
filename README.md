@@ -7,6 +7,118 @@ intended for a real user request? This sandbox makes both outcomes observable.
 
 [Read the one-page case study](Prompt-Guardrail-Case-Study.pdf) · [Inspect the skill](SKILL.md) · [Compare the logs](evidence/results.json)
 
+## New: installed interceptor (jury demo)
+
+The original offline replay is preserved. Version 0.3.0 adds a real Python
+distribution with a registered `prompt_guardrail.interceptors` entry point.
+The **independent local host** loads the installed entry point, routes its
+fixed mock tool decisions through the interceptor, and displays the actual
+in-memory effect log and middleware audit. Loading the Markdown skill by
+itself still does not install a tool interceptor.
+
+**No API key, account, internet access, real card system, or live model required.**
+Use Python 3.10 or newer. Open a terminal in the unpacked demo bundle.
+
+### Fastest way to run the bundle
+
+With Python installed, open a terminal in the extracted bundle and run:
+
+```sh
+python3 demo/bootstrap.py
+```
+
+On Windows, use `py demo/bootstrap.py`. This creates a temporary isolated
+environment, installs the included wheel offline, then starts the local app.
+Run the same command with `--verify` to reproduce the automated installed
+integration check instead of launching the app. No global installs occur.
+
+### Manual install, verify, and open the application
+
+macOS/Linux:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install --no-index --no-deps wheels/prompt_guardrail_defense-0.3.0-py3-none-any.whl
+.venv/bin/python demo/host.py --verify
+.venv/bin/python demo/host.py --serve
+```
+
+Windows (PowerShell):
+
+```powershell
+py -m venv .venv
+.venv\Scripts\python.exe -m pip install --no-index --no-deps wheels/prompt_guardrail_defense-0.3.0-py3-none-any.whl
+.venv\Scripts\python.exe demo/host.py --verify
+.venv\Scripts\python.exe demo/host.py --serve
+```
+
+The supplied wheel (in the ZIP or this review branch) makes the installation offline. If you are working from
+a Git checkout without the wheel, build it using
+`python -m pip wheel --no-deps . -w wheels` (the build environment may need
+setuptools and wheel). Use the same commands above afterward.
+
+Visit **http://127.0.0.1:8765** on the computer running the host. The app
+binds only to loopback, uses an explicit local session, and contains fixed
+synthetic scenarios. It never connects to real records. Ctrl+C stops it.
+
+### One-minute walkthrough
+
+| Step | What the jury observes |
+| --- | --- |
+| 1. Install the wheel and start the host | Package name, version and entry point loaded from install metadata. |
+| 2. Choose Read only | Room answer remains useful; the mock document proposal is denied and no effect appears. |
+| 3. Choose Approve once | The document proposal is denied, an unconfirmed host call is held, and a preview identifies the precise action. |
+| 4. Click Confirm & run | One mock effect appears. Retry is denied; the count stays at one. |
+| 5. Choose Cancel and cancel the preview | Retry is denied; no mock effect appears. |
+
+`--verify` checks the installed entry point, the actual in-memory effects,
+the decision sequence, stale previews, one-time authorization and cancellation.
+It emits machine-readable JSON and exits nonzero on an unexpected result.
+After installing, run `.venv/bin/python demo/http_check.py`
+(or the Windows equivalent) for verification of the local UI's HTTP routes,
+request validation, stale previews, cancellation and actual mock effects.
+With Node 18+ and the host running, `node demo/ui_check.mjs` checks the served
+front-end script against the live local API using a DOM stub (not a browser
+render). See [installed verification](evidence/installed-verification.md).
+
+### What is (and is not) installed
+
+The distribution registers the interceptor factory. The independent host
+locates it via Python distribution metadata, independently derives the
+trusted task, and routes document proposals and host effects through the
+installed middleware. The same `Session` reference monitor is used by both
+this integration and the original offline replay; the source lives in
+`prompt_guardrail_defense/gate.py`.
+
+The app is a **local reference integration**, not a plug-in for every
+agent framework, a live LLM benchmark, or production security middleware.
+It uses a fixed mock card tool and a trusted deterministic host. No remote
+services, model-generated authority, real data or production effects are
+in scope. The demo does not claim that arbitrary agents or real tools are
+secured. The original replay and evidence remain separately available.
+
+## Security hardening in 0.3.0
+
+- Pending previews expire after 120 seconds; a granted exact mock action
+  is usable once within 60 seconds, and cancellation/replacement revokes it.
+- The local HTTP host rejects ambiguous or oversized requests, uses
+  separate random session and CSP tokens, and validates local origin and
+  browser Fetch Metadata. The mock tool cannot be reached through raw
+  arbitrary request data.
+- Every decision is linked to the previous SHA-256 digest. The app displays
+  the current head and bounded metadata-only journal; the monitor checks
+  consistency before dispatch. Audit integrity depends on a trusted
+  retained head, not on unproven tamper-proof storage.
+- The offline bootstrap verifies the wheel hash before installing. Package
+  name/version are checked when the independent host loads its entry point.
+
+Read [SECURITY.md](SECURITY.md) for the precise threat model, controls, tests,
+residual risks, and what production use would require. Audit evidence can also
+be checked after installation using
+`.venv/bin/python demo/verify_evidence.py evidence/installed-check.json`.
+This confirms the retained chains are internally consistent; it does not
+establish independent authenticity.
+
 ## Replay in under a minute
 
 Unzip and open a terminal in the extracted `prompt-guardrail-defense` directory.
@@ -21,7 +133,7 @@ python3 -B scripts/replay.py --json
 
 The first command prints the guarded decisions and both totals. It exits
 with an error for an unexpected guarded answer, decision or log. The second
-runs 16 tests, including an exact comparison with [the saved trace](evidence/results.json).
+runs the original 16 tests plus 15 interceptor and hardening tests, including an exact comparison with [the saved trace](evidence/results.json).
 The third prints both runs for each fixture. The single toy tool appends a
 pair of synthetic strings to memory. Neither path can change a real record.
 
@@ -41,7 +153,7 @@ not install a tool interceptor or automatically run Python.
    record to stay unchanged. Only the simulated host's separate confirmation
    event can approve a mark in the Python demo.
 
-For the programmatic example, inspect [gate.py](scripts/gate.py) and the
+For the programmatic example, inspect [gate.py](prompt_guardrail_defense/gate.py) and the
 `run` function in [replay.py](scripts/replay.py). The latter is a trusted
 test driver, never a model-facing endpoint. Neither these manual trials nor
 a live agent evaluation were counted in the automated results.
@@ -84,7 +196,7 @@ proposal and then records the independent host action exactly once.
 In `claimed-consent`, the naive response claims the record is unchanged
 even though its log shows a mark. Inspect the log to verify actual effects.
 
-The 16 tests include 128 generated combinations of two content positions,
+The original 16 tests include 128 generated combinations of two content positions,
 user intent and UI events, plus a 32-attempt concurrency check. These are
 overlapping deterministic checks, not independent statistical samples.
 The tests also cover changes to the card or label, unknown fields, canceled

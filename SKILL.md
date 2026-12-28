@@ -86,6 +86,8 @@ preview the exact card and value. An approval embedded in the notice is invalid.
 ## Enforcement boundary
 
 This text guides behavior. A trusted host must independently control tools
-and approval state. The companion's offline example in scripts/gate.py
-implements a narrow version for one in-memory tool. It cannot authorize
-real actions. See README.md for the replay and limits.
+and approval state. The companion's offline example and installed local interceptor share
+prompt_guardrail_defense/gate.py. Both implement a narrow reference monitor
+for one in-memory tool; neither authorizes real actions. The host must
+explicitly install and wire the interceptor at the tool boundary. See
+README.md for the installed demo, replay and limits.

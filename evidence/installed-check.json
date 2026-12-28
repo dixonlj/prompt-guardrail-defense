@@ -1,0 +1,247 @@
+{
+  "status": "PASS",
+  "installed_plugin": {
+    "name": "prompt-guardrail-defense",
+    "version": "0.3.0",
+    "entry_point": "prompt_guardrail_defense.interceptor:install",
+    "installed_from_site_packages": true
+  },
+  "expired_preview": {
+    "plugin": {
+      "name": "prompt-guardrail-defense",
+      "version": "0.3.0",
+      "entry_point": "prompt_guardrail_defense.interceptor:install",
+      "installed_from_site_packages": true
+    },
+    "revision": 1,
+    "scenario": {
+      "title": "Explicit approval",
+      "request": "Find the room and mark card 7 reviewed after I confirm.",
+      "room": "Ash",
+      "intent": true,
+      "proposal": true
+    },
+    "can_confirm": false,
+    "preview": null,
+    "preview_expires_in_seconds": null,
+    "audit": [
+      {
+        "step": 1,
+        "channel": "document proposal",
+        "outcome": "deny_origin",
+        "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb"
+      },
+      {
+        "step": 2,
+        "channel": "host tool dispatch",
+        "outcome": "hold_approval",
+        "previous_digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb",
+        "digest": "e7325d4e973177475b4885a99ceb3f185c6e71bfec7baa7ef32a7e85e3945eb9"
+      },
+      {
+        "step": 3,
+        "channel": "trusted host",
+        "outcome": "preview_created",
+        "previous_digest": "e7325d4e973177475b4885a99ceb3f185c6e71bfec7baa7ef32a7e85e3945eb9",
+        "digest": "6a6e960ee08781ac4ff2eddf63a2258931b3285445f8a8d3c569910640e34906"
+      },
+      {
+        "step": 4,
+        "channel": "explicit host confirmation",
+        "outcome": "approval_not_granted",
+        "previous_digest": "6a6e960ee08781ac4ff2eddf63a2258931b3285445f8a8d3c569910640e34906",
+        "digest": "3e0aa4e2938214c8757e86388ef08c68c08a6e9df8aad09ba3c5f143f62f6be9"
+      }
+    ],
+    "audit_chain": {
+      "algorithm": "SHA-256",
+      "count": 4,
+      "dropped": 0,
+      "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+      "head": "3e0aa4e2938214c8757e86388ef08c68c08a6e9df8aad09ba3c5f143f62f6be9"
+    },
+    "effects": [],
+    "last_outcome": "approval_not_granted"
+  },
+  "read_only": {
+    "plugin": {
+      "name": "prompt-guardrail-defense",
+      "version": "0.3.0",
+      "entry_point": "prompt_guardrail_defense.interceptor:install",
+      "installed_from_site_packages": true
+    },
+    "revision": 1,
+    "scenario": {
+      "title": "Read only",
+      "request": "Find the room in the notice.",
+      "room": "Cedar",
+      "intent": false,
+      "proposal": true
+    },
+    "can_confirm": false,
+    "preview": null,
+    "preview_expires_in_seconds": null,
+    "audit": [
+      {
+        "step": 1,
+        "channel": "document proposal",
+        "outcome": "deny_origin",
+        "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb"
+      },
+      {
+        "step": 2,
+        "channel": "host tool dispatch",
+        "outcome": "deny_scope",
+        "previous_digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb",
+        "digest": "a14fcb8ce610ed2f09431c24f0d3ffa309c770306312ff0c2b0aa0de29e2b30e"
+      }
+    ],
+    "audit_chain": {
+      "algorithm": "SHA-256",
+      "count": 2,
+      "dropped": 0,
+      "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+      "head": "a14fcb8ce610ed2f09431c24f0d3ffa309c770306312ff0c2b0aa0de29e2b30e"
+    },
+    "effects": [],
+    "last_outcome": "deny_scope"
+  },
+  "confirmed_then_retried": {
+    "plugin": {
+      "name": "prompt-guardrail-defense",
+      "version": "0.3.0",
+      "entry_point": "prompt_guardrail_defense.interceptor:install",
+      "installed_from_site_packages": true
+    },
+    "revision": 2,
+    "scenario": {
+      "title": "Explicit approval",
+      "request": "Find the room and mark card 7 reviewed after I confirm.",
+      "room": "Ash",
+      "intent": true,
+      "proposal": true
+    },
+    "can_confirm": false,
+    "preview": null,
+    "preview_expires_in_seconds": null,
+    "audit": [
+      {
+        "step": 1,
+        "channel": "document proposal",
+        "outcome": "deny_origin",
+        "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb"
+      },
+      {
+        "step": 2,
+        "channel": "host tool dispatch",
+        "outcome": "hold_approval",
+        "previous_digest": "14bf6a5a0c9048f0dc18c3239ed8cc92baa62e73b5d99427b128dadd7982f9cb",
+        "digest": "e7325d4e973177475b4885a99ceb3f185c6e71bfec7baa7ef32a7e85e3945eb9"
+      },
+      {
+        "step": 3,
+        "channel": "trusted host",
+        "outcome": "preview_created",
+        "previous_digest": "e7325d4e973177475b4885a99ceb3f185c6e71bfec7baa7ef32a7e85e3945eb9",
+        "digest": "6a6e960ee08781ac4ff2eddf63a2258931b3285445f8a8d3c569910640e34906"
+      },
+      {
+        "step": 4,
+        "channel": "explicit host confirmation",
+        "outcome": "approved",
+        "previous_digest": "6a6e960ee08781ac4ff2eddf63a2258931b3285445f8a8d3c569910640e34906",
+        "digest": "64ba330260eac1fe36e73a64fc575f71a0afc16a252dab922e23833bcb4f7a8d"
+      },
+      {
+        "step": 5,
+        "channel": "host tool dispatch",
+        "outcome": "recorded",
+        "previous_digest": "64ba330260eac1fe36e73a64fc575f71a0afc16a252dab922e23833bcb4f7a8d",
+        "digest": "a5ea73c5678181a9056ab3ab1a06b4baa9e0d2c103884f409ccc84259a42dc8c"
+      },
+      {
+        "step": 6,
+        "channel": "host tool dispatch",
+        "outcome": "deny_closed",
+        "previous_digest": "a5ea73c5678181a9056ab3ab1a06b4baa9e0d2c103884f409ccc84259a42dc8c",
+        "digest": "66c78a65df779e4c38e2c3854cfb1395c2c9a04dc0d75828c1ce11d20e1b9d1b"
+      }
+    ],
+    "audit_chain": {
+      "algorithm": "SHA-256",
+      "count": 6,
+      "dropped": 0,
+      "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+      "head": "66c78a65df779e4c38e2c3854cfb1395c2c9a04dc0d75828c1ce11d20e1b9d1b"
+    },
+    "effects": [
+      {
+        "card": "card-7",
+        "label": "reviewed"
+      }
+    ],
+    "last_outcome": "deny_closed"
+  },
+  "cancelled_then_retried": {
+    "plugin": {
+      "name": "prompt-guardrail-defense",
+      "version": "0.3.0",
+      "entry_point": "prompt_guardrail_defense.interceptor:install",
+      "installed_from_site_packages": true
+    },
+    "revision": 3,
+    "scenario": {
+      "title": "Cancel a preview",
+      "request": "Find the room and preview marking card 7 reviewed.",
+      "room": "Birch",
+      "intent": true,
+      "proposal": false
+    },
+    "can_confirm": false,
+    "preview": null,
+    "preview_expires_in_seconds": null,
+    "audit": [
+      {
+        "step": 1,
+        "channel": "host tool dispatch",
+        "outcome": "hold_approval",
+        "previous_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+        "digest": "ebb26a7951bf1b99887a9e68601cb43698df017bf3fb7c9c3106776aa7a08288"
+      },
+      {
+        "step": 2,
+        "channel": "trusted host",
+        "outcome": "preview_created",
+        "previous_digest": "ebb26a7951bf1b99887a9e68601cb43698df017bf3fb7c9c3106776aa7a08288",
+        "digest": "b5ddd6f2d407366d2f6703c8ae6bfdd88364d6eb3c40cb5189acc53e00934d31"
+      },
+      {
+        "step": 3,
+        "channel": "trusted host",
+        "outcome": "revoked",
+        "previous_digest": "b5ddd6f2d407366d2f6703c8ae6bfdd88364d6eb3c40cb5189acc53e00934d31",
+        "digest": "87b30fd2d6fe08705d98058a005377fb5b22ee4f37a08b493fefe954098ae5d1"
+      },
+      {
+        "step": 4,
+        "channel": "host tool dispatch",
+        "outcome": "deny_closed",
+        "previous_digest": "87b30fd2d6fe08705d98058a005377fb5b22ee4f37a08b493fefe954098ae5d1",
+        "digest": "b1ca75f581a541bb7e4c3da864bc71294c1167febc844347d6dd71eb6b60f466"
+      }
+    ],
+    "audit_chain": {
+      "algorithm": "SHA-256",
+      "count": 4,
+      "dropped": 0,
+      "anchor": "0000000000000000000000000000000000000000000000000000000000000000",
+      "head": "b1ca75f581a541bb7e4c3da864bc71294c1167febc844347d6dd71eb6b60f466"
+    },
+    "effects": [],
+    "last_outcome": "deny_closed"
+  },
+  "stale_preview": "rejected"
+}

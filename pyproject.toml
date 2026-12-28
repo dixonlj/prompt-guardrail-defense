@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-guardrail-defense"
+version = "0.3.0"
+description = "Installable reference monitor for a disposable local mock tool host"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.entry-points."prompt_guardrail.interceptors"]
+guardrail = "prompt_guardrail_defense.interceptor:install"
+
+[tool.setuptools]
+packages = ["prompt_guardrail_defense"]
