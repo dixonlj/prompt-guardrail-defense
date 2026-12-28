@@ -14,7 +14,8 @@ distribution metadata.
 | Local HTTP integration (`http_check.py`) | PASS; verifies local origin/session/Fetch Metadata, bounded strict JSON, exact schema, stale and repeated confirmation rejection, and real mock-effect log |
 | Front-end script on live local API (`ui_check.mjs`) | PASS; DOM stub checks room answers, control state, audit and mock-effect counter |
 | Audit integrity | PASS; verifies bounded rolling hash chain, detects local inconsistency before dispatch, confirms unknown sink outcome remains closed |
-| Full browser rendering / visual regression | Not verified in the build environment; local Chromium unavailable and separate cloud browser could not reach the local server |
+| Actual Chromium browser visual check | PASS; desktop 1440x1000 and phone-sized 390x844 layouts, all mock effects and retry controls checked; zero page/desktop console errors and no horizontal overflow. [Browser report](visual-browser-check.json) |
+| Additional generated local validation | 1,000/1,000 deterministic randomized cases against an independent authorization-state reference; 31,982 middleware operations and 707 authorized mock effects, with no unauthorized effects. [Stress report](stress-1000-results.json) |
 
 The [machine-readable installed-check evidence](installed-check.json) contains
 actual decisions, journal digests and mock effects from the installed build.

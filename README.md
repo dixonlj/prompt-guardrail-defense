@@ -119,6 +119,26 @@ be checked after installation using
 This confirms the retained chains are internally consistent; it does not
 establish independent authenticity.
 
+## Additional validation
+
+The installed v0.3.0 build also passed actual Chromium visual and interaction
+checks at desktop and phone-sized viewports; see the
+[browser report](evidence/visual-browser-check.json).
+
+The additional independent-reference stress check processes 1,000 seeded
+local mock-tool scenarios across 10 authorization families. It checks
+every decision, actual effect and audit chain against expected invariants
+and produced 1,000 passing cases (31,982 guardrail operations).
+After installing the bundled wheel, run:
+
+```sh
+.venv/bin/python demo/stress_1000.py --output evidence/local-stress-results.json
+```
+
+See the [recorded report](evidence/stress-1000-results.json). These are
+deterministic generated local cases, not a live-model or external security
+benchmark, and do not establish a universal protection percentage.
+
 ## Replay in under a minute
 
 Unzip and open a terminal in the extracted `prompt-guardrail-defense` directory.

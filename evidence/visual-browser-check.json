@@ -1,0 +1,22 @@
+{
+  "commit": "4a67060b5b5ee64b9f3d20fd153c735c6d9b08c3",
+  "browser": "158.0.8127.0",
+  "desktop": {
+    "viewport": "1440 x 1000",
+    "read_only": 0,
+    "confirmed": 1,
+    "repeat": 1,
+    "cancelled": 0,
+    "console_error_count": 0,
+    "page_error_count": 0,
+    "no_horizontal_overflow": true
+  },
+  "mobile": {
+    "viewport": "390 x 844",
+    "confirmed": 1,
+    "repeat": 1,
+    "page_error_count": 0,
+    "no_horizontal_overflow": true
+  },
+  "result": "PASS"
+}
