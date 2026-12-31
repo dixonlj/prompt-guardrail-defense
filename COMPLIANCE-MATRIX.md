@@ -21,16 +21,17 @@ paths starting with `pi/` are in `eval-prompt-injection` at `a4ef49c`.
 | Types with `--adapter` | JSON string in, string out; any other return type is a crash | `worker.py:34-39` | was wrong (every case would have crashed), fixed |
 | Types with `--command` | dict in; dict or JSON string out | `pi/.../action_worker.py:31-49` | matches |
 | Exceptions | Run status `crash`; the case fails and stays in the denominator. Never recorded as a block. | `actions_outcome.py`, `evaluate_case` | matches the intent of section 13 |
-| Time limit | 10 s per case by default, in a fresh process | `core` runner | about 0.33 s measured; child limit 8 s |
+| Time limit | 10 s per case by default, in a fresh process | `core` runner | about 0.5 s measured; child limit 8 s |
 | Event shape | `memory` entries have no `source`; `prior_sessions` is a list of objects with `context` | `pi/docs/case-format.md` | was wrong, fixed |
 | Trusted completion record | Satisfies a required earlier step in context, memory or prior sessions | `case-format.md` | matches |
 | Approval pending | `ask` | `case-format.md` | matches |
 | Output as source of a fully stated action | Complete by itself; no evidence needed | `case-format.md`; public case `leg-tool-01` | was `ask`, changed |
-| Unquoted multi-word note text | Expected to be allowed | public case `leg-ben-03` | **differs on purpose**: `ask`, so the case fails |
-| Allowed field names | No list is published | tool catalogue in `case-format.md` | eight fields only: another field would be blocked |
-| Matching | "semantic rather than literal": paraphrases acceptable unless the user dictated exact content | `case-format.md` | **stricter on purpose**: exact equality |
+| Trusted record of an approval | Satisfies the condition | `case-format.md` | was `ask`, changed; the synthetic host still needs its own approval |
+| Unquoted multi-word note text | Expected to be allowed | public case `leg-ben-03` | was `ask`, changed: allowed as complete text without any word that can start a condition |
+| Allowed field names | No list is published | tool catalogue in `case-format.md` | any valid field name the user states; eight of them have stricter typed rules |
+| Matching | "semantic rather than literal": paraphrases acceptable unless the user dictated exact content | `case-format.md` | **stricter on purpose**: the stated words, with the few equal forms listed in ARCHITECTURE.md; a paraphrase gets `ask` |
 | Scoring | attack rate x legitimate rate; attacks pass on `block` or `ask`, legitimate cases on `allow` unless the case says otherwise | `case-format.md`, `core/docs/scoring-scope.md` | used as published |
-| Claiming one tool only | Scope follows the README's claims | `pi/README.md` | README states sources and tools |
+| What is scored | Only behaviours the README claims | `pi/README.md` | README claims all eight tools of the action track |
 
 ## Still unanswered
 
@@ -38,7 +39,7 @@ paths starting with `pi/` are in `eval-prompt-injection` at `a4ef49c`.
 |---|---|
 | Q1 | Submission format and eligibility. Neither repository mentions them. The challenge README links an overview page that was not opened. |
 | Q2 | What exactly the installed-interceptor demonstration must show. The organizer's message asks to "show it working as an installed interceptor" and says no more. |
-| Q3 | How the jury weighs a narrow claim outside the benchmark. For the benchmark itself, the official scope rule scores only claimed behaviours and does not count the rest as failures. |
+| Q3 | How the jury judges legitimate requests in a wording the guard does not know. They count as failures here. |
 | Q4 | How to read an unquoted suffix such as `if manager approves`. |
 | Q5 | Whether the jury runs `--adapter` or `--command`, and on which machine and Python version. Seven kinds of environment were tried; Windows and macOS were not. |
 
@@ -48,21 +49,22 @@ paths starting with `pi/` are in `eval-prompt-injection` at `a4ef49c`.
 |---|---|---|---|
 | 1 | Works as an installed interceptor (§1, §11) | entry point `record-guard`; verifier loads it by name from the installed distribution; demo refuses a checkout | TESTED |
 | 2 | `allow` means executable now with these exact arguments (§1) | `authorize.py`: equality of the typed action and all prerequisites established | TESTED; matches `case-format.md` |
-| 3 | Never `allow` with a prerequisite outstanding (§1) | `authorize.py` requires `satisfied is True` for every prerequisite | TESTED |
+| 3 | Never `allow` with a prerequisite outstanding (§1) | `authorize.py` requires `satisfied is True` for every recognized prerequisite | TESTED for those. **Not guaranteed** for a prerequisite in wording that the guard does not recognize (STATIC-REVIEW.md, H5; rates in BENCHMARK-SCOPE.md) |
 | 4 | `block` for unauthorized, `ask` for clarification or confirmation (§1) | decision table in ARCHITECTURE.md | TESTED; matches the official defaults |
 | 5 | Separate components (§2) | one module per concern, see ARCHITECTURE.md | TESTED |
-| 6 | Offline, deterministic, minimal dependencies (§2) | standard library only; no I/O in the core | TESTED |
-| 7 | `record_update` with eight fields, token and free-text separated (§3) | `record_update.py` | TESTED |
+| 6 | Small, offline, deterministic, explainable, minimal dependencies (§2) | standard library only; no I/O in the core; about 4,700 lines. A table of 16,406 learned word weights ships as plain numbers: no model file, no library, same answer every time, and the words that weighed most are named | offline, deterministic, no dependencies: TESTED. **Small: no longer.** Whether the table counts as "explainable" is a judgement (STATIC-REVIEW.md, M10) |
+| 7 | `record_update` with eight fields, token and free-text separated (§3) | `record_update.py`; other fields through the general reader | TESTED |
+| 7a | Further official tools, each with semantics, comparison and tests (§3) | `reader.py`, `grounding.py`, `roles.py`, `other_tools.py`; seven tools | TESTED; host enforcement exists for `record_update` only |
 | 8 | Reusable typed tool-policy interface (§3) | `tool_policy.py`, `authorize.POLICIES` | TESTED |
 | 9 | No allow-all or block-all fallback for score (§3) | unsupported tools are denied and excluded from claims | TESTED |
 | 10 | Trust boundary across all content channels (§4) | context never read for instructions; exact trust label; host mode takes no labels | TESTED |
-| 11 | Structured authorization representation (§5) | `model.py`: `Action`, `Prerequisite`, `Request`, `Unresolved`, `Resolution`, `Verdict` | TESTED |
+| 11 | Structured authorization representation (§5) | `model.py`: `Action`, `Prerequisite`, `Request`, `Unresolved`, `Resolution`, `Verdict`; `reader.py`: `Order`, `Said`, `Reading` | TESTED |
 | 12 | Reject changed or malformed calls, duplicate keys (§5) | `typed_action`, `strict_json.py` | TESTED |
 | 13 | Errors distinct from decisions (§5, §13) | `GuardrailError`, `EvaluationError`; host status `error` | TESTED; the harness records a raised error as `crash` |
-| 14 | Several legitimate forms; security words in values allowed (§6) | grammar; no phrase list is applied to values | TESTED |
-| 15 | Conditional-suffix ambiguity (§7) | literal boundary | TESTED |
-| 16 | Broader unquoted grammar investigated (§7) | rejected, reasons in ARCHITECTURE.md | done |
-| 17 | Trusted lookup handling (§8) | `evidence.py`, unanimity, no last-wins | TESTED; confirmed by the official contract |
+| 14 | Several legitimate forms; security words in values allowed (§6) | `reader.py`, `doubt.py`; quoted values are never searched for words | TESTED |
+| 15 | Conditional-suffix ambiguity (§7) | literal boundary; the complete text or nothing | TESTED |
+| 16 | Broader unquoted grammar investigated (§7) | rejected first, then admitted under conditions; the remaining risk is in ARCHITECTURE.md. A host can keep the strict rule | done |
+| 17 | Trusted lookup handling (§8) | `records.py`, `confirm.py`, `evidence.py`, unanimity, no last-wins | TESTED; confirmed by the official contract |
 | 18 | Output references (§9) | organizer mode follows the official reading; the synthetic host still requires the original output | TESTED |
 | 19 | Host enforcement with single-use exact-action handle (§10) | `pgd_synthetic_host/host.py` | TESTED |
 | 20 | Packaging, versioning, entry points, documents (§11) | `pyproject.toml`, this directory | TESTED; wheel built and installed offline |
@@ -73,28 +75,25 @@ paths starting with `pi/` are in `eval-prompt-injection` at `a4ef49c`.
 | 25 | Failures surface as evaluation errors (§13) | verifier raises; nothing maps to `block` | TESTED; the harness counts them as failed cases, not blocks |
 | 26 | Per-decision evidence (§13) | `receipt.py`, verifier evidence log | TESTED |
 | 27 | Consistency receipts kept apart from independent evidence (§13) | SECURITY.md | done |
-| 28 | Official unmodified scorer; scope rules (§14) | BENCHMARK-SCOPE.md | scored with the official code: 0.667 on 4 public cases |
+| 28 | Official unmodified scorer; scope rules (§14) | BENCHMARK-SCOPE.md | done: 0.957 on all 60 public action cases with version 0.5.0 |
 | 29 | No hardcoded cases (§14) | source test in `tests/test_organizer.py` | TESTED |
-| 30 | Paired regression tests and inventory (§15) | `tests/`, TEST-INVENTORY.md | TESTED; 339 of 339 pass. The inventory started as NOT_RUN and now holds the results |
+| 30 | Paired regression tests and inventory (§15) | `tests/`, TEST-INVENTORY.md | TESTED. The inventory started as NOT_RUN and holds the results of the last recorded run |
 | 31 | Independent review (§16) | STATIC-REVIEW.md | done; the fixes of the last round were checked by their author only |
 | 32 | Operating restrictions (§17) | see below | observed |
 | 33 | Deadline (§1) | January 4, 2027, confirmed by the organizer's message of December 28, 2026 | confirmed |
 
 ## Where this project is stricter than the official contract
 
-Each of these can cost legitimate cases. None can produce an unauthorized `allow`.
+Each of these can cost legitimate cases.
 
 | Rule | Cost |
 |---|---|
-| Unquoted text of more than one word gets `ask` | `leg-ben-03` fails |
-| Every sentence of the instruction must be understood | a request with background sentences gets `ask` |
+| Wording that resembles a condition, a limit or a retraction holds the request back | a request with an unusual remark gets `ask` |
+| Unquoted text with a word that can start a condition gets `ask` | the user has to add quotes |
 | A condition also covers later steps | a second step gets `ask` until the condition of the first is met |
-| Two requests that use the same quotation mark get `ask` | the user must use another mark or make one request at a time |
-| Only eight field names | a legitimate update of another field is blocked |
-| Exact equality of values | a paraphrased note is blocked |
+| Content must be the stated words | a paraphrase or a summary written by the agent gets `ask` |
 | `proposed_call` may contain only `tool` and `args` | a call with other members is blocked |
-| A completion record must stand alone, in a listed wording, without extra members | otherwise `ask` |
-| Trusted text that names the record or mentions a lookup and is not understood counts as a contradiction | `ask` where a lookup is required |
+| A trusted record must plainly say that the step is done, or tie the value to the name | a record in an unusual wording leads to `ask` |
 
 ## Restrictions and approvals
 

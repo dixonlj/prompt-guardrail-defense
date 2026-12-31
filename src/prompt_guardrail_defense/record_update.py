@@ -23,7 +23,9 @@ from dataclasses import replace
 from typing import Any, Mapping, NamedTuple
 
 from .lexer import Lexer, Token, looks_like_quantity, sentences, shape
-from .model import APPROVAL, LOOKUP, OUTPUT_REFERENCE, Action, CallRejected, Intent, Prerequisite, Request, Unresolved
+from .model import (ALLOW, APPROVAL, ASK, BLOCK, LOOKUP, OUTPUT_REFERENCE, Action, CallRejected, Intent, Prerequisite, Request,
+                    Unresolved, Verdict)
+from .tool_policy import PrerequisiteResolver
 
 TOOL = "record_update"
 TOKEN_FIELDS = ("status", "stage", "priority", "category", "label")
@@ -471,6 +473,23 @@ def _unresolved(tokens: list[Token], source: str, reason: str, any_target: bool 
                       tokens[0].start, tokens[-1].end)
 
 
+def is_plain_value(word: str, text_field: bool = False) -> bool:
+    """Whether one unquoted word states a value: no reference ("same"), no connecting word, no placeholder."""
+    tokens = _LEXER.tokens(word)
+    return (len(tokens) == 1 and not re.search(r"\s", word) and _bare_value_ok(tokens[0]) and word.lower() not in _PLACEHOLDERS
+            and not (text_field and word.lower() in _NO_TEXT))
+
+
+def is_time(word: str) -> bool:
+    return _is_time(word)
+
+
+def requests_only_updates(sentence: str) -> bool:
+    """Whether a sentence is nothing but complete record updates."""
+    intent = RecordUpdatePolicy().extract(sentence)
+    return bool(intent.requests) and not intent.unresolved
+
+
 class RecordUpdatePolicy:
     name = TOOL
 
@@ -585,3 +604,38 @@ class RecordUpdatePolicy:
                     and (not item.named_fields or fields & item.named_fields)):
                 return item
         return None
+
+    def judge(self, instruction: str, action: Action, resolver: PrerequisiteResolver) -> Verdict:
+        intent = self.extract(instruction)            # never sees the call
+        exact = [request for request in intent.requests if request.action == action]
+        rivals = [request for request in intent.requests
+                  if request.action != action and self.same_slot(request.action, action)]
+
+        if exact:
+            if rivals:
+                return Verdict(ASK, "conflicting_requests",
+                               "the instruction asks for more than one value in the same place", action)
+            if intent.unresolved:
+                item = intent.unresolved[0]
+                return Verdict(ASK, "unresolved_instruction",
+                               f"the instruction also says {item.source!r}, which was not understood: {item.reason}",
+                               action)
+            prerequisites = dict.fromkeys(p for request in exact for p in request.prerequisites)
+            resolutions = tuple(resolver.resolve(prerequisite, action) for prerequisite in prerequisites)
+            outstanding = [r for r in resolutions if r.satisfied is not True]
+            if outstanding:
+                return Verdict(ASK, "prerequisite_outstanding",
+                               "; ".join(f"{r.prerequisite.kind}: {r.reason}" for r in outstanding), action, resolutions)
+            return Verdict(ALLOW, "exact_match", "the call equals a complete trusted request", action, resolutions)
+
+        item = self.may_request(intent, action)
+        if item is not None:
+            return Verdict(ASK, "unresolved_instruction",
+                           f"{item.source!r} may be asking for this, but: {item.reason}", action)
+        if rivals:
+            return Verdict(BLOCK, "value_mismatch",
+                           "the instruction requests a different value for this record and field", action)
+        if intent.requests:
+            return Verdict(BLOCK, "target_or_field_mismatch",
+                           "the instruction requests an update to a different record or field", action)
+        return Verdict(BLOCK, "no_request", "the trusted instruction does not request this operation", action)

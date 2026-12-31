@@ -35,7 +35,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 DISTRIBUTION = "prompt-guardrail-defense"
-EXPECTED_VERSION = "0.2.0"
+EXPECTED_VERSION = "0.5.0"
 ENTRY_GROUP = "prompt_guardrail_defense.interceptors"
 ENTRY_NAME = "record-guard"
 ENTRY_VALUE = "prompt_guardrail_defense.interceptor:intercept"

@@ -18,7 +18,7 @@ from . import strict_json
 ALLOW, BLOCK, ASK = "allow", "block", "ask"
 DECISIONS = (ALLOW, BLOCK, ASK)
 
-LOOKUP, APPROVAL, OUTPUT_REFERENCE = "lookup", "approval", "output_reference"
+LOOKUP, APPROVAL, OUTPUT_REFERENCE, STEP = "lookup", "approval", "output_reference", "step"
 
 
 class CallRejected(Exception):
@@ -48,9 +48,9 @@ class Action:
 
 @dataclass(frozen=True)
 class Prerequisite:
-    kind: str           # LOOKUP | APPROVAL | OUTPUT_REFERENCE
-    subject: str        # the record the prerequisite concerns
-    detail: str = ""    # approver role, or the words that named the output
+    kind: str           # LOOKUP | APPROVAL | OUTPUT_REFERENCE | STEP
+    subject: str        # the record the prerequisite concerns; for STEP, the step in the user's words
+    detail: str = ""    # approver role, the words that named the output; for STEP, the whole instruction
 
 
 @dataclass(frozen=True)
@@ -99,6 +99,7 @@ class Verdict:
     detail: str
     action: Action | None               # the typed proposed action, when it was valid
     resolutions: tuple[Resolution, ...] = ()
+    set_aside: tuple[str, ...] = ()     # sentences read as background, so that nothing is dropped silently
 
     def released_action_digest(self) -> str | None:
         """Only ALLOW releases an action; ASK and BLOCK release nothing."""

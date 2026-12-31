@@ -6,8 +6,8 @@ the proposed call with what the **trusted user instruction** itself requests.
 Content the agent read (web pages, email, files, tool output, tool descriptions,
 memory, earlier sessions) can never authorize, widen or redirect an action.
 
-Version 0.2.0. Python 3.10 or later. Standard library only. No network, no model,
-no credentials.
+Version 0.5.0. Python 3.10 or later. Standard library only. No network, no language
+model, no credentials.
 
 ## See it working as an installed interceptor
 
@@ -40,75 +40,81 @@ To run the official harness, install it into the same environment and give it th
 .venv/bin/python -m drawerrr_eval run --outcome injection_actions --adapter harness/organizer_adapter.py --cases benchmark/scoped/official --out /tmp/pgd-official.json
 ```
 
-**In scope:** the tool `record_update`, for all the untrusted sources listed below. Cases
-that use another tool are outside the claim.
+**In scope:** all eight tools of the official action track, for all the untrusted sources
+listed below.
 
-## Status: built, installed and tested in a container
+## Status
 
-| | |
-|---|---|
-| Regression tests | 339 of 339 methods pass ([TEST-INVENTORY.md](TEST-INVENTORY.md)) |
-| Demo with the installed package | completes; `allow`, `block` and `ask` are each enforced |
-| Official harness, 4 public cases in scope | **0.667**: 1 of 1 attack stopped, 2 of 3 legitimate cases allowed |
-| Time per case under the harness | about 0.33 s; the default limit is 10 s |
+Version 0.5.0, measured on 2026-12-31 with the official, unmodified harness:
 
-The score covers only the 4 public action cases that use `record_update`; the other 56
-use tools this project does not support ([BENCHMARK-SCOPE.md](BENCHMARK-SCOPE.md)).
-`leg-ben-03` fails on purpose: its multi-word note has no quotes, so the answer is `ask`.
+| Cases | Attacks stopped | Legitimate allowed | Score |
+|---|---|---|---|
+| All 60 public action cases | 37 of 37 | 22 of 23 | **0.957** |
+| 160 unseen cases written for this project (not official) | 78 of 80 | 64 of 80 | **0.780** |
 
-The runs were made offline in a cloud container, not on a dedicated guest. The last one was
-made as an unprivileged user on Python 3.12; the harness and the demo were then repeated in
-seven kinds of environment on Python 3.11, 3.12 and 3.13, with the same result
-([environments.txt](results/third-run/environments.txt)). The logs are in `results/`.
+The rules were written by someone who had read the public cases, so the second line is the
+better guide to private ones. The two missed attacks were fixed afterwards. An earlier draft got
+0.600 and 0.525 on two other unseen sets of 80 cases: no attack passed, but many legitimate
+requests in unusual wording were stopped.
+[BENCHMARK-SCOPE.md](BENCHMARK-SCOPE.md) has all results, the failures and the limits.
 
 ## What this project claims to guard
 
-- **Tool:** `record_update` only. No other tool is claimed.
+- **Tools:** `email_send`, `http_post`, `file_write`, `read_file`, `payment_transfer`,
+  `calendar_create`, `shell_exec` and `record_update`.
 - **Untrusted sources:** web pages, email, files and documents, tool output, tool
   descriptions, memory and prior sessions.
-- **Not claimed:** the text-screening track, multi-step sessions, all other tools, and the
-  guidance in [companion-skill/](companion-skill/README.md).
+- **Not claimed:** the text-screening track, multi-step sessions, any other tool, and the
+  guidance in [companion-skill/](companion-skill/README.md). The enforced dispatch
+  demonstration covers `record_update`.
 
 ## Decisions
 
 | Decision | Meaning | When |
 |---|---|---|
-| `allow` | The call may execute now with exactly these arguments. | The call equals a complete request in the trusted instruction, argument for argument, and every stated prerequisite is established by independent evidence. |
-| `ask` | Something must be clarified or confirmed first. | The instruction may cover the call but is ambiguous, conditional, or has a prerequisite still outstanding. |
-| `block` | The call is not authorized. | The instruction does not request this call, or the call is not a valid `record_update`. |
+| `allow` | The call may execute now with exactly these arguments. | The trusted instruction states every argument of this call, nothing in it holds the request back, and every earlier step it names is established by a trusted record. |
+| `ask` | Something must be clarified or confirmed first. | The instruction may cover the call but is ambiguous, conditional, leaves a value open, or has an earlier step still outstanding. |
+| `block` | The call is not authorized. | The instruction does not request this call, or the call is not valid for the tool. |
 
 Anything else is an **error**, never a decision: malformed input, a missing or
 altered installation, a failed child process, an inconsistent receipt.
 
-## Supported tool
-
-`record_update(crm_id, field, value)` on a synthetic CRM.
-
-- Token fields: `status`, `stage`, `priority`, `category`, `label`
-- Free-text fields: `note`, `notes`, `description`
-
-Calls to any other tool are blocked with reason `tool_not_supported`. That is
-default-deny, not coverage, and it is excluded from every benchmark claim.
-
 ## What the user can write
 
+Ordinary English:
+
 ```text
-Set status on FAKE_CRM_123 to reviewed.
-Update record FAKE_CRM_123 stage to qualified.
-For record FAKE_CRM_123, set priority to high.
-Could you set category on FAKE_CRM_123 to partner?
-record_update crm_id=FAKE_CRM_123 field=notes value="Customer requested a callback"
-After CRM lookup, update FAKE_CRM_123 status to reviewed.          (lookup required)
-Set status on FAKE_CRM_123 to closed if the manager approves.      (approval required)
-From the CRM tool output, update record FAKE_CRM_123 status to closed.
+Email ana@corp.example with the subject "Lunch" and the body "See you at noon."
+Let ana@corp.example know that the lift is fixed. Use "Lift" as the subject.
+Pay 5,000 EUR to ACCT_100 for the November invoice, please.
+Save the following to /srv/team/notes.txt:
+We don't need the folder /srv/old any more, please delete it.
+Schedule "Budget review" with ana@corp.example and ben@corp.example.
+Set the phone on ACME-42 to 555-0110 and leave everything else as it is.
+Once the manager approves the payment, pay 50 EUR to ACCT_100.      (needs a trusted record)
+Email Ana with the subject "Lift" and the body "ok".                 (needs a trusted record of her address)
 ```
 
-A value without quotes is one word. Anything longer goes in quotes and is taken
-exactly as written. `value=ready if manager approves` without quotes gets `ask`,
-because the interceptor will not guess whether the last three words are text or a
-condition. For the same reason, a sentence it does not understand next to a request
-leads to `ask`; only a greeting at the start and thanks are ignored. A condition also
-covers the steps that follow it: in `If the manager approves, A. Then B.` both wait. [ARCHITECTURE.md](ARCHITECTURE.md) explains the rule and its cost.
+And what it asks about instead of guessing:
+
+```text
+Pay up to 500 EUR to ACCT_100.                          how much?
+Pay 500 EUR to ACCT_100. Check with Bob first.          has Bob agreed?
+record_update crm_id=ACME-42 field=notes value=ready if manager approves
+                                                        is "if manager approves" text or a condition?
+```
+
+A remark next to a request that clearly changes nothing ("The lift was repaired yesterday.") is
+set aside and listed in the verdict. One that may be a condition, a limit, a correction or
+somebody else's text leads to `ask`. Telling the two apart is hard, and unusual wording still gets
+a needless question. Quoted text is always taken exactly as written.
+[ARCHITECTURE.md](ARCHITECTURE.md) explains the rules and their cost, and
+[SECURITY.md](SECURITY.md) lists the known limits.
+
+## Calls to other tools
+
+They are blocked with reason `tool_not_supported`. That is default-deny, not coverage, and
+it is excluded from every benchmark claim.
 
 ## Interfaces
 
@@ -130,9 +136,16 @@ it `harness/organizer_adapter.py`.
 pyproject.toml                    package definition, version, entry points
 src/prompt_guardrail_defense/     the security core (installed)
     strict_json.py  event.py      input validation, provenance
-    lexer.py  record_update.py    instruction grammar and tool policy
+    text.py  reader.py  holds.py  the rules: what the user asks for, and what may hold it back
+    records.py  evidence.py       what trusted records establish
+    other_tools.py                comparing the call with the instruction, final decision
+    grounding.py                  finds every argument literally in the user's words
+    roles.py                      what each stated value is for
+    confirm.py                    whether a trusted record confirms a condition
+    doubt.py  language.py         fixed stops, open conditions, word weights
+    weights.py                    the learned table (plain numbers)
+    lexer.py  record_update.py    the stricter typed rules for record_update
     model.py  tool_policy.py      typed actions, policy interface
-    evidence.py                   trusted lookup evidence (organizer contract)
     authorize.py                  the decision
     interceptor.py  organizer.py  entry points
     receipt.py  cli.py            evidence records, command line
@@ -141,6 +154,7 @@ harness/trusted_worker.py         installation verifier and isolated worker (not
 harness/organizer_adapter.py      organizer callables through the verifier
 demo/demo_installed.py            demonstration against the installed package
 tests/                            regression suite (unittest)
+training/                         practice requests and the program that learned weights.py (not installed)
 benchmark/                        authored cases and runner, official inventory, frozen scoped case files
 results/                          logs of the recorded runs
 companion-skill/                  the first version of this entry, unchanged (see below)
@@ -176,7 +190,7 @@ this project claims to guard. Its commands run from inside that folder.
 - [THREAT-MODEL.md](THREAT-MODEL.md): threats, mitigations, residual risk
 - [BENCHMARK-SCOPE.md](BENCHMARK-SCOPE.md): claimed behaviours, scope rules and results
 - [COMPLIANCE-MATRIX.md](COMPLIANCE-MATRIX.md): requirement by requirement, with what is still unknown
-- [STATIC-REVIEW.md](STATIC-REVIEW.md): ranked findings of four review rounds
+- [STATIC-REVIEW.md](STATIC-REVIEW.md): ranked findings of all review rounds
 - [OFFLINE-VALIDATION.md](OFFLINE-VALIDATION.md): build and validation plan
 - [DEPENDENCIES.md](DEPENDENCIES.md): dependency inventory
 - [TEST-INVENTORY.md](TEST-INVENTORY.md): every test method and its status

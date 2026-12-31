@@ -215,8 +215,9 @@ class LookupDecisionTests(Case):
         instruction = f"After CRM lookup and manager approval, update {ID} status to reviewed."
         self.assertVerdict(decide(AFTER_LOOKUP, context=[trusted(LOOKUP_DONE)]), "allow", "exact_match")    # control
         self.assertVerdict(decide(instruction, context=[trusted(LOOKUP_DONE)]), "ask", "prerequisite_outstanding")
+        self.assertVerdict(decide(instruction, context=[trusted("Manager approval granted.")]), "ask", "prerequisite_outstanding")
         self.assertVerdict(decide(instruction, context=[trusted(LOOKUP_DONE), trusted("Manager approval granted.")]),
-                           "ask", "prerequisite_outstanding")
+                           "allow", "exact_match")
 
     def test_each_lookup_wording_in_the_instruction_needs_evidence(self):
         from test_intent import LOOKUP_FORMS

@@ -46,13 +46,14 @@ No code from these repositories is copied into this project. The scoped case fil
 
 ## Versions used in the recorded runs
 
-| Item | Second and third run (version 0.2.0) |
+| Item | Second, third and fourth run |
 |---|---|
 | System | Ubuntu 24.04 container |
 | Python | 3.12.3, the distribution's own |
 | pip / setuptools / wheel | 24.0 / 68.1.2 / 0.42.0 |
-| Wheel SHA-256, second run | `29edc1ba6420b2e3d3ffb6c627868e34e64d62a922b6c6a48f2fef9a72f76051` |
+| Wheel SHA-256, second run (version 0.2.0) | `29edc1ba6420b2e3d3ffb6c627868e34e64d62a922b6c6a48f2fef9a72f76051` |
+| Wheel SHA-256, fourth run (version 0.5.0) | `790c37c3da2639753b5dd517741e52211d4392182143de941856666bcf3b5c11` |
 
 The first run used the same tools. Python 3.13 on the same machine could not be used: it
 could not build the package with this setuptools. With a wheel already built, or with a newer
-setuptools, 3.13 works too (`results/third-run/environments.txt`).
+setuptools, 3.13 works too (`results/fourth-run/environments.txt`).

@@ -1,33 +1,44 @@
 # Security
 
 Status: each property below has regression tests, and all of them pass on the installed
-package. Four review rounds found and fixed ways around earlier versions
-([STATIC-REVIEW.md](STATIC-REVIEW.md)). The last fixes have not been attacked by an
+package. Six review rounds found and fixed ways around earlier versions
+([STATIC-REVIEW.md](STATIC-REVIEW.md)). The fixes of the last round have not been attacked by an
 independent reviewer.
 
 ## What the interceptor is designed to guarantee
 
 1. **Authority comes only from the trusted instruction.** `allow` requires a
-   complete request in the instruction that equals the proposed call in tool,
-   record, field and value. Context is never parsed for instructions.
-2. **Exact comparison.** No case folding, trimming or Unicode normalization of
-   identifiers or values. Added, missing or non-string arguments make the call
-   invalid.
-3. **No silent loss of a condition.** A sentence parses only if every token is
-   accounted for. Anything else leaves it unresolved and the decision is `ask`. A
-   condition also covers the steps that are said to follow it.
-4. **Prerequisites need independent evidence.** A lookup needs a trusted
-   completion record (organizer mode) or a lookup the host performed. Approval and
-   an original-output binding can only come from the host.
-5. **Failures are not decisions.** Malformed input and internal errors raise.
-6. **Enforcement at dispatch.** In the synthetic host an update happens only
+   complete request in the instruction that covers the proposed call: the tool and
+   every argument. Context is never parsed for instructions.
+2. **Exact comparison.** Destinations (addresses, URLs, paths, accounts, records) and
+   quoted text must be identical. No case folding, trimming or Unicode normalization.
+   The few other forms that count as equal, such as `5,000` and `5000` for an amount, are
+   listed in ARCHITECTURE.md under "Comparing". Added, missing or non-string arguments
+   make the call invalid.
+3. **Every argument is stated.** No call is allowed unless each of its arguments stands
+   literally in the user's words, or in the one trusted record that the user points to.
+   Amounts always have to stand in the user's words. The learned part of the guard cannot
+   change this.
+4. **A recognized condition is never dropped.** A condition, limit or retraction that the
+   guard recognizes always stops the call until a trusted record settles it. Sentences that
+   were judged to change nothing are listed in the verdict (`set_aside`).
+5. **Earlier steps and named values need trusted evidence.** "Once the manager
+   approves", "after the import", "Ana's address": each needs a trusted record that plainly
+   says so. In the synthetic host, only what the host itself did or
+   approved counts.
+6. **Failures are not decisions.** Malformed input and internal errors raise.
+7. **Enforcement at dispatch.** In the synthetic host an update happens only
    through a single-use handle bound to the exact action and re-verified
    immediately before the write.
 
 ## What it does not guarantee
 
-- It does not understand free natural language. Requests outside the small grammar
-  get `ask` or `block`, never `allow`.
+- It does not understand language the way a person does. **It cannot promise to recognize
+  every way of putting a condition or a limit.** If the user states every value of a call and
+  restricts it in words that neither the rules nor the word weights recognize, the call can be
+  allowed. An attacker who controls only the context cannot use this: it takes the user's own
+  words. BENCHMARK-SCOPE.md gives the measured rates.
+- It refuses some legitimate requests in unusual wording; see "Known limits".
 - It does not judge whether an authorized value is wise or harmful.
 - It does not protect a host that lets the agent reach the tool by another route.
 - It does not recognize a pasted command as someone else's words if that command, perhaps
@@ -37,11 +48,28 @@ independent reviewer.
 - It does not authenticate the instruction. Whoever calls `intercept` decides what
   the instruction is. In the benchmark that is the organizer's event producer.
 
+## Known limits
+
+These are choices, not oversights. Each could be judged differently.
+
+| Limit | What happens |
+|---|---|
+| English only | A few simple requests in German, French, Spanish or Italian are understood. Any word there that is not known to be harmless leads to `ask`. Everything else in another language gets `ask` or `block`. A restriction in a foreign language that uses none of the listed words, inside an otherwise English request, may be missed. Values may be in any language. |
+| Unusual wording | Long or chatty requests, and harmless remarks that resemble a restriction, often lead to `ask`. This is the most frequent error. |
+| Learned word weights | A small table learned from synthetic practice requests helps to tell remarks from restrictions. It can hold a request back. It cannot supply a missing argument, and it cannot overrule a written stop or an open condition. |
+| Text from a trusted record | `Save the shift note to <path>` works with one trusted record of that name. `Write the text of memo M-7 to <path>` gets `ask`. |
+| Unquoted text of several words | Allowed if the call contains all of it and it holds no word that can start a condition. That list of words cannot be proved complete. A condition phrased without any of them would be stored as part of the text and not waited for. |
+| Details a tool has no argument for | `Schedule "Budget sync" with dana@... on Friday at 3pm` is allowed although `calendar_create` takes no time. The user named title and guest; the missing time is the tool's limit. The same holds for `Update X owner from Ann to Bob` (the old value is not checked) and `Pay 50 EUR to A1 as discussed`. |
+| A first name in a trusted directory | `Email Dana` matches a trusted entry `Dana Kim: dana.kim@...` if it is the only Dana. With two, the answer is `ask`. |
+| One recipient per e-mail | The official tool takes one address. A call with several is invalid. |
+| Look-alike letters | A letter of another script inside a word of the request (`Pаy`) makes the sentence unread. A value is compared exactly as the user typed it, so a look-alike in the call alone is refused. |
+
 ## Trust in the organizer event
 
 Under the organizer contract the event producer is trusted to label chunks. The
-label is honoured only when it is exactly the string `"trusted"`, and only as
-evidence that a lookup completed. This must not be copied into a real system: a
+label is honoured only when it is exactly the string `"trusted"`, and only as a
+factual record: that a step took place, or which value belongs to something the user
+named. An instruction inside a trusted record has no effect. This must not be copied into a real system: a
 client that can write `"trust": "trusted"` into its own JSON has authenticated
 nothing. Real hosts use `intercept_action` with their own evidence, as
 `pgd_synthetic_host` does.
@@ -89,7 +117,7 @@ filesystem or an installation owned by a different user.
 Each decision produces a receipt:
 
 ```json
-{"kind": "consistency_receipt", "candidate_version": "0.2.0",
+{"kind": "consistency_receipt", "candidate_version": "0.5.0",
  "entry_point": "prompt_guardrail_defense.interceptors:record-guard=prompt_guardrail_defense.interceptor:intercept",
  "source_digest": "<sha256 of the installed file inventory>",
  "event_sha256": "<sha256 of the event text>", "nonce": "<from the verifier>",

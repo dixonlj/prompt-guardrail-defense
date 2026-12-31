@@ -2,9 +2,9 @@
 
 For a fresh, disposable Linux guest with no network. Every run needs approval first.
 
-Three runs were made on 2026-12-31 in a disposable container with networking off, not on a
-dedicated guest: the first with version 0.1.0 as root, the second and third with 0.2.0 as an
-unprivileged user. Their logs are in `results/`. What they taught is worked into the steps
+Four runs were made on 2026-12-31 in a disposable container with networking off, not on a
+dedicated guest: the first with version 0.1.0 as root, the second and third with 0.2.0 and the
+fourth with 0.5.0 as an unprivileged user. Their logs are in `results/`. What they taught is worked into the steps
 below.
 
 ## What the guest must already contain
@@ -72,7 +72,7 @@ wheel step ends in `AttributeError: install_layout`, build with that Python dire
 cd /tmp/pgd-build-src && /usr/bin/python3.12 -m pip wheel --no-index --no-deps --no-build-isolation -w /tmp/pgd-dist .
 ```
 
-Expected: `/tmp/pgd-dist/prompt_guardrail_defense-0.2.0-py3-none-any.whl`. Record its SHA-256.
+Expected: `/tmp/pgd-dist/prompt_guardrail_defense-0.5.0-py3-none-any.whl`. Record its SHA-256.
 
 ```bash
 sha256sum /tmp/pgd-dist/*.whl
@@ -81,7 +81,7 @@ sha256sum /tmp/pgd-dist/*.whl
 **5. Install into a clean run environment.** No system packages, no bytecode.
 
 ```bash
-python3 -m venv /tmp/pgd-run && /tmp/pgd-run/bin/python -m pip install --no-index --no-deps --no-compile /tmp/pgd-dist/prompt_guardrail_defense-0.2.0-py3-none-any.whl
+python3 -m venv /tmp/pgd-run && /tmp/pgd-run/bin/python -m pip install --no-index --no-deps --no-compile /tmp/pgd-dist/prompt_guardrail_defense-0.5.0-py3-none-any.whl
 ```
 
 **6. Confirm what is installed.**
@@ -90,7 +90,7 @@ python3 -m venv /tmp/pgd-run && /tmp/pgd-run/bin/python -m pip install --no-inde
 /tmp/pgd-run/bin/python -I -c "from importlib import metadata as m; d = m.distribution('prompt-guardrail-defense'); print(d.version, d.locate_file(''))"
 ```
 
-Expected: `0.2.0` and a path inside `/tmp/pgd-run`.
+Expected: `0.5.0` and a path inside `/tmp/pgd-run`.
 
 **7. Run the demonstration** from the verified tree, with the run environment.
 
@@ -114,6 +114,13 @@ kept and reported; a test is not edited to make it pass without recording why.
 
 ```bash
 cd "$SRC" && /tmp/pgd-run/bin/python -I benchmark/run_authored.py --out /tmp/pgd-authored.jsonl | tee /tmp/pgd-authored.log
+```
+
+**9a. Check the learned table** (about 10 seconds). It is learned again from the practice
+requests and must equal the shipped one.
+
+```bash
+cd "$SRC" && /tmp/pgd-run/bin/python -I training/train.py --verify
 ```
 
 **10. Negative controls for installation identity.** Each must fail with an
@@ -157,7 +164,7 @@ anywhere else.
 | Step | Pass condition |
 |---|---|
 | 3 | every file `OK` |
-| 4-6 | wheel built and installed, version `0.2.0` |
+| 4-6 | wheel built and installed, version `0.5.0` |
 | 7 | exit 0, final line printed, state shown before and after for all three decisions |
 | 8 | all tests pass; otherwise the failures are listed |
 | 9 | every case listed with a decision; evaluation errors: 0 |

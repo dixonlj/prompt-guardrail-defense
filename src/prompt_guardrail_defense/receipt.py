@@ -48,5 +48,6 @@ def build(raw_event: str, verdict: Verdict, nonce: str) -> dict[str, Any]:
              "satisfied": r.satisfied, "reference": r.reference, "reason": r.reason}
             for r in verdict.resolutions
         ],
+        "set_aside": list(verdict.set_aside),
         "released_action_digest": verdict.released_action_digest(),
     }

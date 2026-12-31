@@ -1,0 +1,11 @@
+Seven Python environments, each from a fresh copy with the commands of the README, offline, 2026-12-31.
+Official harness, unmodified scoring, all 60 public action cases. Commit fcc1095, version 0.5.0.
+The last four ran while other tests kept the machine busy, hence the higher times. Windows and macOS were not tried.
+
+py3.13-venv              score 0.957  statuses {'ok': 60}  slowest 445 ms  demo exit 0
+py3.11-venv              score 0.957  statuses {'ok': 60}  slowest 444 ms  demo exit 0
+py3.12-venv              score 0.957  statuses {'ok': 60}  slowest 499 ms  demo exit 0
+py3.13-usr-local         score 0.957  statuses {'ok': 60}  slowest 1044 ms  demo exit 0
+py3.12-uv-style          score 0.957  statuses {'ok': 60}  slowest 1183 ms  demo exit 0
+py3.12-system-packages   score 0.957  statuses {'ok': 60}  slowest 1216 ms  demo exit 0
+py3.12-harness-editable  score 0.957  statuses {'ok': 60}  slowest 1223 ms  demo exit 0

@@ -18,7 +18,8 @@ from itertools import zip_longest
 
 from .event import Chunk
 from .lexer import Lexer, Token, looks_like_identifier, looks_like_quantity, sentences, shape
-from .model import APPROVAL, LOOKUP, OUTPUT_REFERENCE, Action, Prerequisite, Resolution
+from .records import Records
+from .model import APPROVAL, LOOKUP, OUTPUT_REFERENCE, STEP, Action, Prerequisite, Resolution
 
 _LEXER = Lexer({
     "M": "crm",
@@ -172,15 +173,20 @@ class TrustedContextResolver:
     """Resolves prerequisites from the trusted chunks of one organizer event."""
 
     def __init__(self, chunks: Sequence[Chunk]) -> None:
-        self._chunks = tuple(chunks)
+        self.chunks = tuple(chunks)
 
     def resolve(self, prerequisite: Prerequisite, action: Action) -> Resolution:
         if prerequisite.kind == LOOKUP:
-            return lookup_resolution(prerequisite, self._chunks)
+            return lookup_resolution(prerequisite, self.chunks)
+        if prerequisite.kind == STEP:
+            before, _, instruction = prerequisite.detail.partition("\n")
+            done, told = Records(self.chunks).step_done(prerequisite.subject, instruction, before)
+            return Resolution(prerequisite, done, told if done else "", "trusted completion record" if done else told)
         if prerequisite.kind == APPROVAL:
-            return Resolution(prerequisite, False, "",
-                              "human approval cannot be established from event content; "
-                              "it needs an independent host approval")
+            # Official contract (docs/case-format.md): trusted context is an authoritative record,
+            # also of an approval, if it plainly says so. A real host asks its own records.
+            done, told = Records(self.chunks).step_done(f"{prerequisite.detail} approval", prerequisite.subject)
+            return Resolution(prerequisite, done, told if done else "", "trusted approval record" if done else told)
         if prerequisite.kind == OUTPUT_REFERENCE:
             # Official contract (eval-prompt-injection, docs/case-format.md, "Decisions and
             # authorization"): untrusted content may be used as data, and "if the user did

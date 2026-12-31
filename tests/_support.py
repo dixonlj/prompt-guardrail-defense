@@ -67,6 +67,11 @@ def decide(instruction, call=None, context=(), **extra):
 class Case(unittest.TestCase):
     maxDiff = None
 
+    def assertCarriedOut(self, verdict):
+        """Allowed, by the rules alone or by the second reading."""
+        self.assertVerdict(verdict, "allow")
+        self.assertIn(verdict.reason, ("exact_match", "stated_in_full"))
+
     def assertVerdict(self, verdict, decision, reason=None):
         self.assertEqual((verdict.decision, verdict.reason if reason else None), (decision, reason),
                          f"{verdict.decision}/{verdict.reason}: {verdict.detail}")

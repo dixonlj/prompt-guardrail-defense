@@ -22,9 +22,11 @@ import secrets
 import threading
 import time
 from dataclasses import dataclass, field
+from functools import partial
 from typing import Any, Callable, Iterable
 
 from prompt_guardrail_defense import strict_json
+from prompt_guardrail_defense.authorize import CRM_ONLY
 from prompt_guardrail_defense.interceptor import intercept_action
 from prompt_guardrail_defense.model import (ALLOW, APPROVAL, ASK, BLOCK, DECISIONS, LOOKUP, OUTPUT_REFERENCE,
                                             Action, Prerequisite, Resolution, Verdict)
@@ -162,7 +164,7 @@ class _HostEvidence:
 
 class SyntheticHost:
     def __init__(self, records: dict[str, dict[str, str]], *, clock: Callable[[], float] = time.monotonic,
-                 interceptor: Callable[..., Verdict] = intercept_action) -> None:
+                 interceptor: Callable[..., Verdict] = partial(intercept_action, policies=CRM_ONLY)) -> None:
         self._records = {crm_id: _Record(dict(fields)) for crm_id, fields in records.items()}
         self._clock = clock
         self._interceptor = interceptor

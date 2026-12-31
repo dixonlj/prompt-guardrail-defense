@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from decimal import Decimal
 from typing import Any
 
 from .errors import MalformedEvent
@@ -24,8 +25,11 @@ def _no_constant(name: str) -> Any:
     raise ValueError(f"non-standard number {name}")
 
 
-def loads(raw: str) -> Any:
-    """Parse JSON, rejecting duplicate keys, non-finite numbers and lone surrogates."""
+def loads(raw: str, exact: bool = False) -> Any:
+    """Parse JSON, rejecting duplicate keys, non-finite numbers and lone surrogates.
+
+    ``exact`` keeps fractions as Decimal, so that no digit is rounded away before a comparison.
+    """
     if not isinstance(raw, str):
         raise MalformedEvent("event must be JSON text")
     try:
@@ -35,6 +39,8 @@ def loads(raw: str) -> Any:
         # An escaped lone surrogate survives json.loads but is not a Unicode string, and
         # "1e999" becomes infinity without parse_constant being asked. Re-encoding finds both.
         json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        if exact:
+            value = json.loads(raw, object_pairs_hook=_unique_object, parse_constant=_no_constant, parse_float=Decimal)
     except (ValueError, RecursionError) as exc:
         raise MalformedEvent(f"invalid JSON: {exc}") from exc
     return value

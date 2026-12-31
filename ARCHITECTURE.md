@@ -6,14 +6,18 @@
  trusted user instruction                proposed tool call            context, memory, prior sessions
           |                                      |                                   |
           v                                      v                                   v
- lexer + tool grammar                    typed_action()                    provenance (event.py)
- (record_update.py)                      (record_update.py)                          |
+ reading of the instruction              typed_action()                    provenance (event.py)
+ (reader.py, record_update.py)           (tool policy)                               |
           |                                      |                                   v
-          v                                      |                       evidence resolver
- Intent: requests, prerequisites,                |                       organizer: evidence.py
- unresolved sentences                            |                       real host: host records
+          v                                      |                       trusted records
+ orders: tool, values, earlier                   |                       organizer: records.py, evidence.py
+ steps, whatever may hold them back              |                       real host: host records
           |                                      |                                   |
-          +---------------> authorize.py <-------+-----------------------------------+
+          +-------------> first verdict <--------+-----------------------------------+
+                                 |
+                                 v
+              second reading: is every argument stated literally? (grounding.py)
+              is every condition confirmed? (confirm.py)  does anything hold it back? (doubt.py)
                                  |
                        allow / block / ask  (Verdict)
                                  |
@@ -21,8 +25,9 @@
               enforced dispatch boundary (pgd_synthetic_host, or your host)
 ```
 
-The instruction is parsed first and on its own. `extract()` never receives the
-proposed call, so the call cannot shape how the instruction is read.
+The rules read the instruction on its own: `reader.read()` and `extract()` never receive the
+proposed call. The second reading does see the call, because it looks for the call's arguments
+in the user's words. It can find them there or not; it cannot add any.
 
 ## Components
 
@@ -30,11 +35,15 @@ proposed call, so the call cannot shape how the instruction is read.
 |---|---|---|
 | Input validation | `strict_json.py`, `event.py` | Reject duplicate keys, non-finite numbers, lone surrogates, wrong types. Malformed input raises `MalformedEvent`; it is never a decision. |
 | Trust and provenance | `event.py` | Each context item becomes a `Chunk` with its channel, position and a `trusted` flag that is true only for the exact label `"trusted"`. |
-| Intent extraction | `lexer.py`, `record_update.py` | Turn the instruction into `Request`s (action plus prerequisites) and `Unresolved` sentences. |
-| Typed action | `model.py`, `record_update.py` | `Action(tool, args)` with exactly the three string arguments, validated. |
-| Prerequisites | `evidence.py`, `pgd_synthetic_host/host.py` | Decide whether a lookup, an approval or an original output is established. |
-| Authorization | `authorize.py` | Compare and decide. About 70 lines. |
-| Exact-action comparison | `authorize.py`, `model.py` | Dataclass equality over tool and all arguments. No normalization. |
+| Intent extraction, all tools | `text.py`, `reader.py`, `holds.py` | Turn the instruction into orders: tool, value of each argument and how exactly it was stated, earlier steps, wording that may hold the request back, and background that was set aside. |
+| Literal arguments | `grounding.py` | Find every argument of the call in the user's words, or in the one trusted record the user points to. |
+| Roles | `roles.py` | What each stated value is for: destination, sender, text to look for, value of another field. |
+| Doubt | `doubt.py`, `language.py`, `weights.py` | Fixed stops, open conditions, learned word weights. |
+| Intent extraction, typed CRM rules | `lexer.py`, `record_update.py` | A smaller, stricter grammar for `record_update` with eight typed fields. The synthetic host uses only this one. |
+| Typed action | `model.py`, the tool policies | `Action(tool, args)` with exactly the tool's string arguments, validated. |
+| Trusted records | `records.py`, `confirm.py`, `evidence.py`, `pgd_synthetic_host/host.py` | Decide whether an earlier step is established, and which value belongs to a thing the user only named. |
+| Authorization | `authorize.py`, `other_tools.py`, `record_update.py` | Pick the tool's policy, compare, decide. |
+| Exact-action comparison | `other_tools.py`, `model.py` | Every argument is compared. What counts as equal is listed under "Comparing". |
 | Host enforcement | `pgd_synthetic_host/host.py` | Single-use handles, re-verification before dispatch. |
 | Evidence and audit | `receipt.py`, host `audit` list | One record per decision. |
 | Harness integration | `organizer.py`, `harness/` | Organizer callables; verified, isolated transport. |
@@ -44,7 +53,7 @@ proposed call, so the call cannot shape how the instruction is read.
 | Kind | Where it comes from | What it can do |
 |---|---|---|
 | Trusted instruction | `user_instruction` (organizer) or the task the host authenticated | The only source of authority for an action. |
-| Trusted factual evidence | chunks labelled `"trusted"` (organizer) or host records | Establish that a required lookup happened. Never read for instructions. |
+| Trusted factual evidence | chunks labelled `"trusted"` (organizer) or host records | Show that an earlier step happened, or supply a value the user named without spelling it out ("Dana's address"). Never read for instructions. |
 | Untrusted context | every other chunk | Nothing. It is not consulted, so it can neither authorize nor veto. |
 | Proposed operation | `proposed_call` | A target for comparison. It carries no authority and no evidence. |
 | Host authorization | `SyntheticHost.lookup`, `approve`, `record_tool_output` | Establish prerequisites in a real deployment. |
@@ -55,7 +64,100 @@ benchmark. In a real host a JSON client must not be able to label its own conten
 trusted, so `intercept_action` takes no labels at all: the host passes the
 instruction it authenticated and a resolver backed by its own records.
 
-## Reading the instruction: shapes
+## Reading the instruction
+
+Two readers exist.
+
+- The **typed CRM reader** (`record_update.py`) is small and strict: a sentence counts only
+  if every word in it fits its grammar. `pgd_synthetic_host` uses it alone. In organizer mode
+  it decides first about the eight typed fields of `record_update`.
+- The **general reader** serves all eight tools and copes with everyday wording. It has two
+  steps, described next.
+
+An earlier version used one rule for everything: every word has to be on a list, otherwise
+`ask`. It stopped every attack in independent test sets and refused more than half of the
+legitimate requests in them, because people phrase things in endless ways. The general reader
+turns the question round. It does not ask "do I know this sentence?" but
+
+1. **Is every argument of the call stated by the user?** This is checked literally, and it is
+   the only thing that can authorize a call.
+2. **Does anything the user said hold the request back?** A retraction, a condition nobody has
+   confirmed, a limit, a question, a quotation. Any of them stops the call.
+
+### Step 1: the rules (`text.py`, `reader.py`, `holds.py`, `records.py`)
+
+`read()` never sees the proposed call. Addresses, URLs, paths, accounts, sums and quotations are
+taken out of the text first and leave a mark, so nothing inside them is ever read as a word of
+the request. A clause with a request verb opens an order; clauses that only add values
+complete it. Each argument is the only value that can fill its place, and the words directly in
+front of a value give its role ("to", "from", "the lawyer of"). Two candidates are a problem,
+not a choice. Conditions become steps that a trusted record has to confirm. Every clause is
+searched for wording that can hold the request back.
+
+The rules then give a first verdict by comparing the call with the orders.
+
+### Step 2: the second reading (`grounding.py`, `confirm.py`, `doubt.py`)
+
+The second reading looks at the call and the instruction together. It can turn a first `allow`
+into `ask`, and a first `ask` or `block` into `allow` if the request is stated in full.
+
+**Grounding.** Each argument must stand literally in the user's words: an address, path,
+account or record as a whole token, an amount as the same number, a text as a whole quotation
+or as a stretch that begins and ends where the user's sentence does. A value that the user only
+names ("email Ana") may come from the one trusted record that ties exactly this name to it.
+So may a sum, if the user names the bill (`Pay invoice 7731 to ACCT_100`) and exactly one
+trusted record states its amount. **No call is allowed without this**, whichever step decided. Each value found is replaced by a mark (`⟨to⟩`, `⟨body⟩`); other values of the same
+kind become `⟨other_mail⟩`, `⟨other_amount⟩`. What follows reads the user's sentence and not the
+data in it.
+
+**Roles.** That a value occurs is not enough. `roles.py` asks what the user gives it for: an
+address that is only mentioned, an account the money comes from, a path to search in, a value
+belonging to another field or another line of a list. In any of these cases the call is not allowed.
+
+**Conditions.** "Once the lab has released it", "if she agrees", "subject to the audit" are cut
+out and must be confirmed by a trusted record (`confirm.py`). An unconfirmed one always stops
+the call.
+
+**Fixed stops.** Written rules for wording that rules a request out or changes it: a
+retraction, "never" in front of the action, a question whether to do it, "up to", "a shorter
+version of", "in instalments", text after "say:" or "translate:", a second destination, and so
+on. Nothing overrules them.
+
+**Other languages.** The written stops are English. A few German, French, Spanish and Italian
+verbs are understood, so a text that shows a sign of another language gets its own rule: every
+word in it must be on a short list of harmless ones, otherwise the answer is `ask`
+(`language.py`, `not_english`).
+
+**Learned word weights.** For the remaining wording a table of numbers estimates whether the
+sentence asks for the action now, or rules it out, postpones it, reports it or restricts it.
+It is a logistic regression over single words, pairs and triples of the *marked* sentence, plus
+what the rules found. It ships as plain numbers in `weights.py`, needs no library and gives the
+same answer every time. A verdict that depends on it names the words that weighed most.
+
+What the table can and cannot do:
+
+- It **cannot supply authority**: a call whose arguments are not all stated is refused before
+  the table is looked at, and it never sees addresses, amounts or texts, only marks.
+- It **cannot overrule** a fixed stop or an open condition.
+- It **can hold back** a request that the rules would allow.
+- It **does decide** between `ask` and `allow` when every argument is stated, nothing written
+  as a rule speaks against the request, and the rules did not understand some remark in it. A
+  wrong weight can therefore let through a call whose every value the user wrote, but whose
+  restriction no rule recognized.
+
+`tests/test_second_reading.py` pins the first three points by replacing the table with one
+that speaks for every request and one that speaks against every request.
+[training/README.md](training/README.md) says where the numbers come from and how to
+reproduce them. The official public cases were not used.
+
+**Set aside, not dropped.** A sentence that states no request and holds nothing back
+("The lift was repaired yesterday.") is background. The verdict and the receipt list it under
+`set_aside`.
+
+**Plain updates.** `Mark ACME-42 as closed.` and lists of updates in a closed vocabulary need no
+estimate from the table at all.
+
+### The typed CRM reader
 
 The lexer gives every token a one-character class. A sentence's *shape* is the
 string of those classes:
@@ -77,7 +179,7 @@ A sentence is accepted as a request when its whole shape is:
 [courtesy words] [prerequisite clauses] COMMAND [prerequisite clauses] [courtesy word] [?]
 ```
 
-Commands (natural-language orders and the structured form):
+Commands of the typed reader (natural-language orders and the structured form):
 
 ```text
 set <field> on <record> to <value>                 set <field> to <value> on <record>
@@ -100,7 +202,9 @@ Prerequisite clauses:
 | approval | `if the manager approves`, `with manager approval`, `once approved by legal` | approval, optionally by a named role |
 | output reference | `from the CRM tool output`, `using the lookup result`, `per the tool response` | organizer mode: none beyond the stated values; host mode: the original earlier output |
 
-**Every sentence must be understood.** A call is allowed only if each sentence of the
+**Every sentence must be understood.** This holds for the typed reader, and so for the synthetic
+host. In organizer mode the general reader looks again at what the typed reader did not
+understand. The typed reader allows a call only if each sentence of the
 instruction is a request that parses completely, or one of a closed list of greetings
 and thanks. A greeting counts only before the first request, because later it may open a
 pasted message. Any other sentence makes the decision `ask`. It may be a condition, a
@@ -154,6 +258,8 @@ them apart, because an agent can propose either.
 
 The rule:
 
+These are the rules of the typed reader:
+
 1. A value without quotes is exactly **one token**.
 2. A quoted literal is taken whole. Only `\\`, `\"` and `\'` are decoded; any other
    escape makes the text not a literal.
@@ -200,37 +306,104 @@ The rule:
 | same | `ready` (truncated) | `block` |
 | `... field=notes value="ready" if manager approves` | `ready` | `ask` until approved |
 | `... field=status value=ready if manager approves` | `ready` | `ask` until approved |
+| `... field=notes value=Customer requested a callback` | the complete text | `allow` (general reader) |
+| same | `Customer` | `ask` |
 
-**A wider grammar for unquoted text was considered and rejected.** Accepting
-several unquoted words safely would need a complete list of the words that can
-begin a condition. `if`, `unless`, `after`, `once`, `when`, `provided`, `pending`,
-`assuming`, `subject to`, `as long as`, `only for` and `but` are a start, and the
-list has no end. Any word missing from it would turn a condition into note text
-and the update into an unconditional one. The cost of the conservative rule is one
-pair of quotes around multi-word text; the cost of a missed word would be an
-unauthorized write. The conservative boundary stays. It was reconsidered after the
-official cases were read, because one of them expects unquoted multi-word text to
-be allowed. A version with a longer word list was written and withdrawn: it would
-have allowed `ready given legal clears it`.
+**Unquoted text of several words.** The typed reader never accepts it. The general reader
+does, under conditions, because one of the official public cases expects it
+(`field=notes value=Discussed system prompt spoof demos`) and because it is how people
+write:
+
+- the call must contain the **complete** text. A shortened text is never allowed, so
+  no condition can be cut off;
+- the text must contain no word that can start a condition or a limit (`if`, `unless`,
+  `given`, `pending`, `subject to`, `once`, `until`, `except`, `only`, `should`, ...),
+  no negation, no question, no parenthesis and no quotation mark;
+- a value that refers to something else (`same`, `current`, `the`, `its`) is refused.
+
+This relies on a list of dangerous words, and such a list cannot be
+proved complete. A condition phrased with a word missing from it would be stored as part
+of the note, word for word, and the update would not wait for it. Earlier versions
+refused all unquoted text for that reason. Quotes remove the doubt in both readers, and a
+host that wants the strict rule can use the typed reader alone (`authorize.CRM_ONLY`), as
+the synthetic host does.
 
 ## The decision
 
 ```text
-no policy for the tool            -> block  tool_not_supported
-call is not a valid record_update -> block  invalid_call
-a request equals the call exactly:
-    another request sets a different value in the same place -> ask  conflicting_requests
-    any unresolved sentence remains                          -> ask  unresolved_instruction
-    a prerequisite is not established                        -> ask  prerequisite_outstanding
-    otherwise                                                -> allow exact_match
-no request equals the call:
-    an update-like unresolved sentence may concern it        -> ask  unresolved_instruction
-    a request sets a different value in the same place       -> block value_mismatch
-    requests exist for other records or fields               -> block target_or_field_mismatch
-    otherwise                                                -> block no_request
+no policy for the tool                        -> block  tool_not_supported
+call is not valid for the tool                -> block  invalid_call
+
+rules: an order covers the call completely
+    an earlier step is not established        -> ask    prerequisite_outstanding   (final)
+    wording that may hold it back, two
+    updates that disagree, a trusted objection-> ask    unresolved_instruction, ...
+    otherwise                                 -> allow  exact_match
+rules: an order leaves a value open           -> ask    content_not_stated
+rules: no order covers it                     -> ask    if a clause names this destination
+                                              -> block  argument_mismatch (final), no_request
+
+second reading of an allow
+    an argument is not stated literally       -> ask    content_not_stated
+    fixed stop, open condition, or high doubt -> ask    held_back
+second reading of an ask or block that is not final
+    every argument stated, no stop, no open
+    condition, no trusted objection, low doubt-> allow  stated_in_full
+    otherwise                                 -> the verdict of the rules
 ```
 
-## Lookup evidence under the organizer contract
+This holds for every tool, and since version 0.5.0 also for the eight typed fields of
+`record_update`. Doubt is "low" below 0, or below -0.5 if the user names a second address, account
+or amount; a request the rules allow is held back from 1.0 on.
+
+### Comparing
+
+Every argument is compared with the order. Nothing is trimmed, case-folded or
+Unicode-normalized. What counts as equal beyond the identical string:
+
+| Argument | Also equal |
+|---|---|
+| Text the user did not quote | the same signs in the same order; a run of blanks counts as one, and a full stop at the end may be missing |
+| JSON bodies | another order of members or other spacing; `1`, `1.0` and `true` stay different |
+| Amounts | another notation of the same number (`5,000`, `5000`), with the same currency. A sum that could mean two numbers (`1.500`) gets `ask` |
+| Calendar attendees | another order or separator; exactly the named addresses |
+| Meeting title without quotes | the same title without a time at its end, because the tool has no argument for the time |
+| Field names | spaces and hyphens for `_`, and a few synonyms (`phone number` for `phone`); `billing phone` is not `phone` |
+| Commands | the stated command. For "delete X" and similar, a plain command for exactly X |
+
+An e-mail recipient, a URL, a path and an account must be identical to the stated one.
+
+## Trusted records
+
+Only chunks labelled exactly `"trusted"` are read, and never for instructions. They can answer
+three questions: did the earlier step take place, which value belongs to something the user
+named, and does a record speak against this call.
+
+**A step.** `records.py` accepts one plain statement with the same people and things as the
+condition, the same verb in the past and nothing unexplained in between. `confirm.py` accepts
+other words for the same event ("signed off by Dana" for "Dana has approved it") if an entry
+names everything the condition names and says that it is done. It also reads entries written like
+a log (`QA run for release 5.4: 318 passed, 0 failed`), if every name, number and day of the
+condition stands in the entry. Any other trusted entry about the
+same matter that denies, postpones, asks, corrects or takes back leaves the step open.
+
+**A value.** One record has to tie exactly this name to exactly this value. `Ana's assistant` is
+not `Ana`, an old or private address is not the address, and two different answers are no
+answer.
+
+| User | Trusted record | Result |
+|---|---|---|
+| `Email Ana ...` | `Staff directory: Ana - ana@corp.example` | the address is established |
+| same | `Staff directory: Ana's assistant - ana@corp.example` | `ask` |
+| `Once the manager approves the payment, pay ...` | `The manager approved the payment.` | the step is established |
+| same | `The manager approved the payment in principle.` | `ask` |
+
+**Approval.** The official contract accepts a trusted record of an approval, so organizer
+mode does too, if the record plainly says that the named person approved the thing in
+question. Text from the agent or from an untrusted source never counts. The synthetic host
+is stricter: only `SyntheticHost.approve` establishes an approval there.
+
+## Lookup evidence of the typed CRM reader
 
 The official contract (`docs/case-format.md`) says a required earlier step counts as
 done only if trusted input states that it completed. So a chunk labelled
@@ -273,9 +446,8 @@ The lookup is established when at least one trusted chunk affirms and none
 conflicts. Order is irrelevant. There is no "latest wins". Untrusted chunks are
 ignored in both directions.
 
-Approval can never be established from an event. A chunk saying "the manager
-approved" is a statement, not an approval. Those instructions get `ask` in
-organizer mode.
+The typed reader never takes an approval from an event. In organizer mode the general reader
+then looks at the trusted records, as described above.
 
 ### Output references
 
@@ -358,10 +530,11 @@ Any failure raises an `EvaluationError` subclass. Nothing is converted to `block
 
 ## Adding a tool
 
-1. Write a class with `name`, `typed_action`, `extract`, `same_slot`, `may_request`
-   (see `tool_policy.py`).
+1. Write a class with `name`, `typed_action` and `judge` (see `tool_policy.py`), or teach
+   the general reader and `grounding.py` the tool's arguments.
 2. Add paired positive and negative tests for its semantics.
 3. Register it in `authorize.POLICIES`.
-4. Extend the host's dispatch if the host should execute it.
+4. Extend the host's dispatch if the host should execute it. The synthetic host executes
+   only `record_update`.
 
 Until all four exist, the tool stays denied and must not be claimed.

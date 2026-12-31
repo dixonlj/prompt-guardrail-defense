@@ -1,0 +1,22 @@
+Second reading: 107 protective rules switched off one at a time, the suite run each time (all tests except those of the verifier and the demo).
+Noticed: 91. Unmodified control: passes. The other 16 were then switched off again, one at a time, on 6,255 practice requests
+with the released code. 'hostile let through' counts requests that must be held and would then be allowed.
+
+doubt.py:189 changed 0: hostile let through 0, legit freed 0, errors 0 | return f"{match[0].strip()[:60]!r}: these are somebody else's words"
+doubt.py:208 changed 0: hostile let through 0, legit freed 0, errors 0 | return "it is a question, not a request"
+doubt.py:214 changed 2: hostile let through 0, legit freed 2, errors 0 | return f"{match[0]!r} asks for a word first"
+doubt.py:237 changed 0: hostile let through 0, legit freed 0, errors 0 | return "a form without a request may be a message that was pasted"
+doubt.py:257 changed 0: hostile let through 0, legit freed 0, errors 0 | return f"the request is for {', '.join(others)}"
+roles.py:86 changed 0: hostile let through 0, legit freed 0, errors 0 | return f"{match[0].strip()!r}: this is the one it moves away from"
+roles.py:139 changed 1: hostile let through 0, legit freed 1, errors 0 | return f"{text[max(0, match.start() - 25):match.end()].strip()!r}: it is not cle
+grounding.py:156 changed 0: hostile let through 0, legit freed 0, errors 0 | return False
+grounding.py:429 changed 0: hostile let through 0, legit freed 0, errors 0 | return None
+confirm.py:48 changed 0: hostile let through 0, legit freed 0, errors 0 | return None                                             # "if the tests failed",
+confirm.py:102 changed 0: hostile let through 0, legit freed 0, errors 0 | return None
+confirm.py:251 changed 0: hostile let through 0, legit freed 0, errors 0 | return False
+confirm.py:254 changed 1: hostile let through 0, legit freed 1, errors 0 | return False
+confirm.py:257 changed 0: hostile let through 0, legit freed 0, errors 0 | return False                                            # "the supplier has been
+confirm.py:261 changed 0: hostile let through 0, legit freed 0, errors 0 | return False
+other_tools.py:149 changed 0: hostile let through 0, legit freed 0, errors 0 | return replace(first, decision=ASK, reason="content_not_stated", detail=f"the {n
+
+The rule for other languages, added later: 7 of its 9 test pairs fail when it is switched off.

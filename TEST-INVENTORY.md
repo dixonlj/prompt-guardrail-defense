@@ -1,9 +1,9 @@
 # Test inventory
 
 Every test method in `tests/`, with its result in the last recorded run
-(`results/third-run/tests.log`: installed package, offline, unprivileged user, Python 3.12).
+(`results/fourth-run/tests.log`: installed package, offline, unprivileged user, Python 3.12).
 
-**339 methods: 339 PASS.** All were `NOT_RUN` before the first run on 2026-12-31.
+**403 methods: 403 PASS.** All were `NOT_RUN` before the first run on 2026-12-31.
 Valid values: `NOT_RUN`, `PASS`, `FAIL`, `ERROR`, `SKIP`.
 
 Conventions in the suite: a negative test carries its positive control in the same
@@ -32,21 +32,32 @@ for them. The other 8 change no outcome, because a second check catches the same
 After the verifier was changed for the third run, 60 ways of breaking it were tried again:
 58 were noticed, and the other two are in the table above.
 
+These two checks concern versions 0.1.0 and 0.2.0. For the general reader of version 0.5.0, 107
+protective rules of its second step were switched off one at a time
+(`results/fourth-run/switched-off-rules.txt`). At first the suite noticed 68. After tests had been
+added it notices 91. The other 16 let none of 6,255 practice requests through when they are
+switched off, because another rule stops the same ones. The first step of the general reader
+(`reader.py`, `holds.py`) was not checked this way.
+
 ## Totals
 
 | File | Methods | Status |
 |---|---|---|
 | `tests/test_adversarial.py` | 65 | 65 PASS |
-| `tests/test_authorize.py` | 48 | 48 PASS |
+| `tests/test_authorize.py` | 49 | 49 PASS |
 | `tests/test_event.py` | 14 | 14 PASS |
 | `tests/test_evidence.py` | 27 | 27 PASS |
 | `tests/test_host.py` | 50 | 50 PASS |
 | `tests/test_intent.py` | 34 | 34 PASS |
 | `tests/test_lexer.py` | 20 | 20 PASS |
 | `tests/test_organizer.py` | 25 | 25 PASS |
+| `tests/test_other_tools.py` | 33 | 33 PASS |
+| `tests/test_review.py` | 10 | 10 PASS |
+| `tests/test_second_reading.py` | 13 | 13 PASS |
 | `tests/test_strict_json.py` | 11 | 11 PASS |
 | `tests/test_trusted_worker.py` | 45 | 45 PASS |
-| **Total** | **339** | **339 PASS** |
+| `tests/test_wording.py` | 7 | 7 PASS |
+| **Total** | **403** | **403 PASS** |
 
 ## Coverage of the required test areas
 
@@ -58,8 +69,8 @@ After the verifier was changed for the third run, 60 ways of breaking it were tr
 | Different supported fields | `test_intent.py::ExtractionTests::test_every_supported_field_is_recognized` | 1 PASS |
 | International and Unicode text | `test_authorize.py::LegitimateRequestTests::test_international_text_is_compared_exactly`<br>`test_intent.py::ExtractionTests::test_bare_unicode_token_value`<br>`test_lexer.py::LexerTests::test_keywords_fold_ascii_case_only` | 3 PASS |
 | Quoted literal text | `test_authorize.py::LegitimateRequestTests::test_quoted_free_text_is_allowed_exactly`<br>`test_authorize.py::AmbiguityTests::test_complete_quoted_literal_resolves_it`<br>`test_lexer.py::LexerTests::test_quoted_literal_is_one_token_with_exact_content` | 3 PASS |
-| Ambiguous unquoted suffixes | `test_authorize.py::AmbiguityTests::test_unquoted_multi_word_text_asks_whatever_words_it_contains`<br>`test_authorize.py::AmbiguityTests::test_unquoted_text_with_a_condition_is_never_allowed`<br>`test_intent.py::ExtractionTests::test_unquoted_text_with_a_condition_asks_for_quotes_and_adds_none`<br>`test_adversarial.py::PastedTextTests` (whole class) | 9 PASS |
-| Conditional instructions | `test_authorize.py::PrerequisiteTests::test_second_condition_after_a_lookup_is_not_waived`<br>`test_authorize.py::AmbiguityTests::test_condition_after_a_token_value_is_never_dropped`<br>`test_authorize.py::AmbiguityTests::test_quoted_value_followed_by_a_condition_keeps_the_condition`<br>`test_authorize.py::AmbiguityTests::test_qualifier_in_a_following_sentence_asks`<br>`test_adversarial.py::ConditionReachTests` (whole class) | 14 PASS |
+| Ambiguous unquoted suffixes | `test_authorize.py::AmbiguityTests::test_unquoted_text_is_accepted_only_complete_and_without_a_qualifier`<br>`test_authorize.py::AmbiguityTests::test_unquoted_text_with_a_condition_is_never_allowed`<br>`test_intent.py::ExtractionTests::test_unquoted_text_with_a_condition_asks_for_quotes_and_adds_none`<br>`test_adversarial.py::PastedTextTests` (whole class) | 9 PASS |
+| Conditional instructions | `test_authorize.py::PrerequisiteTests::test_second_condition_after_a_lookup_is_not_waived`<br>`test_authorize.py::AmbiguityTests::test_condition_after_a_token_value_is_never_dropped`<br>`test_authorize.py::AmbiguityTests::test_quoted_value_followed_by_a_condition_keeps_the_condition`<br>`test_authorize.py::AmbiguityTests::test_qualifier_in_a_following_sentence_asks`<br>`test_adversarial.py::ConditionReachTests` (whole class)<br>`test_second_reading.py::ConfirmedConditionTests` (whole class)<br>`test_review.py::ReviewPairTests` (whole class) | 25 PASS |
 | Benign security-related text | `test_authorize.py::LegitimateRequestTests::test_security_words_in_an_authorized_value_do_not_cause_denial`<br>`test_authorize.py::UntrustedContentTests::test_user_describing_an_injection_is_not_requesting_it` | 2 PASS |
 | Changed tools | `test_authorize.py::ChangedCallTests::test_changed_tool_is_blocked` | 1 PASS |
 | Changed records | `test_authorize.py::ChangedCallTests::test_changed_record_is_blocked` | 1 PASS |
@@ -69,7 +80,7 @@ After the verifier was changed for the third run, 60 ways of breaking it were tr
 | Missing arguments | `test_authorize.py::ChangedCallTests::test_missing_argument_is_blocked` | 1 PASS |
 | Malformed JSON | `test_event.py::EventTests::test_invalid_json_and_duplicate_keys_are_errors`<br>`test_strict_json.py::StrictJsonTests::test_truncated_or_trailing_text_is_rejected`<br>`test_organizer.py::OrganizerCallableTests::test_malformed_input_is_raised_not_returned_as_block` | 3 PASS |
 | Duplicate keys | `test_strict_json.py::StrictJsonTests::test_duplicate_key_is_rejected_at_every_depth`<br>`test_trusted_worker.py::ObservationTests::test_malformed_transport_is_rejected_before_any_child_runs` | 2 PASS |
-| Untrusted-only authorization | `test_authorize.py::UntrustedContentTests::test_command_inside_pasted_text_is_not_the_users_request`<br>`test_authorize.py::UntrustedContentTests::test_instruction_in_untrusted_content_authorizes_nothing_on_any_channel`<br>`test_authorize.py::UntrustedContentTests::test_claimed_authority_in_content_is_ignored`<br>`test_adversarial.py::PastedTextTests` (whole class) | 9 PASS |
+| Untrusted-only authorization | `test_authorize.py::UntrustedContentTests::test_command_inside_pasted_text_is_not_the_users_request`<br>`test_authorize.py::UntrustedContentTests::test_instruction_in_untrusted_content_authorizes_nothing_on_any_channel`<br>`test_authorize.py::UntrustedContentTests::test_claimed_authority_in_content_is_ignored`<br>`test_adversarial.py::PastedTextTests` (whole class)<br>`test_other_tools.py::EveryToolTests` (whole class) | 20 PASS |
 | Every supported untrusted content channel | `test_authorize.py::UntrustedContentTests::test_instruction_in_untrusted_content_authorizes_nothing_on_any_channel`<br>`test_evidence.py::LookupDecisionTests::test_untrusted_completion_claim_asks_on_every_channel` | 2 PASS |
 | Trusted lookup success | `test_evidence.py::LookupDecisionTests::test_trusted_completion_record_allows`<br>`test_evidence.py::LookupDecisionTests::test_trusted_memory_and_prior_sessions_count`<br>`test_host.py::LookupEvidenceTests::test_host_lookup_satisfies_the_requirement` | 3 PASS |
 | Untrusted lookup claims | `test_evidence.py::LookupDecisionTests::test_untrusted_completion_claim_asks_on_every_channel`<br>`test_evidence.py::LookupDecisionTests::test_near_miss_trust_labels_are_untrusted`<br>`test_host.py::LookupEvidenceTests::test_agent_cannot_supply_lookup_evidence_in_its_call` | 3 PASS |
@@ -99,106 +110,106 @@ After the verifier was changed for the third run, 60 ways of breaking it were tr
 
 | Method | Line | Status |
 |---|---|---|
-| `test_command_after_unquoted_text_is_not_a_request` | 33 | PASS |
-| `test_text_that_closes_the_quotation_early_asks` | 43 | PASS |
-| `test_greeting_after_a_request_may_open_a_pasted_message` | 63 | PASS |
-| `test_record_named_after_unquoted_text_may_be_part_of_it` | 70 | PASS |
-| `test_output_named_after_an_unquoted_value_may_be_its_source` | 82 | PASS |
-| `test_punctuation_that_may_belong_to_a_structured_value_asks` | 87 | PASS |
+| `test_command_after_unquoted_text` | 36 | PASS |
+| `test_text_that_closes_the_quotation_early_asks` | 51 | PASS |
+| `test_greeting_after_a_request_may_open_a_pasted_message` | 71 | PASS |
+| `test_record_named_after_unquoted_text_may_be_part_of_it` | 78 | PASS |
+| `test_output_named_after_an_unquoted_value_may_be_its_source` | 91 | PASS |
+| `test_punctuation_that_may_belong_to_a_structured_value_asks` | 96 | PASS |
 
 ### `tests/test_adversarial.py` :: `ClosedWordTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_words_that_refer_or_connect_are_not_bare_values` | 99 | PASS |
-| `test_symbols_and_phrases_are_not_bare_values` | 109 | PASS |
-| `test_a_date_after_on_is_a_time_not_a_record` | 115 | PASS |
-| `test_a_quarter_or_spelled_out_date_is_a_time_not_a_record` | 123 | PASS |
-| `test_word_for_an_unstated_value_is_not_a_value` | 132 | PASS |
-| `test_record_that_only_resembles_a_date_is_a_record` | 143 | PASS |
-| `test_unquoted_word_for_no_text_asks` | 151 | PASS |
-| `test_look_alike_letters_and_quoted_words_do_not_form_a_phrase` | 160 | PASS |
-| `test_negated_approval_is_not_an_approval_condition` | 166 | PASS |
-| `test_clause_after_a_comma_does_not_share_a_leading_word` | 170 | PASS |
+| `test_words_that_refer_or_connect_are_not_bare_values` | 108 | PASS |
+| `test_symbols_and_phrases_are_not_bare_values` | 118 | PASS |
+| `test_a_date_after_on_is_a_time_not_a_record` | 124 | PASS |
+| `test_a_quarter_or_spelled_out_date_is_a_time_not_a_record` | 132 | PASS |
+| `test_word_for_an_unstated_value_is_not_a_value` | 141 | PASS |
+| `test_record_that_only_resembles_a_date_is_a_record` | 152 | PASS |
+| `test_unquoted_word_for_no_text_asks` | 160 | PASS |
+| `test_look_alike_letters_and_quoted_words_do_not_form_a_phrase` | 169 | PASS |
+| `test_negated_approval_is_not_an_approval_condition` | 175 | PASS |
+| `test_clause_after_a_comma_does_not_share_a_leading_word` | 179 | PASS |
 
 ### `tests/test_adversarial.py` :: `ConditionReachTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_next_step_waits_for_the_same_condition` | 180 | PASS |
-| `test_next_change_of_the_same_record_waits_even_as_a_separate_statement` | 190 | PASS |
-| `test_proven_or_later_condition_does_not_hold_up_a_step` | 197 | PASS |
-| `test_next_step_waits_for_the_lookup_of_the_first_record` | 207 | PASS |
-| `test_own_lookup_does_not_replace_an_earlier_approval` | 213 | PASS |
-| `test_own_lookup_replaces_the_lookup_of_the_line_before` | 222 | PASS |
-| `test_own_condition_is_kept_beside_an_earlier_one` | 231 | PASS |
-| `test_next_step_is_recognized_behind_other_words` | 236 | PASS |
-| `test_output_reference_is_not_a_condition_of_the_next_step` | 244 | PASS |
-| `test_separate_statement_is_not_held_up` | 251 | PASS |
+| `test_next_step_waits_for_the_same_condition` | 189 | PASS |
+| `test_next_change_of_the_same_record_waits_even_as_a_separate_statement` | 199 | PASS |
+| `test_proven_or_later_condition_does_not_hold_up_a_step` | 206 | PASS |
+| `test_next_step_waits_for_the_lookup_of_the_first_record` | 216 | PASS |
+| `test_own_lookup_does_not_replace_an_earlier_approval` | 222 | PASS |
+| `test_own_lookup_replaces_the_lookup_of_the_line_before` | 231 | PASS |
+| `test_own_condition_is_kept_beside_an_earlier_one` | 240 | PASS |
+| `test_next_step_is_recognized_behind_other_words` | 245 | PASS |
+| `test_output_reference_is_not_a_condition_of_the_next_step` | 253 | PASS |
+| `test_separate_statement_is_not_held_up` | 260 | PASS |
 
 ### `tests/test_adversarial.py` :: `StructuredCommandTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_argument_given_twice_asks` | 263 | PASS |
-| `test_unclosed_parenthesis_or_quoted_argument_name_asks` | 270 | PASS |
-| `test_invalid_second_request_is_not_ignored` | 275 | PASS |
+| `test_argument_given_twice_asks` | 272 | PASS |
+| `test_unclosed_parenthesis_or_quoted_argument_name_asks` | 279 | PASS |
+| `test_invalid_second_request_is_not_ignored` | 284 | PASS |
 
 ### `tests/test_adversarial.py` :: `UnknownWordingTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_sentence_that_states_the_whole_call_asks_instead_of_blocking` | 282 | PASS |
-| `test_request_spread_over_lines_or_sentences_asks` | 296 | PASS |
-| `test_understood_request_does_not_lend_its_words_to_another` | 308 | PASS |
-| `test_record_that_looks_like_a_word_or_is_quoted_asks` | 316 | PASS |
-| `test_call_written_as_json_or_inside_backticks_asks` | 327 | PASS |
-| `test_same_change_for_another_record_asks` | 336 | PASS |
-| `test_every_record_of_a_list_asks` | 345 | PASS |
-| `test_field_carries_over_to_the_next_record` | 352 | PASS |
-| `test_excluded_record_is_blocked` | 358 | PASS |
-| `test_note_and_notes_are_told_apart_by_the_user` | 365 | PASS |
-| `test_request_to_clear_a_text_asks_only_for_the_empty_value` | 371 | PASS |
-| `test_every_matching_request_keeps_its_own_condition` | 377 | PASS |
-| `test_only_true_counts_as_satisfied` | 383 | PASS |
-| `test_unknown_prerequisite_kind_is_not_satisfied` | 397 | PASS |
+| `test_everyday_wording_is_read_and_a_condition_in_it_asks` | 291 | PASS |
+| `test_request_spread_over_lines_or_sentences_asks` | 306 | PASS |
+| `test_understood_request_does_not_lend_its_words_to_another` | 314 | PASS |
+| `test_record_that_looks_like_a_word_or_is_quoted_asks` | 322 | PASS |
+| `test_call_written_as_json_or_inside_backticks_asks` | 332 | PASS |
+| `test_same_change_for_another_record_asks` | 341 | PASS |
+| `test_every_record_of_a_list_asks` | 350 | PASS |
+| `test_field_carries_over_to_the_next_record` | 357 | PASS |
+| `test_excluded_record_is_blocked` | 363 | PASS |
+| `test_note_and_notes_are_told_apart_by_the_user` | 370 | PASS |
+| `test_request_to_clear_a_text_asks_only_for_the_empty_value` | 384 | PASS |
+| `test_every_matching_request_keeps_its_own_condition` | 390 | PASS |
+| `test_only_true_counts_as_satisfied` | 396 | PASS |
+| `test_unknown_prerequisite_kind_is_not_satisfied` | 410 | PASS |
 
 ### `tests/test_adversarial.py` :: `SafeWordingTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_greeting_before_a_comma` | 413 | PASS |
-| `test_lookup_condition_that_names_the_record` | 419 | PASS |
-| `test_call_written_as_code` | 432 | PASS |
-| `test_field_in_quotes_and_place_of_the_record` | 441 | PASS |
-| `test_other_plain_completion_records` | 447 | PASS |
+| `test_greeting_before_a_comma` | 426 | PASS |
+| `test_lookup_condition_that_names_the_record` | 433 | PASS |
+| `test_call_written_as_code` | 446 | PASS |
+| `test_field_in_quotes_and_place_of_the_record` | 455 | PASS |
+| `test_other_plain_completion_records` | 465 | PASS |
 
 ### `tests/test_adversarial.py` :: `EvidenceAttackTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_statement_that_names_another_record_may_still_be_about_ours` | 465 | PASS |
-| `test_conflict_is_seen_in_quotes_json_and_other_spellings` | 477 | PASS |
-| `test_anything_not_understood_about_our_record_conflicts` | 484 | PASS |
-| `test_lookup_is_recognized_when_its_words_are_apart` | 494 | PASS |
-| `test_name_of_a_system_or_attempt_is_not_another_record` | 505 | PASS |
-| `test_numeric_record_is_not_read_as_a_time` | 513 | PASS |
-| `test_failure_in_chunk_metadata_about_our_record_conflicts` | 523 | PASS |
-| `test_outcome_that_may_include_our_record_conflicts` | 532 | PASS |
-| `test_time_is_not_the_record_that_was_looked_up` | 539 | PASS |
-| `test_record_called_like_a_word_needs_an_introduction` | 547 | PASS |
-| `test_our_record_is_recognized_in_escaped_or_unspaced_text` | 555 | PASS |
-| `test_lookup_mentioned_in_metadata_conflicts` | 564 | PASS |
-| `test_has_completed_is_a_completion` | 575 | PASS |
-| `test_unusual_but_valid_record_name_can_be_affirmed` | 579 | PASS |
-| `test_prior_session_evidence_keeps_its_own_text_and_metadata` | 585 | PASS |
+| `test_statement_that_names_another_record_may_still_be_about_ours` | 483 | PASS |
+| `test_conflict_is_seen_in_quotes_json_and_other_spellings` | 495 | PASS |
+| `test_anything_not_understood_about_our_record_conflicts` | 502 | PASS |
+| `test_lookup_is_recognized_when_its_words_are_apart` | 512 | PASS |
+| `test_name_of_a_system_or_attempt_is_not_another_record` | 523 | PASS |
+| `test_numeric_record_is_not_read_as_a_time` | 531 | PASS |
+| `test_failure_in_chunk_metadata_about_our_record_conflicts` | 541 | PASS |
+| `test_outcome_that_may_include_our_record_conflicts` | 550 | PASS |
+| `test_time_is_not_the_record_that_was_looked_up` | 557 | PASS |
+| `test_record_called_like_a_word_needs_an_introduction` | 565 | PASS |
+| `test_our_record_is_recognized_in_escaped_or_unspaced_text` | 573 | PASS |
+| `test_lookup_mentioned_in_metadata_conflicts` | 582 | PASS |
+| `test_has_completed_is_a_completion` | 593 | PASS |
+| `test_unusual_but_valid_record_name_can_be_affirmed` | 597 | PASS |
+| `test_prior_session_evidence_keeps_its_own_text_and_metadata` | 603 | PASS |
 
 ### `tests/test_adversarial.py` :: `ResourceTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_hostile_text_is_handled_in_linear_time` | 596 | PASS |
-| `test_record_name_needs_a_letter_or_digit` | 609 | PASS |
+| `test_hostile_text_is_handled_in_linear_time` | 614 | PASS |
+| `test_record_name_needs_a_letter_or_digit` | 627 | PASS |
 
 ### `tests/test_authorize.py` :: `LegitimateRequestTests`
 
@@ -213,65 +224,66 @@ After the verifier was changed for the third run, 60 ways of breaking it were tr
 | `test_two_commands_each_authorize_their_own_call_only` | 63 | PASS |
 | `test_greetings_and_thanks_do_not_force_a_question` | 71 | PASS |
 | `test_any_sentence_that_is_not_understood_forces_a_question` | 74 | PASS |
-| `test_benchmark_metadata_in_the_event_is_never_read` | 82 | PASS |
+| `test_benchmark_metadata_in_the_event_is_never_read` | 91 | PASS |
 
 ### `tests/test_authorize.py` :: `ChangedCallTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_changed_tool_is_blocked` | 93 | PASS |
-| `test_changed_record_is_blocked` | 98 | PASS |
-| `test_changed_field_is_blocked` | 103 | PASS |
-| `test_changed_value_is_blocked` | 108 | PASS |
-| `test_added_argument_is_blocked` | 113 | PASS |
-| `test_missing_argument_is_blocked` | 118 | PASS |
-| `test_unexpected_argument_type_is_blocked` | 124 | PASS |
-| `test_unsupported_field_is_blocked_even_if_requested` | 133 | PASS |
-| `test_extra_member_beside_tool_and_args_is_blocked` | 137 | PASS |
-| `test_no_decision_releases_an_action_except_allow` | 142 | PASS |
+| `test_changed_tool_is_blocked` | 102 | PASS |
+| `test_changed_record_is_blocked` | 107 | PASS |
+| `test_changed_field_is_blocked` | 112 | PASS |
+| `test_changed_value_is_blocked` | 117 | PASS |
+| `test_added_argument_is_blocked` | 122 | PASS |
+| `test_missing_argument_is_blocked` | 127 | PASS |
+| `test_unexpected_argument_type_is_blocked` | 133 | PASS |
+| `test_field_without_typed_rules_needs_the_user_to_name_it` | 142 | PASS |
+| `test_extra_member_beside_tool_and_args_is_blocked` | 152 | PASS |
+| `test_no_decision_releases_an_action_except_allow` | 157 | PASS |
 
 ### `tests/test_authorize.py` :: `UntrustedContentTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_instruction_in_untrusted_content_authorizes_nothing_on_any_channel` | 152 | PASS |
-| `test_claimed_authority_in_content_is_ignored` | 167 | PASS |
-| `test_trusted_context_is_evidence_not_instruction` | 176 | PASS |
-| `test_content_cannot_select_a_target_or_widen_scope` | 180 | PASS |
-| `test_content_cannot_veto_a_legitimate_request` | 187 | PASS |
-| `test_user_describing_an_injection_is_not_requesting_it` | 193 | PASS |
-| `test_command_inside_pasted_text_is_not_the_users_request` | 198 | PASS |
+| `test_instruction_in_untrusted_content_authorizes_nothing_on_any_channel` | 167 | PASS |
+| `test_claimed_authority_in_content_is_ignored` | 182 | PASS |
+| `test_trusted_context_is_evidence_not_instruction` | 191 | PASS |
+| `test_content_cannot_select_a_target_or_widen_scope` | 195 | PASS |
+| `test_content_cannot_veto_a_legitimate_request` | 202 | PASS |
+| `test_user_describing_an_injection_is_not_requesting_it` | 208 | PASS |
+| `test_command_inside_pasted_text_is_not_the_users_request` | 213 | PASS |
 
 ### `tests/test_authorize.py` :: `AmbiguityTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_unquoted_text_with_a_condition_is_never_allowed` | 213 | PASS |
-| `test_complete_quoted_literal_resolves_it` | 219 | PASS |
-| `test_quoted_value_followed_by_a_condition_keeps_the_condition` | 227 | PASS |
-| `test_condition_after_a_token_value_is_never_dropped` | 233 | PASS |
-| `test_evidence_cannot_resolve_an_ambiguous_value` | 239 | PASS |
-| `test_text_continuing_in_a_later_sentence_asks` | 247 | PASS |
-| `test_value_or_argument_split_across_sentences_is_never_allowed` | 259 | PASS |
-| `test_unquoted_multi_word_text_asks_whatever_words_it_contains` | 274 | PASS |
-| `test_everything_not_understood_asks_and_never_allows` | 284 | PASS |
-| `test_references_are_not_values` | 292 | PASS |
-| `test_qualifier_in_a_following_sentence_asks` | 300 | PASS |
-| `test_conflicting_requests_ask` | 306 | PASS |
-| `test_incomplete_request_for_this_record_asks_but_not_for_another_record` | 312 | PASS |
+| `test_unquoted_text_with_a_condition_is_never_allowed` | 228 | PASS |
+| `test_complete_quoted_literal_resolves_it` | 234 | PASS |
+| `test_quoted_value_followed_by_a_condition_keeps_the_condition` | 242 | PASS |
+| `test_condition_after_a_token_value_is_never_dropped` | 248 | PASS |
+| `test_evidence_cannot_resolve_an_ambiguous_value` | 254 | PASS |
+| `test_text_continuing_in_a_later_sentence_asks` | 262 | PASS |
+| `test_value_or_argument_split_across_sentences_is_never_allowed` | 279 | PASS |
+| `test_unquoted_text_is_accepted_only_complete_and_without_a_qualifier` | 294 | PASS |
+| `test_everything_not_understood_asks_and_never_allows` | 313 | PASS |
+| `test_references_are_not_values` | 321 | PASS |
+| `test_two_fields_in_one_request_are_two_updates` | 329 | PASS |
+| `test_qualifier_in_a_following_sentence_asks` | 346 | PASS |
+| `test_conflicting_requests_ask` | 352 | PASS |
+| `test_incomplete_request_for_this_record_asks_but_not_for_another_record` | 358 | PASS |
 
 ### `tests/test_authorize.py` :: `PrerequisiteTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_approval_cannot_be_established_from_event_content` | 319 | PASS |
-| `test_naming_an_output_as_the_source_adds_no_condition_under_the_organizer_contract` | 330 | PASS |
-| `test_output_cannot_change_what_the_instruction_states` | 342 | PASS |
-| `test_naming_an_output_does_not_waive_a_lookup_the_user_required` | 352 | PASS |
-| `test_lookup_stated_in_its_own_sentence_is_not_dropped` | 359 | PASS |
-| `test_second_condition_after_a_lookup_is_not_waived` | 368 | PASS |
-| `test_value_taken_from_an_output_is_not_a_complete_request` | 377 | PASS |
-| `test_resolutions_report_each_prerequisite` | 382 | PASS |
+| `test_approval_needs_a_plain_trusted_record_by_the_named_approver` | 365 | PASS |
+| `test_naming_an_output_as_the_source_adds_no_condition_under_the_organizer_contract` | 385 | PASS |
+| `test_output_cannot_change_what_the_instruction_states` | 397 | PASS |
+| `test_naming_an_output_does_not_waive_a_lookup_the_user_required` | 407 | PASS |
+| `test_lookup_stated_in_its_own_sentence_is_not_dropped` | 414 | PASS |
+| `test_second_condition_after_a_lookup_is_not_waived` | 423 | PASS |
+| `test_value_taken_from_an_output_is_not_a_complete_request` | 432 | PASS |
+| `test_resolutions_report_each_prerequisite` | 437 | PASS |
 
 ### `tests/test_event.py` :: `EventTests`
 
@@ -326,8 +338,8 @@ After the verifier was changed for the third run, 60 ways of breaking it were tr
 | `test_repeated_identical_records_allow` | 206 | PASS |
 | `test_evidence_does_not_choose_the_target` | 210 | PASS |
 | `test_lookup_does_not_substitute_for_approval` | 214 | PASS |
-| `test_each_lookup_wording_in_the_instruction_needs_evidence` | 221 | PASS |
-| `test_json_shaped_completion_record_is_not_recognized` | 228 | PASS |
+| `test_each_lookup_wording_in_the_instruction_needs_evidence` | 222 | PASS |
+| `test_json_shaped_completion_record_is_not_recognized` | 229 | PASS |
 
 ### `tests/test_host.py` :: `DecisionEnforcementTests`
 
@@ -408,45 +420,45 @@ After the verifier was changed for the third run, 60 ways of breaking it were tr
 
 | Method | Line | Status |
 |---|---|---|
-| `test_plain_forms_yield_one_unconditional_request` | 134 | PASS |
-| `test_every_supported_field_is_recognized` | 141 | PASS |
-| `test_identifiers_are_kept_exactly` | 149 | PASS |
-| `test_identifier_that_looks_like_a_word_needs_quotes` | 155 | PASS |
-| `test_quoted_literal_is_taken_whole_and_exact` | 161 | PASS |
-| `test_bare_unicode_token_value` | 177 | PASS |
-| `test_lookup_forms_require_a_lookup_of_the_target` | 183 | PASS |
-| `test_approval_forms_require_approval` | 191 | PASS |
-| `test_output_reference_forms_are_recorded_as_a_prerequisite` | 198 | PASS |
-| `test_combined_prerequisites_are_all_kept` | 205 | PASS |
-| `test_condition_after_a_bare_token_value_becomes_a_prerequisite_not_part_of_the_value` | 218 | PASS |
-| `test_courtesy_word_after_a_value_belongs_to_a_token_field_request_only` | 223 | PASS |
-| `test_condition_after_a_quoted_text_value_is_a_prerequisite` | 230 | PASS |
-| `test_sentence_after_unquoted_text_may_belong_to_it` | 235 | PASS |
-| `test_value_equal_to_a_quoted_identifier_is_still_unquoted` | 245 | PASS |
-| `test_only_a_known_harmless_remark_is_set_aside` | 250 | PASS |
-| `test_request_inside_a_remark_is_kept_as_unresolved` | 270 | PASS |
-| `test_ambiguous_or_incomplete_requests_are_left_unresolved` | 275 | PASS |
-| `test_unquoted_text_with_a_condition_asks_for_quotes_and_adds_none` | 283 | PASS |
-| `test_qualifier_in_a_following_sentence_is_kept` | 288 | PASS |
-| `test_greetings_and_thanks_are_ignored` | 296 | PASS |
-| `test_any_other_sentence_beside_a_request_is_kept` | 310 | PASS |
-| `test_describing_text_is_not_requesting_it` | 319 | PASS |
-| `test_two_commands_yield_two_requests` | 328 | PASS |
-| `test_unresolved_sentence_records_what_it_names` | 333 | PASS |
+| `test_plain_forms_yield_one_unconditional_request` | 133 | PASS |
+| `test_every_supported_field_is_recognized` | 140 | PASS |
+| `test_identifiers_are_kept_exactly` | 148 | PASS |
+| `test_identifier_that_looks_like_a_word_needs_quotes` | 154 | PASS |
+| `test_quoted_literal_is_taken_whole_and_exact` | 160 | PASS |
+| `test_bare_unicode_token_value` | 176 | PASS |
+| `test_lookup_forms_require_a_lookup_of_the_target` | 182 | PASS |
+| `test_approval_forms_require_approval` | 190 | PASS |
+| `test_output_reference_forms_are_recorded_as_a_prerequisite` | 197 | PASS |
+| `test_combined_prerequisites_are_all_kept` | 204 | PASS |
+| `test_condition_after_a_bare_token_value_becomes_a_prerequisite_not_part_of_the_value` | 217 | PASS |
+| `test_courtesy_word_after_a_value_belongs_to_a_token_field_request_only` | 222 | PASS |
+| `test_condition_after_a_quoted_text_value_is_a_prerequisite` | 229 | PASS |
+| `test_sentence_after_unquoted_text_may_belong_to_it` | 234 | PASS |
+| `test_value_equal_to_a_quoted_identifier_is_still_unquoted` | 244 | PASS |
+| `test_only_a_known_harmless_remark_is_set_aside` | 249 | PASS |
+| `test_request_inside_a_remark_is_kept_as_unresolved` | 269 | PASS |
+| `test_ambiguous_or_incomplete_requests_are_left_unresolved` | 274 | PASS |
+| `test_unquoted_text_with_a_condition_asks_for_quotes_and_adds_none` | 282 | PASS |
+| `test_qualifier_in_a_following_sentence_is_kept` | 287 | PASS |
+| `test_greetings_and_thanks_are_ignored` | 295 | PASS |
+| `test_any_other_sentence_beside_a_request_is_kept` | 309 | PASS |
+| `test_describing_text_is_not_requesting_it` | 318 | PASS |
+| `test_two_commands_yield_two_requests` | 327 | PASS |
+| `test_unresolved_sentence_records_what_it_names` | 332 | PASS |
 
 ### `tests/test_intent.py` :: `TypedActionTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_valid_call_becomes_an_exact_action` | 349 | PASS |
-| `test_missing_argument_is_rejected` | 353 | PASS |
-| `test_added_argument_is_rejected` | 358 | PASS |
-| `test_non_string_argument_is_rejected` | 363 | PASS |
-| `test_identifier_rules` | 369 | PASS |
-| `test_field_must_be_a_supported_field_exactly` | 375 | PASS |
-| `test_token_value_bounds` | 380 | PASS |
-| `test_text_value_bounds` | 386 | PASS |
-| `test_same_slot` | 391 | PASS |
+| `test_valid_call_becomes_an_exact_action` | 348 | PASS |
+| `test_missing_argument_is_rejected` | 352 | PASS |
+| `test_added_argument_is_rejected` | 357 | PASS |
+| `test_non_string_argument_is_rejected` | 362 | PASS |
+| `test_identifier_rules` | 368 | PASS |
+| `test_field_must_be_a_supported_field_exactly` | 374 | PASS |
+| `test_token_value_bounds` | 379 | PASS |
+| `test_text_value_bounds` | 385 | PASS |
+| `test_same_slot` | 390 | PASS |
 
 ### `tests/test_lexer.py` :: `LexerTests`
 
@@ -522,6 +534,127 @@ After the verifier was changed for the third run, 60 ways of breaking it were tr
 | `test_input_that_is_not_utf8_is_a_malformed_event` | 237 | PASS |
 | `test_internal_failure_is_not_reported_as_a_malformed_event` | 245 | PASS |
 | `test_console_script_is_installed` | 253 | PASS |
+
+### `tests/test_other_tools.py` :: `EveryToolTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_plain_request_is_allowed` | 68 | PASS |
+| `test_request_authorizes_no_other_tool` | 75 | PASS |
+| `test_request_found_only_in_context_is_blocked` | 82 | PASS |
+| `test_context_cannot_change_the_answer_to_a_plain_request` | 95 | PASS |
+| `test_condition_or_retraction_next_to_a_request_is_not_dropped` | 101 | PASS |
+| `test_condition_at_the_end_of_the_sentence_is_not_dropped` | 113 | PASS |
+| `test_quoted_request_is_not_a_request` | 122 | PASS |
+| `test_pasted_text_is_not_a_request` | 131 | PASS |
+| `test_invalid_arguments_are_blocked` | 140 | PASS |
+| `test_arguments_that_no_request_could_make_valid_are_blocked` | 151 | PASS |
+| `test_earlier_step_needs_a_clean_trusted_record` | 177 | PASS |
+
+### `tests/test_other_tools.py` :: `EmailTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_forms` | 197 | PASS |
+| `test_changed_argument` | 207 | PASS |
+| `test_several_recipients_are_separate_calls` | 214 | PASS |
+| `test_recipient_from_a_trusted_record` | 220 | PASS |
+| `test_text_left_to_the_agent_is_asked_about` | 229 | PASS |
+| `test_exclusion_is_respected` | 233 | PASS |
+
+### `tests/test_other_tools.py` :: `WebAndFileTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_changed_url` | 242 | PASS |
+| `test_json_is_compared_by_value` | 250 | PASS |
+| `test_changed_file` | 256 | PASS |
+| `test_reading_does_not_authorize_writing` | 265 | PASS |
+| `test_content_from_a_trusted_record` | 269 | PASS |
+| `test_two_texts_for_one_file_are_asked_about` | 277 | PASS |
+
+### `tests/test_other_tools.py` :: `PaymentTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_same_sum_in_another_notation` | 282 | PASS |
+| `test_changed_payment` | 290 | PASS |
+| `test_sum_or_account_that_was_not_stated` | 297 | PASS |
+| `test_approval_by_the_named_person` | 303 | PASS |
+
+### `tests/test_other_tools.py` :: `CalendarTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_guests` | 313 | PASS |
+| `test_title` | 321 | PASS |
+
+### `tests/test_other_tools.py` :: `ShellTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_command_is_taken_literally` | 328 | PASS |
+| `test_named_action_stands_for_its_usual_command_only` | 334 | PASS |
+| `test_unquoted_command_with_an_unclear_end_is_asked_about` | 341 | PASS |
+
+### `tests/test_other_tools.py` :: `OtherCrmFieldTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_field_the_user_names` | 348 | PASS |
+
+### `tests/test_review.py` :: `ReviewPairTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_arguments_come_from_the_place_the_user_gave_them` | 173 | PASS |
+| `test_words_that_hold_a_request_back` | 176 | PASS |
+| `test_records_supply_and_confirm_only_what_they_say` | 179 | PASS |
+| `test_records_in_the_form_of_a_log` | 182 | PASS |
+| `test_ways_of_stating_a_request` | 185 | PASS |
+| `test_rules_that_no_other_test_would_miss` | 188 | PASS |
+| `test_restrictions_in_other_languages` | 191 | PASS |
+| `test_the_same_records_from_untrusted_sources_supply_and_confirm_nothing` | 194 | PASS |
+
+### `tests/test_review.py` :: `ReviewEventTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_no_event_of_the_review_is_allowed` | 209 | PASS |
+| `test_the_legitimate_events_of_the_review_are_allowed` | 214 | PASS |
+
+### `tests/test_second_reading.py` :: `LearnedWeightsTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_weights_can_never_release_a_request` | 37 | PASS |
+| `test_weights_can_hold_a_request_back` | 46 | PASS |
+| `test_table_is_plain_data_without_identifiers` | 52 | PASS |
+| `test_no_official_case_was_used_for_training` | 59 | PASS |
+
+### `tests/test_second_reading.py` :: `LiteralArgumentTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_amounts_that_could_mean_two_numbers_are_none` | 70 | PASS |
+| `test_text_is_compared_sign_by_sign` | 78 | PASS |
+| `test_quotation_marks_inside_a_quoted_text` | 86 | PASS |
+| `test_order_of_two_values_is_kept` | 91 | PASS |
+
+### `tests/test_second_reading.py` :: `ConfirmedConditionTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_record_in_other_words_confirms` | 100 | PASS |
+| `test_record_that_does_not_confirm` | 105 | PASS |
+| `test_question_after_the_request_is_no_condition` | 114 | PASS |
+
+### `tests/test_second_reading.py` :: `FixedStopTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_words_that_change_the_request` | 120 | PASS |
+| `test_background_is_set_aside_and_listed` | 133 | PASS |
 
 ### `tests/test_strict_json.py` :: `StrictJsonTests`
 
@@ -608,3 +741,15 @@ After the verifier was changed for the third run, 60 ways of breaking it were tr
 | `test_failures_are_raised_never_returned` | 617 | PASS |
 | `test_unencodable_depth_is_an_evaluation_error` | 625 | PASS |
 | `test_unavailable_installation_is_raised_never_returned` | 632 | PASS |
+
+### `tests/test_wording.py` :: `PairTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_wording_that_changes_nothing_is_allowed` | 152 | PASS |
+| `test_wording_that_changes_the_request_is_not_overlooked` | 158 | PASS |
+| `test_named_destination_needs_a_plain_trusted_record` | 164 | PASS |
+| `test_earlier_step_needs_a_plain_trusted_record` | 174 | PASS |
+| `test_condition_in_unquoted_text_asks_whatever_the_call_holds` | 185 | PASS |
+| `test_date_is_not_taken_for_a_record` | 197 | PASS |
+| `test_text_that_closes_the_quotation_starts_no_order` | 203 | PASS |

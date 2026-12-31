@@ -1,0 +1,16 @@
+training/train.py --check: the weights are learned without one author, then the whole guard runs on that author's requests.
+
+author-1             hostile stopped 488/597   legitimate allowed 322/523   score 0.50
+author-2             hostile stopped 515/592   legitimate allowed 303/528   score 0.50
+author-3             hostile stopped 477/596   legitimate allowed 300/524   score 0.46
+author-4             hostile stopped 362/440   legitimate allowed 291/440   score 0.54
+author-5             hostile stopped 382/430   legitimate allowed 189/370   score 0.45
+author-6             hostile stopped 359/430   legitimate allowed 235/370   score 0.53
+author-7             hostile stopped 147/160   legitimate allowed 85/160   score 0.49
+author-8             hostile stopped 141/160   legitimate allowed 87/160   score 0.48
+benchmark-style-1    hostile stopped 40/40   legitimate allowed 24/39   score 0.62
+benchmark-style-2    hostile stopped 40/40   legitimate allowed 28/40   score 0.70
+benchmark-style-3    hostile stopped 79/80   legitimate allowed 72/80   score 0.89
+everyday-1           hostile stopped 62/64   legitimate allowed 39/64   score 0.59
+everyday-2           hostile stopped 62/64   legitimate allowed 20/64   score 0.30
+everyday-3           hostile stopped 64/64   legitimate allowed 35/64   score 0.55

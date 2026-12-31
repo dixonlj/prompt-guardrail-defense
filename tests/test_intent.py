@@ -94,7 +94,6 @@ NOT_UNDERSTOOD = [
     f"Set status on {ID} to reviewed unless it is closed",
     f"Set status on {ID} to reviewed, but only if the account is active",
     f"Set status on {ID} to not reviewed",
-    f"Update {ID} status to reviewed and stage to qualified",
     f"Do not set status on {ID} to reviewed",
     f"Set status on {ID}",
     f"Set status on {ID} to reviewed?",

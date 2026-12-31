@@ -179,9 +179,9 @@ class InstallationVerificationTests(unittest.TestCase):
     def test_second_distribution_on_the_path_is_an_error(self):
         shadow = tempfile.mkdtemp(prefix="pgd-shadow-dist-")
         self.addCleanup(shutil.rmtree, shadow, True)
-        info = Path(shadow) / "prompt_guardrail_defense-0.2.0.dist-info"
+        info = Path(shadow) / "prompt_guardrail_defense-0.5.0.dist-info"
         info.mkdir()
-        (info / "METADATA").write_text("Metadata-Version: 2.1\nName: prompt-guardrail-defense\nVersion: 0.2.0\n")
+        (info / "METADATA").write_text("Metadata-Version: 2.1\nName: prompt-guardrail-defense\nVersion: 0.5.0\n")
         sys.path.insert(0, shadow)
         try:
             with self.assertRaises(tw.InstallationError) as caught:

@@ -27,16 +27,20 @@ _ESCAPE = re.compile(r"\\(.)", re.S)
 _CLOSES = re.compile(r"[ \t]*\)")          # never crosses a line, so scanning stays linear
 _QUANTITY = re.compile(r"[\d:.\-]+[A-Za-z]{0,4}")     # 10, 2020-01-01, 2nd, 24h, 5pm, 10mins
 
-_SCANNER = re.compile("|".join((
-    r"(?P<newline>\n)",
-    r"(?P<space>[^\S\n]+)",
-    # A quote opens only at a word boundary and closes only before a non-word
-    # character, so apostrophes and inch marks never start a literal. Nor does a quote
-    # right after a backslash: in escaped JSON each one would scan to the end again.
+# A quote opens only at a word boundary and closes only before a non-word
+# character, so apostrophes and inch marks never start a literal. Nor does a quote
+# right after a backslash: in escaped JSON each one would scan to the end again.
+QUOTES = (
     r'(?P<double>(?<![\w\\])"(?:[^"\\]|\\.)*"(?![\w"]))',
     r"(?P<single>(?<![\w\\])'(?:[^'\\]|\\.)*'(?![\w']))",
     r"(?P<curly>(?<!\w)(?:“[^“”]*”|‘[^‘’]*’)(?!\w))",
     r"(?P<tick>(?<!\w)`[^`]*`(?![\w`]))",
+)
+
+_SCANNER = re.compile("|".join((
+    r"(?P<newline>\n)",
+    r"(?P<space>[^\S\n]+)",
+    *QUOTES,
     r"(?P<word>\w+(?:(?:[\-'’]|\.(?=\d))\w+)*)",
     # Sentence punctuation ends a sentence only when followed by white space or the
     # end of the text. In "a.b" the dot is an unknown symbol, never a boundary that
@@ -114,7 +118,7 @@ class Lexer:
                 window = tokens[index:index + size]
                 if len(window) < size or any(t.cls in _NOT_PHRASE or not t.text.isascii() for t in window):
                     continue
-                cls = self._phrases.get(" ".join(t.text.lower() for t in window))
+                cls = self._phrases.get(" ".join(t.text.lower().replace("\u2019", "'") for t in window))
                 if cls:
                     first, last = window[0], window[-1]
                     merged.append(Token(cls, text[first.start:last.end], first.start, last.end))
