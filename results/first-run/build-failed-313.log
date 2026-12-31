@@ -1,0 +1,147 @@
+== interfaces
+Inter-|   Receive                                                |  Transmit
+ face |bytes    packets errs drop fifo frame compressed multicast|bytes    packets errs drop fifo colls carrier compressed
+    lo:       0       0    0    0    0     0          0         0        0       0    0    0    0     0       0          0
+== env
+Linux vm 6.18.44-fc-v5796 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+Python 3.13.18
+setuptools 68.1.2
+== verify
+all OK
+== build
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: prompt-guardrail-defense
+  Building wheel for prompt-guardrail-defense (pyproject.toml): started
+  Building wheel for prompt-guardrail-defense (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Building wheel for prompt-guardrail-defense (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [119 lines of output]
+      running bdist_wheel
+      running build
+      running build_py
+      creating build
+      creating build/lib
+      creating build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/cli.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/model.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/organizer.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/errors.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/event.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/lexer.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/evidence.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/__init__.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/receipt.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/interceptor.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/strict_json.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/tool_policy.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/record_update.py -> build/lib/prompt_guardrail_defense
+      copying src/prompt_guardrail_defense/authorize.py -> build/lib/prompt_guardrail_defense
+      creating build/lib/pgd_synthetic_host
+      copying src/pgd_synthetic_host/__init__.py -> build/lib/pgd_synthetic_host
+      copying src/pgd_synthetic_host/host.py -> build/lib/pgd_synthetic_host
+      running egg_info
+      creating src/prompt_guardrail_defense.egg-info
+      writing src/prompt_guardrail_defense.egg-info/PKG-INFO
+      writing dependency_links to src/prompt_guardrail_defense.egg-info/dependency_links.txt
+      writing entry points to src/prompt_guardrail_defense.egg-info/entry_points.txt
+      writing top-level names to src/prompt_guardrail_defense.egg-info/top_level.txt
+      writing manifest file 'src/prompt_guardrail_defense.egg-info/SOURCES.txt'
+      reading manifest file 'src/prompt_guardrail_defense.egg-info/SOURCES.txt'
+      writing manifest file 'src/prompt_guardrail_defense.egg-info/SOURCES.txt'
+      installing to build/bdist.linux-x86_64/wheel
+      running install
+      running install_lib
+      Traceback (most recent call last):
+        File "/tmp/claude-0/s/086967024469/scratchpad/run1/build/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 406, in <module>
+          main()
+          ~~~~^^
+        File "/tmp/claude-0/s/086967024469/scratchpad/run1/build/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 381, in main
+          json_out["return_val"] = hook(**hook_input["kwargs"])
+                                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/tmp/claude-0/s/086967024469/scratchpad/run1/build/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 286, in build_wheel
+          return _build_backend().build_wheel(
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+              wheel_directory, config_settings, metadata_directory
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          )
+          ^
+        File "/usr/lib/python3/dist-packages/setuptools/build_meta.py", line 434, in build_wheel
+          return self._build_with_temp_dir(
+                 ~~~~~~~~~~~~~~~~~~~~~~~~~^
+              ['bdist_wheel'], '.whl', wheel_directory, config_settings
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          )
+          ^
+        File "/usr/lib/python3/dist-packages/setuptools/build_meta.py", line 419, in _build_with_temp_dir
+          self.run_setup()
+          ~~~~~~~~~~~~~~^^
+        File "/usr/lib/python3/dist-packages/setuptools/build_meta.py", line 341, in run_setup
+          exec(code, locals())
+          ~~~~^^^^^^^^^^^^^^^^
+        File "<string>", line 1, in <module>
+        File "/usr/lib/python3/dist-packages/setuptools/__init__.py", line 107, in setup
+          return distutils.core.setup(**attrs)
+                 ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/core.py", line 185, in setup
+          return run_commands(dist)
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/core.py", line 201, in run_commands
+          dist.run_commands()
+          ~~~~~~~~~~~~~~~~~^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/dist.py", line 969, in run_commands
+          self.run_command(cmd)
+          ~~~~~~~~~~~~~~~~^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/dist.py", line 1233, in run_command
+          super().run_command(command)
+          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/dist.py", line 988, in run_command
+          cmd_obj.run()
+          ~~~~~~~~~~~^^
+        File "/usr/lib/python3/dist-packages/wheel/bdist_wheel.py", line 403, in run
+          self.run_command("install")
+          ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/cmd.py", line 318, in run_command
+          self.distribution.run_command(command)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/dist.py", line 1233, in run_command
+          super().run_command(command)
+          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/dist.py", line 988, in run_command
+          cmd_obj.run()
+          ~~~~~~~~~~~^^
+        File "/usr/lib/python3/dist-packages/setuptools/command/install.py", line 78, in run
+          return orig.install.run(self)
+                 ~~~~~~~~~~~~~~~~^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/command/install.py", line 708, in run
+          self.run_command(cmd_name)
+          ~~~~~~~~~~~~~~~~^^^^^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/cmd.py", line 318, in run_command
+          self.distribution.run_command(command)
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/dist.py", line 1233, in run_command
+          super().run_command(command)
+          ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/dist.py", line 987, in run_command
+          cmd_obj.ensure_finalized()
+          ~~~~~~~~~~~~~~~~~~~~~~~~^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/cmd.py", line 111, in ensure_finalized
+          self.finalize_options()
+          ~~~~~~~~~~~~~~~~~~~~~^^
+        File "/usr/lib/python3/dist-packages/setuptools/command/install_lib.py", line 17, in finalize_options
+          self.set_undefined_options('install',('install_layout','install_layout'))
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/cmd.py", line 296, in set_undefined_options
+          setattr(self, dst_option, getattr(src_cmd_obj, src_option))
+                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/usr/lib/python3/dist-packages/setuptools/_distutils/cmd.py", line 107, in __getattr__
+          raise AttributeError(attr)
+      AttributeError: install_layout. Did you mean: 'install_platlib'?
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+  ERROR: Failed building wheel for prompt-guardrail-defense
+Failed to build prompt-guardrail-defense
+ERROR: Failed to build one or more wheels
