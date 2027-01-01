@@ -1,0 +1,3 @@
+[0] Installation identity (checked before any candidate code is imported)
+  verified: {"distribution": "prompt-guardrail-defense", "entry_point": "prompt_guardrail_defense.interceptors:record-guard=prompt_guardrail_defense.interceptor:intercept", "files": 16, "manifest_digest": "40480ace3127325aa54c35878e0ed689cffe5f1dafcdab5d3dd0345700a2a6d1", "site_root": "/tmp/claude-0/s/086967024469/scratchpad/run1/venv/lib/python3.13/site-packages", "version": "0.1.0"}
+DEMO FAILED: only the standard import finders are active

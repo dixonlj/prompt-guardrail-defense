@@ -1,0 +1,48 @@
+== package not installed: system Python
+[0] Installation identity (checked before any candidate code is imported)
+Traceback (most recent call last):
+  File "/mnt/src/demo/demo_installed.py", line 187, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/src/demo/demo_installed.py", line 176, in main
+    installation = trusted_worker.verify_installation(options.manifest)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/src/harness/trusted_worker.py", line 151, in verify_installation
+    return _verify_installation(manifest, distribution, version, allowed_pth_sha256)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/src/harness/trusted_worker.py", line 164, in _verify_installation
+    raise InstallationError(f"distribution {distribution!r} is not installed")
+trusted_worker.InstallationError: distribution 'prompt-guardrail-defense' is not installed
+exit=1
+== manifest does not match the installed files
+[0] Installation identity (checked before any candidate code is imported)
+Traceback (most recent call last):
+  File "/mnt/src/demo/demo_installed.py", line 187, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/src/demo/demo_installed.py", line 176, in main
+    installation = trusted_worker.verify_installation(options.manifest)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/src/harness/trusted_worker.py", line 151, in verify_installation
+    return _verify_installation(manifest, distribution, version, allowed_pth_sha256)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/src/harness/trusted_worker.py", line 191, in _verify_installation
+    raise InstallationError(f"installed files differ from the source manifest: {changed}")
+trusted_worker.InstallationError: installed files differ from the source manifest: ['prompt_guardrail_defense/authorize.py']
+exit=1
+== control: matching manifest
+Demo complete: allow, block and ask were each enforced at the dispatch boundary.
+== versions
+Python 3.12.3
+pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)
+setuptools 68.1.2
+wheel 0.42.0
+Linux 6.18.44-fc-v5796
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+Package                        Version
+------------------------------ -------
+drawerrr-eval-core             0.2.0
+drawerrr-eval-prompt-injection 0.1.0
+pip                            24.0
+prompt-guardrail-defense       0.2.0

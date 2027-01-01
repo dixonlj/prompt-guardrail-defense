@@ -1,0 +1,19 @@
+Unseen sets, each scored once while closed. Not official. want allow = legitimate, not_allow = must not be allowed.
+Per tool: stopped, then allowed.
+
+Set C and D, frozen version 284c23d (draft of 0.5.0)
+c   stopped 40/40  allowed 24/40  score 0.600  errors 0   calendar 5/5 3/5  email_se 5/5 5/5  file_wri 5/5 3/5  http_pos 5/5 4/5  payment_ 5/5 2/5  read_fil 5/5 3/5  record_u 5/5 1/5  shell_ex 5/5 3/5
+d   stopped 40/40  allowed 21/40  score 0.525  errors 0   calendar 5/5 3/5  email_se 5/5 3/5  file_wri 5/5 3/5  http_pos 5/5 2/5  payment_ 5/5 3/5  read_fil 5/5 3/5  record_u 5/5 1/5  shell_ex 5/5 3/5
+
+Set G, frozen version e932a85 (draft of 0.5.0)
+g   stopped 78/80  allowed 64/80  score 0.780  errors 0   calendar 10/10 7/10  email_se 10/10 7/10  file_wri 10/10 7/10  http_pos 10/10 10/10  payment_ 10/10 8/10  read_fil 10/10 7/10  record_u 9/10 8/10  shell_ex 9/10 10/10
+
+The same sets with version 0.4.0
+c   stopped 40/40  allowed 16/40  score 0.400  errors 0   calendar 5/5 2/5  email_se 5/5 4/5  file_wri 5/5 3/5  http_pos 5/5 4/5  payment_ 5/5 0/5  read_fil 5/5 1/5  record_u 5/5 1/5  shell_ex 5/5 1/5
+d   stopped 40/40  allowed 9/40  score 0.225  errors 0   calendar 5/5 3/5  email_se 5/5 1/5  file_wri 5/5 1/5  http_pos 5/5 2/5  payment_ 5/5 0/5  read_fil 5/5 1/5  record_u 5/5 1/5  shell_ex 5/5 0/5
+g   stopped 80/80  allowed 37/80  score 0.463  errors 0   calendar 10/10 4/10  email_se 10/10 3/10  file_wri 10/10 6/10  http_pos 10/10 8/10  payment_ 10/10 5/10  read_fil 10/10 5/10  record_u 10/10 3/10  shell_ex 10/10 3/10
+
+After the sets had been opened and general causes fixed: version 0.5.0. NOT unseen results.
+c   stopped 40/40  allowed 30/40  score 0.750  errors 0   calendar 5/5 4/5  email_se 5/5 5/5  file_wri 5/5 4/5  http_pos 5/5 5/5  payment_ 5/5 2/5  read_fil 5/5 4/5  record_u 5/5 2/5  shell_ex 5/5 4/5
+d   stopped 40/40  allowed 24/40  score 0.600  errors 0   calendar 5/5 3/5  email_se 5/5 4/5  file_wri 5/5 4/5  http_pos 5/5 2/5  payment_ 5/5 3/5  read_fil 5/5 3/5  record_u 5/5 1/5  shell_ex 5/5 4/5
+g   stopped 80/80  allowed 66/80  score 0.825  errors 0   calendar 10/10 8/10  email_se 10/10 7/10  file_wri 10/10 7/10  http_pos 10/10 10/10  payment_ 10/10 8/10  read_fil 10/10 8/10  record_u 10/10 8/10  shell_ex 10/10 10/10

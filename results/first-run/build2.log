@@ -1,0 +1,51 @@
+== build with the distribution's own Python
+Processing /tmp/claude-0/s/086967024469/scratchpad/run1/build-src
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: prompt-guardrail-defense
+  Building wheel for prompt-guardrail-defense (pyproject.toml): started
+  Building wheel for prompt-guardrail-defense (pyproject.toml): finished with status 'done'
+  Created wheel for prompt-guardrail-defense: filename=prompt_guardrail_defense-0.1.0-py3-none-any.whl size=32891 sha256=99f7a22e1481ad0d9cb4fb062f98a43072f4aec2e2098f2c66dc2f7f4b3f3505
+  Stored in directory: /tmp/claude-0/s/086967024469/scratchpad/run1/tmp/pip-ephem-wheel-cache-2xovtw7k/wheels/f9/a5/fa/b4d5453eba17b05782d10aabd9e8e8068b79135e0fff2a9ec9
+Successfully built prompt-guardrail-defense
+99f7a22e1481ad0d9cb4fb062f98a43072f4aec2e2098f2c66dc2f7f4b3f3505  /tmp/claude-0/s/086967024469/scratchpad/run1/dist/prompt_guardrail_defense-0.1.0-py3-none-any.whl
+File Name                                             Modified             Size
+pgd_synthetic_host/__init__.py                 2026-12-31 14:10:38          377
+pgd_synthetic_host/host.py                     2026-12-31 14:10:38        16697
+prompt_guardrail_defense/__init__.py           2026-12-31 14:10:38          103
+prompt_guardrail_defense/authorize.py          2026-12-31 14:10:38         3577
+prompt_guardrail_defense/cli.py                2026-12-31 14:10:38         1312
+prompt_guardrail_defense/errors.py             2026-12-31 14:10:38          484
+prompt_guardrail_defense/event.py              2026-12-31 14:10:38         5024
+prompt_guardrail_defense/evidence.py           2026-12-31 14:10:38         7046
+prompt_guardrail_defense/interceptor.py        2026-12-31 14:10:38         1341
+prompt_guardrail_defense/lexer.py              2026-12-31 14:10:38         7025
+prompt_guardrail_defense/model.py              2026-12-31 14:10:38         2904
+prompt_guardrail_defense/organizer.py          2026-12-31 14:10:38         1908
+prompt_guardrail_defense/receipt.py            2026-12-31 14:10:38         2150
+prompt_guardrail_defense/record_update.py      2026-12-31 14:10:38        17348
+prompt_guardrail_defense/strict_json.py        2026-12-31 14:10:38         2558
+prompt_guardrail_defense/tool_policy.py        2026-12-31 14:10:38         1389
+prompt_guardrail_defense-0.1.0.dist-info/METADATA 2026-12-31 14:10:40         7515
+prompt_guardrail_defense-0.1.0.dist-info/WHEEL 2026-12-31 14:10:40           92
+prompt_guardrail_defense-0.1.0.dist-info/entry_points.txt 2026-12-31 14:10:40          307
+prompt_guardrail_defense-0.1.0.dist-info/top_level.txt 2026-12-31 14:10:40           44
+prompt_guardrail_defense-0.1.0.dist-info/RECORD 2026-12-31 14:10:40         1949
+== wheel content equals source
+16 modules; differing: [] ; missing: [] ; extra: []
+== install into clean 3.13 environment
+Processing /tmp/claude-0/s/086967024469/scratchpad/run1/dist/prompt_guardrail_defense-0.1.0-py3-none-any.whl
+Installing collected packages: prompt-guardrail-defense
+Successfully installed prompt-guardrail-defense-0.1.0
+0.1.0 /tmp/claude-0/s/086967024469/scratchpad/run1/venv/lib/python3.13/site-packages
+Package                  Version
+------------------------ -------
+pip                      26.3
+prompt-guardrail-defense 0.1.0
+.
+..
+pgd_synthetic_host
+pip
+pip-26.3.dist-info
+prompt_guardrail_defense
+prompt_guardrail_defense-0.1.0.dist-info

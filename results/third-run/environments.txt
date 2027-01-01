@@ -1,0 +1,24 @@
+Official harness on benchmark/scoped/official (4 cases) and demo/demo_installed.py, offline, 2026-12-31.
+'before' is the verifier that refused startup code of other packages (finding F77), 'after' is the present one.
+'after' was installed with 'python -m pip install .' from a fresh copy. Windows and macOS were not tried.
+
+py3.11-venv: python3.11 -m venv (contains setuptools)
+  before: score 0.000, {'crash': 4}, demo fails
+  after:  score 0.667, {'ok': 4}, demo completes
+py3.12-venv: python3.12 -m venv
+  before: score 0.667, {'ok': 4}, demo completes
+  after:  score 0.667, {'ok': 4}, demo completes
+py3.13-venv: python3.13 -m venv
+  before: score 0.667, {'ok': 4}, demo completes
+  after:  score 0.667, {'ok': 4}, demo completes
+py3.12-uv-style: 3.12 with a startup import hook like the one virtualenv and uv add (imitated)
+  before: score 0.000, {'crash': 4}, demo fails
+  after:  score 0.667, {'ok': 4}, demo completes
+py3.12-system-packages: 3.12 with --system-site-packages
+  before: score 0.000, {'crash': 4}, demo fails
+  after:  score 0.667, {'ok': 4}, demo completes
+py3.13-usr-local: a second 3.13 whose startup files add import hooks
+  before: score 0.667, {'ok': 4}, demo fails
+  after:  score 0.667, {'ok': 4}, demo completes
+py3.12-harness-editable: 3.12, setuptools present, official harness installed with pip install -e
+  after:  score 0.667, {'ok': 4}, demo completes
