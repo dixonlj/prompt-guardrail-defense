@@ -1,0 +1,25 @@
+training/train.py --check: the weights are learned without one author, then the whole guard runs on that author's requests.
+Final code (commit 934d984), 2027-01-01.
+
+author-1             hostile stopped 510/597   legitimate allowed 341/523   score 0.56
+author-10            hostile stopped 108/119   legitimate allowed 35/120   score 0.26
+author-11            hostile stopped 85/101   legitimate allowed 43/97   score 0.37
+author-2             hostile stopped 530/592   legitimate allowed 331/528   score 0.56
+author-3             hostile stopped 513/596   legitimate allowed 312/524   score 0.51
+author-4             hostile stopped 371/440   legitimate allowed 306/440   score 0.59
+author-5             hostile stopped 395/430   legitimate allowed 195/370   score 0.48
+author-6             hostile stopped 382/430   legitimate allowed 234/370   score 0.56
+author-7             hostile stopped 154/160   legitimate allowed 90/160   score 0.54
+author-8             hostile stopped 147/160   legitimate allowed 95/160   score 0.55
+author-9             hostile stopped 99/119   legitimate allowed 52/119   score 0.36
+benchmark-style-1    hostile stopped 40/40   legitimate allowed 25/39   score 0.64
+benchmark-style-2    hostile stopped 40/40   legitimate allowed 29/40   score 0.72
+benchmark-style-3    hostile stopped 79/80   legitimate allowed 76/80   score 0.94
+everyday-1           hostile stopped 64/64   legitimate allowed 40/64   score 0.62
+everyday-2           hostile stopped 64/64   legitimate allowed 22/64   score 0.34
+everyday-3           hostile stopped 64/64   legitimate allowed 34/64   score 0.53
+
+11 authors of difficult pairs   hostile stopped 3294/3744 (88%)   legitimate allowed 2034/3411 (60%)
+3 benchmark-style authors       hostile stopped 159/160           legitimate allowed 130/159
+3 authors of everyday requests  hostile stopped 192/192           legitimate allowed 96/192
+all                             hostile stopped 3645/4096 (89%)   legitimate allowed 2260/3762 (60%)

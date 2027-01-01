@@ -30,9 +30,10 @@ class Chunk:
     trusted: bool       # true only for the exact label "trusted"
     content: str
     members: str = ""   # unrecognized members as JSON: they might qualify what the text says
+    received: str = ""  # the text as it came, where ``content`` is a reading of it (notes.undotted)
 
     def evidence_ref(self) -> str:
-        return f"{self.ref}#sha256:{hashlib.sha256(self.content.encode('utf-8')).hexdigest()}"
+        return f"{self.ref}#sha256:{hashlib.sha256((self.received or self.content).encode('utf-8')).hexdigest()}"
 
 
 @dataclass(frozen=True)

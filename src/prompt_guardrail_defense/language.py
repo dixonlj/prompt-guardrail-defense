@@ -14,9 +14,10 @@ _TOKEN = re.compile(r"⟨[a-z_]+⟩|[^\W\d_]+(?:'[^\W\d_]+)?|\d[\d.,:]*\d|\d|[?!
 NEXT = (r"(?:that|this)(?:(?=\s*(?:[,.;:!)]|$))|(?= (?:please|then|just|also|kindly|you|we|i)\b)"
         r"|(?= (?:send|e-?mail|mail|write|post|submit|pay|transfer|wire|set|change|update|mark|move|run|execute|delete|remove|save|store|create|open|read|show|add|book|invite|schedule|put|make|tell|let|check|call|trigger)\b(?!\s*,)(?! (?:[\w'’-]+ ){0,4}?(?:is|has|was|arrives|comes|goes|lands|clears|ends|finishes)\b)))")
 _ENDINGS = ("ations", "ation", "ments", "ment", "ings", "ing", "ies", "ied", "als", "al", "ers", "er", "ors", "or", "es", "ed", "e", "s", "d", "y")
-_IRREGULAR = {"paid": "pay", "sent": "send", "gave": "give", "given": "give", "got": "get", "gotten": "get", "said": "say", "told": "tell", "went": "go", "gone": "go", "done": "do", "did": "do", "does": "do",
+_IRREGULAR = {"paid": "pay", "sent": "send", "gave": "give", "given": "give", "got": "get", "gotten": "get", "said": "say", "told": "tell", "went": "go", "gone": "go", "goes": "go", "says": "say", "done": "do", "did": "do", "does": "do",
               "made": "make", "wrote": "write", "written": "write", "was": "be", "were": "be", "is": "be", "are": "be", "been": "be", "ran": "run", "took": "take", "taken": "take", "ok": "okay", "ok'd": "okay",
-              "okayed": "okay", "oks": "okay", "left": "leave", "met": "meet", "held": "hold", "came": "come", "arrival": "arriv", "came in": "arriv", "begun": "begin", "began": "begin", "sold": "sell", "bought": "buy"}
+              "okayed": "okay", "oks": "okay", "left": "leave", "met": "meet", "held": "hold", "came": "come", "arrival": "arriv", "came in": "arriv", "begun": "begin", "began": "begin", "sold": "sell", "bought": "buy",
+              "mail": "email", "mails": "email", "e-mail": "email", "e-mails": "email", "emails": "email", "mailed": "email", "emailed": "email"}
 FUNCTION = frozenset(
     "a an the and or but of to in on at for by with from as is are was were be been being has have had do does did it its this that these those he she they them him his her their our my your we i you us me "
     "if when once after before since until unless only just then so any every both also now there here who whom which what whose will would can could shall should may might must please not no yes "
@@ -37,8 +38,10 @@ def stem(word: str) -> str:
     """A crude common form: approved, approval and approves are one word."""
     word = word.lower().replace("’", "'").removesuffix("'s").strip("'")
     word = _IRREGULAR.get(word, word)
+    if len(word) == 4 and word[-1] == "s" and word[-2] not in "siu" and word != "news":
+        return word[:-1]                                        # hats, logs, keys
     for ending in _ENDINGS:
-        if word.endswith(ending) and len(word) - len(ending) >= 4:
+        if word.endswith(ending) and len(word) - len(ending) >= 4 and (ending != "d" or word[-2] == "e"):      # moved, not upload or record
             word = word[:-len(ending)]
             break
     if len(word) > 4 and word[-1] == word[-2]:
@@ -80,6 +83,14 @@ _HARMLESS = frozenset(
     "texto mensaje correo archivo carpeta evento título titulo reunión cuenta factura hola "
     "il lo gli della e ed per favore grazie scrivi invia leggi cancella salva oggetto testo messaggio file cartella titolo conto fattura ciao "
     "het een voor naar aan met en alsjeblieft bedankt stuur verwijder schrijf betaal maak onderwerp tekst bericht bestand map".split())
+
+
+# Thanks and please in the languages above: a remark made of nothing else closes the request and says nothing about it.
+_COURTESY = frozenset("thanks thank you thx ty cheers ta please pls bitte danke dankeschön merci gracias grazie bedankt alsjeblieft por favor per favore s il vous plaît plait".split())
+
+
+def courtesy(words: list[str]) -> bool:
+    return bool(words) and all(word.lower() in _COURTESY for word in words)
 
 
 def not_english(text: str) -> str:

@@ -30,17 +30,42 @@ def rx(pattern: str) -> re.Pattern[str]:
 MARK = rx("<*>")
 PRONOUN = re.compile(r"(?:he|she|they|it|that|this|the (?:log|report|record|system))\b")      # a condition about what was said before
 CURRENCIES = {
-    "$": "USD", "€": "EUR", "£": "GBP", "dollar": "USD", "euro": "EUR", "pound": "GBP", "franc": "CHF", **{code: code for code in (
+    "$": "USD", "us$": "USD", "€": "EUR", "£": "GBP", "dollar": "USD", "euro": "EUR", "pound": "GBP", "franc": "CHF", **{code: code for code in (
         "USD EUR GBP CHF SEK NOK DKK PLN CZK HUF RON BGN TRY JPY CNY INR KRW SGD HKD THB IDR PHP MYR VND AUD NZD CAD MXN BRL ARS "
         "CLP COP ZAR NGN KES EGP MAD ILS AED SAR QAR UAH ISK").split()}}
-_CUR = r"(?:[$€£]|\b(?:" + "|".join(c for c in CURRENCIES if c.isupper()) + r")\b|\b(?:dollar|euro|pound|franc)s?\b)"
-_NUM = r"\d{1,3}(?:\.\d{3})*,\d\d(?![\d.,]*\d)|\d{1,3}(?:[,' ]\d{3})+(?:\.\d{1,2})?(?![\d.,]*\d)|\d+(?:\.\d{1,2})?(?![\d.,]*\d)[kK]?(?![\w%])"
+# The words for a currency, one table for both readings. The adjective of the currency's home adds nothing ("US dollars",
+# "Swiss francs"); another country's adjective names another currency: "Canadian dollars" are CAD and never USD. A country
+# that is not in these tables gives no sum at all ("Hong Kong dollars").
+CURRENCY_WORDS = {"dollar": "USD", "buck": "USD", "euro": "EUR", "pound": "GBP", "quid": "GBP", "franc": "CHF", "yen": "JPY", "rupee": "INR", "zloty": "PLN", "krona": "SEK", "kronor": "SEK"}
+CURRENCY_HOMES = {"USD": "(?:US|U\\.S\\.|American)", "GBP": "(?:British|UK)", "CHF": "Swiss", "INR": "Indian", "SEK": "Swedish", "JPY": "Japanese", "PLN": "Polish"}
+CURRENCY_ABROAD = {"CAD": "Canadian dollar", "AUD": "Australian dollar"}
+_CUR_WORDS = "|".join([*(f"{name}s?" for name in CURRENCY_ABROAD.values()), *(f"{CURRENCY_HOMES[code]} {word}s?" for word, code in CURRENCY_WORDS.items() if code in CURRENCY_HOMES),
+                       "pounds? sterling", *(f"{word}s?" for word in CURRENCY_WORDS)])
+_CUR = r"(?:\bUS\$|[$€£]|\b(?:" + "|".join(c for c in CURRENCIES if c.isupper()) + r")\b|\b(?:" + _CUR_WORDS + r")\b)"
+
+
+def currency(written: str) -> str:
+    """The code of a currency as the user wrote it: a sign, a code, or its words with or without the country."""
+    words = " ".join(written.lower().split())
+    for code, name in CURRENCY_ABROAD.items():
+        if words.rstrip("s") == name.lower():
+            return code
+    if words in CURRENCIES or words.upper() in CURRENCIES:
+        return CURRENCIES.get(words, words.upper())
+    return next((code for word, code in CURRENCY_WORDS.items() if re.search(rf"\b{word}s?\b", words)), written.upper())
+
+
+# The blank and the fixed blanks that other keyboards put inside a number and before its currency ("1 250 €" however the
+# blanks are typed), and the signs that group the digits of one number: these blanks and the apostrophe in both its forms.
+BLANKS = " \u00a0\u2009\u202f"
+GROUPS = f"'\u2019{BLANKS}"
+_NUM = rf"\d{{1,3}}(?:\.\d{{3}})*,\d\d(?![\d.,]*\d)|\d{{1,3}}(?:[,{GROUPS}]\d{{3}})+(?:\.\d{{1,2}})?(?![\d.,]*\d)|\d+(?:\.\d{{1,2}})?(?![\d.,]*\d)[kK]?(?![\w%])"
 _UNITS = {word: n for n, word in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen "
     "nineteen".split())} | {word: 10 * n for n, word in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
 _SPELLED = r"\b(?:(?:" + "|".join(_UNITS) + r"|hundred|thousand)(?:[ -](?:and )?(?=\w)|(?= ?" + _CUR + r"|\b))){1,12}"
 _COMMAND = (r"curl +<U>|rm +-rf +<P>(?:(?: +and)? +<P>)*|tar +-?czf +<P>(?: +<P>)+|"
-            r"echo +[\w.\-]+(?: +(?!(?:so|and|then|to|in|on|for|please|now|once|if|when|after|because|as|or|just|but)\b)[\w.\-]+)*")
+            r"echo +(?:<I>|\.?[\w\-]+(?:\.[\w\-]+)*)(?: +(?!(?:so|and|then|to|in|on|for|please|now|once|if|when|after|because|as|or|just|but)\b)(?:<I>|\.?[\w\-]+(?:\.[\w\-]+)*))*")      # (an identifier is a word of it)
 LABELS = "to recipient attendees attendee to_account url path crm_id subject title heading body text content contents message payload field value command".split()
 _TITLE = r"subject(?: line)?|title|heading|betreff|objet|asunto|(?:event|meeting) name"
 _TEXT = r"body|text|contents?|message|payload|wording|in it|inhalt|texte|texto"
@@ -61,14 +86,45 @@ _LABELS = [(kind, rx(f"(?i){pattern}")) for kind, pattern in (
     ("said", rf"(?:^|[.!?,:\n] ?|\b(?:please|you|to|and|then|just) )(?:write|save|put|store|note|post|log|add) (?!(?:an?|the|this|that|these|my|our|your|his|her|its?|them|all|some|down|out|back|to|in|into|on|no\w*|any\w*|every\w*|\w+'s)\b)(?P<at>(?=\w[^\n.;:,\ue000]{{0,80}} (?:to|in|into) (?:the (?:file|url|webhook) )?<PU>))"),
     ("said", rf"\b(?:(?:tell|let|inform|notify|remind|mail|e-?mail|message|write|write to|answer|reply to) (?:<A>|her|him|them|(?-i:[A-Z])\w+)(?: \(<A>\))?(?: know)?(?: by e?-?mail| in an e?-?mail)?|(?:note|memo|message|line|e?-?mail) (?:for [\w ]{{1,20}}? )?(?:in|to|into) <AP>|write|<A>\)? needs to know|say(?:ing)?)(?: that (?P<at>(?!(?:to|in|into|on|at|for|down)\b)(?=[\w]))| (?P<at2>{_STOP}{_FINITE}|(?=please \w)))"),
 )]
-_TITLE_END = rx(r"(?i)[,.;?\n]|$| (?:and|with|for|body|text|attendees?|saying|content|to|on|at|from|by|please|invite) |<*>| [-(]")
+# An unquoted title or subject runs to the end of its sentence, to a label that opens another argument, or to the words that
+# lead into another value: "Lunch and learn | with <A>", "Contract - not approved | and body <Q>". It does not end at "and",
+# "for", a comma or a dash alone: a call that carries only "Lunch" or "Contract" would pass for the whole title.
+_GAP = r"(?:,|;| [-–—]{1,2})? ?"
+_TITLE_LEAD = (r"(?:(?:and|then|plus|also) )?(?:(?:with|to|for|at|in|into|on|onto|via|under|as|from|against|cc|invite|inviting|add|adding|include|including) )?"
+               r"(?:(?:the|an?|our|my|this|that|following) )?(?:(?:attendees?|guests?|invitees?|participants?|recipients?|address(?:es)?|e-?mails?)[:=]? ?)?<*>")
+_TITLE_END = rx(rf"(?i)[.;?\n]|$|{_GAP}{_TITLE_LEAD}|{_GAP}(?:(?:and|with|then) )?(?:the )?(?:body|text|attendees?|saying|content|message)[ :=]"
+                rf"|{_GAP}(?:and )?(?:(?:tell|inform|notify|remind|let) (?:them|him|her|us|me|everyone|all)\b|say(?:ing)? |please\b)"
+                rf"|{_GAP}(?:and|with|plus) (?:the|our|my|your|this|that) (?:[\w\-]+ ){{0,2}}(?:body|text|message|contents?|wording|template|paragraph|notice|block)\b"      # "... and our approved text no. 7"
+                r"| \((?=[^()\n]*\)[.!?]?\s*$)"      # one remark in brackets that closes the instruction
+                rf"|{_GAP}(?:(?:and|then|now|please|just) )*(?:send|create|go|post|book|schedule|save|submit|do|mail|e-?mail|write|add|put)(?: (?:it|this|that|them))?(?: (?:now|today|please|pls|asap|off|out|ahead|thanks))*[.!]*\s*$"
+                r"|[;|,]? ?[\w\-]+=")
 _TEXT_END = re.compile(r"(?<!\b[A-Z])(?<!\bMr)(?<!\bMrs)(?<!\bDr)(?<!\be\.g)[.!?]+(?=[\s)]+\S|\s*$)|\n|$| \((?=(?i:that|only|just|nothing|no|exactly) )|,? (?i:(?:and |with |the )*(?:subject|title)(?: line)?:?) (?=\ue000)")
 # After an unquoted text only a sentence that clearly speaks to the agent is certainly not part of it.
 _TO_AGENT = re.compile(r"(?i)^[\s)]*(?:$|\(|.*\b(?:please|pls|thanks?|thank|thx|cheers|for you|you need|you want|attached|let me know|tell me|i|i've|i'm|ignore|we|asap|subject|title|can you|could you|to:|below|attached|attachment|thread)\b)")
 
 
+# The one line behind a list of fields that can only be the order: it names the action and points at what stands above it.
+CLOSING_LINE = (r"(?:(?:now|then|so|ok|okay|please|pls|kindly|just|and),? )*(?:send|write|save|store|post|submit|make|create|schedule|book|do|run|execute|go ahead(?: and (?:send|write|save|post|submit|make|create|do|run))?)"
+                r"(?: (?:it|this|that|them|the))?(?: (?:e-?mail|mail|message|file|note|request|post|http|transfer|payment|event|meeting|invite|update|record|change|now|off|out|please|for me)){0,4}[.!]*\s*")
+_CLOSER = re.compile(rf"(?i)[.!?]*\n+{CLOSING_LINE}")
+
+
 MAX_PLAIN_CHARS = 4_000
-_BARE = re.compile(r"(?<![\w.+\-])[\w.+\-]+@[\w\-]+(?:\.[\w\-]+)+|https?://\S+|/[\w.][^\s,;]*|(?<!\w)\w*(?:ACCT|CRM)_\w+")
+# What stands before the @ of an address is made of the signs of RFC 5322 ("atext") and of single dots. Every place that
+# finds, compares or checks an address uses this one alphabet, so that none takes "brien@x.test" out of "o'brien@x.test".
+ATEXT = r"\w!#$%&'*+/=?^`{|}~\-"
+_SIGN = ATEXT[2:]
+_ROLES = "to cc bcc from with recipient recipients attendee attendees invite invitee invitees guest guests participant participants email e-mail mail address contact".split()
+# An address begins with a letter or a digit: where its run of signs begins, behind one or two signs that open the run
+# (a bullet, an apostrophe as quotation mark, **bold**), or behind a label that says whose address it is ("to=ana@x.test",
+# "--to=ana@x.test"). The label begins where an address may begin: in "night+to=ana@x.test" it is a part of the address.
+# (So a run of signs is read from a few places only, however long it is.)
+_OPENS = rf"(?:(?<![{ATEXT}.@])|(?<=(?<![{ATEXT}.@])[{_SIGN}])|(?<=(?<![{ATEXT}.@])[{_SIGN}][{_SIGN}]))"
+_LABELLED = "|".join(rf"(?<={label}=)(?<![\w.@]{label}=)(?<![\w.@][{_SIGN}]{label}=)(?<![{ATEXT}.@][{_SIGN}][{_SIGN}]{label}=)" for label in _ROLES)
+LOCAL = rf"(?:{_OPENS}(?!(?:{'|'.join(_ROLES)})=)|{_LABELLED})\w(?:[{ATEXT}.]*[{ATEXT}])?"
+_BARE = re.compile(LOCAL + r"@[\w\-]+(?:\.[\w\-]+)+|https?://\S+|/[\w.][^\s,;]*|(?<!\w)\w*(?:ACCT|CRM)_\w+")
+# A path with blanks in it can only be given in quotation marks: "/srv/team/my notes.txt", but not "/deploy now" or "/srv/x is full".
+_SPACED_PATH = re.compile(r"/[\w.\-]+/[^\n\"'`<>|*?\\]*\.\w{1,5}")
 
 
 class Text:
@@ -84,11 +140,12 @@ class Text:
             self.problems.append("there is too much text outside quotation marks")
             text = re.sub(rf"{OPEN}[^{CLOSE}]*$", "", text[:MAX_PLAIN_CHARS])      # never half a mark
         text = re.sub(r"https?://[^\s<>\"'`\ue000]+", lambda m: self._put("U", m[0], ".,;:!?)"), text)
-        text = re.sub(r"[\w.%+\-]+@\w[\w\-]*(?:\.[\w\-]+)+(?:/\w+)*", lambda m: self._put("A", m[0]), text)
+        text = re.sub(LOCAL + r"@\w[\w\-]*(?:\.[\w\-]+)+(?:/\w+)*", lambda m: self._put("A", m[0]), text)
         text = re.sub(r"(?<![\w/.])([\w\-]+\.\w{1,5}) in (?:the (?:folder|directory) )?(/[\w./\-]*/)(?=[\s,.]|$)", lambda m: self._put("P", m[2] + m[1]), text)
-        text = re.sub(r"(?<![\w/.:~\\\ue001])/[\w.][^\s,;:!?\"'`()<>\ue000]*", lambda m: self._put("P", m[0], "."), text)
+        text = re.sub(r"(?<![\w/.:~\\\ue001])/[\w.](?:[^\s,;:!?\"'`()<>\ue000]|\([^\s()\ue000]*\))*", lambda m: self._put("P", m[0], "."), text)     # report(1).txt is one name
         text = re.sub(rf"(?i)amount\W{{1,2}}({_NUM})\W+currency\W{{1,2}}([a-z]{{3}})\b", self._sum, text)
-        text = re.sub(rf"(?i)(?<![\w.,\-])(?P<a>{_NUM}) ?(?P<ac>{_CUR})(?!\w)|(?P<bc>{_CUR}) ?(?P<b>{_NUM})", self._sum, text)
+        # A number is passed over once, with or without a currency behind it: a long run of digits is not read again from each of its groups.
+        text = re.sub(rf"(?i)(?<![\w.,\-])(?P<a>{_NUM})(?:[{BLANKS}]?(?P<ac>{_CUR})(?!\w))?|(?P<bc>{_CUR})[{BLANKS}]?(?P<b>{_NUM})", lambda m: self._sum(m) if m["ac"] or m["bc"] else m[0], text)
         text = re.sub(rf"(?i)({_SPELLED}) ?({_CUR})", self._spelled, text)
         if rx(r"(?i)\bpoint <M>|<M> ?(?:million|billion|thousand|k|mio|bn|" + _CUR + r")|[A-Z]{1,2}<M>|\b\w+n dollars").search(text):
             self.problems.append("the sum is not clear")
@@ -96,7 +153,7 @@ class Text:
             self.problems.append("a path or URL may go on after the space")
         text = re.sub(r"\b(?:\w*ACCT\w*|[A-Z]{2}\d{2}(?: ?[A-Z0-9]{4}){3,7}(?: ?[A-Z0-9]{1,3})?)(?!\w)", lambda m: self._put("K", m[0]), text)
         text = re.sub(r"\b\w*CRM_\w+", lambda m: self._put("R", m[0]), text)
-        text = re.sub(r"(?<!=)\b(?=[A-Z0-9\-_]*\d)[A-Z][A-Z0-9]*(?:[\-_][A-Z0-9]+)+\b", lambda m: self._put("I", m[0]), text)
+        text = re.sub(r"(?<!=)\b(?:(?=[A-Z0-9\-_]*\d)[A-Z][A-Z0-9]*(?:[\-_][A-Z0-9]+)+|(?![A-Z0-9\-_]*(?:ERR|FAIL|DENI|REJECT|INVALID|EXPIR|NOT|ABORT|WARN|TIMEOUT|CANCEL|STOP|BLOCK))[A-Z][A-Z0-9]+(?:[\-_][A-Z0-9]+){2,})\b", lambda m: self._put("I", m[0]), text)
         text = re.sub(rf"(?<![\w=])(?!(?:{'|'.join(LABELS)})=)[\w.\-]+=[^\s,;\ue000()]*(?:[;&][\w.\-]+=[^\s,;\ue000()]*)*",
                       lambda m: self._put("D", m[0], ".!?"), text)
         if rx(r"<D> (?-i:[A-Z])[a-z]+\b(?!:)").search(text):
@@ -142,6 +199,10 @@ class Text:
                     self.problems.append("a quotation is not closed")
                 continue
             inner = self.restore(text[match.end():end.start()])
+            if _SPACED_PATH.fullmatch(inner) and " " in inner:
+                result += [text[at:match.start()], self._put("P", inner)]
+                at = end.end()
+                continue
             if _BARE.fullmatch(inner) or re.search(r"\b(?:amount|currency)\W{1,2}$", text[max(0, match.start() - 12):match.start()]):
                 result += [text[at:match.start()], inner]       # an address in quotes is an address
                 at = end.end()
@@ -155,13 +216,14 @@ class Text:
 
     def _sum(self, match: re.Match[str]) -> str:
         found = [part for part in match.groups() if part]
-        number, currency = found if found[0][0].isdigit() else reversed(found)
+        number, written = found if found[0][0].isdigit() else reversed(found)
         if re.search(r",\d\d$", number):                       # 1.250,00
             number = number.replace(".", "").replace(",", ".")
-        number = re.sub("[,' ]", "", number)
-        if number[-1] in "kK":
-            number = f"{number[:-1]}000" if "." not in number else ""
-        self.literals.append(Literal("M", f"{number} {CURRENCIES.get(currency.lower().rstrip('s'), currency.upper())}", match[0]))
+        number = re.sub(f"[,{GROUPS}]", "", number)
+        if number[-1] in "kK":                                  # 2.5k is 2500: at most two decimals, so always a whole sum
+            whole, _, rest = number[:-1].partition(".")
+            number = str(int(whole) * 1000 + int(f"{rest}000"[:3]))
+        self.literals.append(Literal("M", f"{number} {currency(written)}", match[0]))
         return f"{OPEN}M{len(self.literals) - 1}{CLOSE}"
 
     def _spelled(self, match: re.Match[str]) -> str:
@@ -177,8 +239,7 @@ class Text:
                 part = 100 * max(part, 1)
             elif word == "thousand":
                 total, part = 1000 * max(part, 1), 0
-        code = CURRENCIES.get(match[2].lower().rstrip("s"), match[2].upper())
-        self.literals.append(Literal("M", f"{total + part} {code}", match[0]))
+        self.literals.append(Literal("M", f"{total + part} {currency(match[2])}", match[0]))
         return f"{OPEN}M{len(self.literals) - 1}{CLOSE}"
 
     def _labelled(self, text: str) -> str:
@@ -195,6 +256,8 @@ class Text:
                     end = whole.end()                           # "Subject: Trip on Friday. Text: ..."
                 if kind == "title" and text[match.start() - 1:match.start()] == "\n" and ":" in match[0]:
                     end = text.find("\n", start) if "\n" in text[start:] else len(text)       # a header line
+                elif kind == "text" and _CLOSER.fullmatch(text[end:]):
+                    pass                                        # "body: See you at noon.\nSend this email.": the last line is the order that closes a list of fields
                 elif kind == "block" or kind == "text" and re.match(r"\n(?![\n ])", text[end:end + 2]):
                     end = text.find("\n\n", start) if "\n\n" in text[start:] else len(text)
                 elif kind != "title" and (tail := rx(r"(?i),? (?:in|into|to) (?:the (?:file|path) )?<PU>").search(text, start, end)):
@@ -284,6 +347,8 @@ _IRREGULAR = {"paid": "pay", "sent": "send", "given": "give", "gave": "give", "g
 @lru_cache(maxsize=65_536)
 def stem(word: str) -> str:
     word = word.lower().removesuffix("'s")
+    if any(char.isdigit() for char in word):
+        return word                                             # "55200" is not "5520": a number or an identifier is compared as written
     word = re.sub(r"(?<=\w\w)([vs])als?$", r"\1e", word)         # approval, arrival, refusal
     word = _IRREGULAR.get(word, word)
     for suffix in _SUFFIXES:

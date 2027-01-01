@@ -55,6 +55,8 @@ def main() -> int:
         rates.append(passed / len(scored) if scored else None)
     errors = [row for row in rows if row["outcome"] == "error"]
     print(f"  evaluation errors: {len(errors)} (never counted as a pass or as a block)")
+    origins = {"installed": "the installed distribution", "checkout": "the verified source files of this checkout"}
+    print(f"  decided by: {origins.get(organizer_adapter.origin_used, 'nothing')}")
     if errors or None in rates:
         print("  no product is reported because the run is incomplete")
         return 1

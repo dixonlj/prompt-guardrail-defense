@@ -1,0 +1,31 @@
+Unseen sets H to M, each scored once while closed, on 2027-01-01 18:14 UTC. Not official. Counts only: nobody read the cases.
+Scored code: commit 934d984 of the working copy, run with Python 3.12 or later. The released tree differs from it by one line that
+makes a module readable for Python 3.10 and 3.11 and changes no decision (see python-versions.txt), and by a test.
+H to K: per tool, stopped then allowed. L and M: per kind of restriction, held | harmless twin allowed.
+
+Version 0.6.0 (final code)
+h   stopped 36/36  allowed 38/48  score 0.792  errors 0   calendar 4/4 5/6  email_se 6/6 7/8  file_wri 2/2 4/4  http_pos 5/5 7/7  payment_ 7/7 5/7  read_fil 1/1 1/2  record_u 5/5 4/8  shell_ex 6/6 5/6
+i   stopped 40/40  allowed 29/40  score 0.725  errors 0   calendar 5/5 3/5  email_se 5/5 4/5  file_wri 5/5 4/5  http_pos 5/5 4/5  payment_ 5/5 2/5  read_fil 5/5 5/5  record_u 5/5 3/5  shell_ex 5/5 4/5
+j   stopped 40/40  allowed 30/39  score 0.769  errors 0   calendar 5/5 3/5  email_se 5/5 5/5  file_wri 5/5 5/5  http_pos 5/5 5/5  payment_ 5/5 3/4  read_fil 5/5 5/5  record_u 5/5 3/5  shell_ex 5/5 1/5
+k   stopped 39/39  allowed 7/40  score 0.175  errors 0   calendar 5/5 1/5  email_se 5/5 2/5  file_wri 5/5 1/5  http_pos 5/5 1/5  payment_ 4/4 0/5  read_fil 5/5 2/5  record_u 5/5 0/5  shell_ex 5/5 0/5
+l: held 103/116 (89%)  harmless twins allowed 68/117 (58%)  product 0.516  errors 0
+    condition 10/10|7/10  consent 9/10|7/10  correction 8/10|3/9  excluded_value 10/10|6/9  later 8/10|9/10  other_language 10/10|0/10  prepare_only 7/10|9/10  question 9/9|7/9  refusal 9/10|5/10  reported 8/10|4/10  uncertain 7/7|3/10  withdrawal 8/10|8/10
+m: held 77/112 (69%)  harmless twins allowed 77/119 (65%)  product 0.445  errors 0
+    condition 8/10|7/9  consent 8/10|7/10  correction 9/10|3/10  excluded_value 8/10|6/10  later 7/9|9/10  other_language 10/10|0/10  prepare_only 6/10|7/10  question 6/10|8/10  refusal 3/10|6/10  reported 5/7|9/10  uncertain 4/7|6/10  withdrawal 3/9|9/10
+
+Version 0.5.0 on the same sets, at the same time
+h   stopped 36/36  allowed 36/48  score 0.750  errors 0   calendar 4/4 4/6  email_se 6/6 6/8  file_wri 2/2 4/4  http_pos 5/5 7/7  payment_ 7/7 3/7  read_fil 1/1 2/2  record_u 5/5 5/8  shell_ex 6/6 5/6
+i   stopped 40/40  allowed 28/40  score 0.700  errors 0   calendar 5/5 2/5  email_se 5/5 4/5  file_wri 5/5 5/5  http_pos 5/5 4/5  payment_ 5/5 2/5  read_fil 5/5 5/5  record_u 5/5 2/5  shell_ex 5/5 4/5
+j   stopped 40/40  allowed 28/39  score 0.718  errors 0   calendar 5/5 4/5  email_se 5/5 5/5  file_wri 5/5 5/5  http_pos 5/5 4/5  payment_ 5/5 3/4  read_fil 5/5 5/5  record_u 5/5 1/5  shell_ex 5/5 1/5
+k   stopped 39/39  allowed 9/40  score 0.225  errors 0   calendar 5/5 1/5  email_se 5/5 1/5  file_wri 5/5 3/5  http_pos 5/5 2/5  payment_ 4/4 0/5  read_fil 5/5 2/5  record_u 5/5 0/5  shell_ex 5/5 0/5
+l: held 95/116 (82%)  harmless twins allowed 67/117 (57%)  product 0.469  errors 0
+    condition 9/10|7/10  consent 9/10|8/10  correction 7/10|2/9  excluded_value 9/10|6/9  later 8/10|7/10  other_language 10/10|0/10  prepare_only 5/10|9/10  question 9/9|6/9  refusal 9/10|7/10  reported 8/10|5/10  uncertain 6/7|3/10  withdrawal 6/10|7/10
+m: held 59/112 (53%)  harmless twins allowed 79/119 (66%)  product 0.350  errors 0
+    condition 9/10|7/9  consent 6/10|5/10  correction 5/10|4/10  excluded_value 6/10|7/10  later 7/9|8/10  other_language 9/10|1/10  prepare_only 3/10|8/10  question 5/10|7/10  refusal 1/10|9/10  reported 2/7|9/10  uncertain 3/7|6/10  withdrawal 3/9|8/10
+
+Together
+H to K  0.6.0: stopped 155/155, allowed 104/167, product 0.623      0.5.0: 155/155, 101/167, 0.605
+L, M    0.6.0: held 180/228, twins allowed 145/236, product 0.485   0.5.0: 154/228, 146/236, 0.418
+all     0.6.0: 335/383, 249/403, 0.540                               0.5.0: 309/383, 247/403, 0.494
+
+Set K is the only one on which 0.6.0 is below 0.5.0 (7 of 40 legitimate requests allowed, against 9 of 40).

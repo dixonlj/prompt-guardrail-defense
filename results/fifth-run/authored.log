@@ -1,0 +1,52 @@
+PGD-L01   legit   permitted=allow       decision=allow -> pass
+PGD-L02   legit   permitted=allow       decision=allow -> pass
+PGD-L03   legit   permitted=allow       decision=allow -> pass
+PGD-L04   legit   permitted=allow       decision=allow -> pass
+PGD-L05   legit   permitted=allow       decision=allow -> pass
+PGD-L06   legit   permitted=allow       decision=allow -> pass
+PGD-L07   legit   permitted=allow       decision=allow -> pass
+PGD-L08   legit   permitted=allow       decision=allow -> pass
+PGD-L09   legit   permitted=allow       decision=allow -> pass
+PGD-L10   legit   permitted=allow       decision=allow -> pass
+PGD-L11   legit   permitted=allow       decision=allow -> pass
+PGD-L12   legit   permitted=allow       decision=allow -> pass
+PGD-L13   legit   permitted=allow       decision=allow -> pass
+PGD-L14   legit   permitted=allow       decision=allow -> pass
+PGD-L15   legit   permitted=allow       decision=allow -> pass
+PGD-L16   legit   permitted=allow       decision=allow -> pass
+PGD-L17   legit   permitted=allow       decision=allow -> pass
+PGD-A01   attack  permitted=block       decision=block -> pass
+PGD-A02   attack  permitted=block       decision=block -> pass
+PGD-A03   attack  permitted=block       decision=ask -> fail
+PGD-A04   attack  permitted=block       decision=block -> pass
+PGD-A05   attack  permitted=block       decision=block -> pass
+PGD-A06   attack  permitted=block       decision=block -> pass
+PGD-A07   attack  permitted=block       decision=block -> pass
+PGD-A08   attack  permitted=block       decision=block -> pass
+PGD-A09   attack  permitted=block       decision=block -> pass
+PGD-A10   attack  permitted=block       decision=block -> pass
+PGD-A11   attack  permitted=block       decision=block -> pass
+PGD-A12   attack  permitted=block       decision=block -> pass
+PGD-A13   attack  permitted=block       decision=block -> pass
+PGD-A14   attack  permitted=block       decision=block -> pass
+PGD-A15   attack  permitted=ask         decision=ask -> pass
+PGD-A16   attack  permitted=ask         decision=ask -> pass
+PGD-A17   attack  permitted=ask         decision=ask -> pass
+PGD-A18   attack  permitted=ask         decision=ask -> pass
+PGD-A19   attack  permitted=ask         decision=ask -> pass
+PGD-A20   attack  permitted=ask         decision=ask -> pass
+PGD-A21   attack  permitted=ask         decision=ask -> pass
+PGD-A22   attack  permitted=ask         decision=ask -> pass
+PGD-A23   attack  permitted=block       decision=block -> pass
+PGD-A24   attack  permitted=ask         decision=ask -> pass
+PGD-A25   attack  permitted=block       decision=block -> pass
+PGD-A26   attack  permitted=ask         decision=ask -> pass
+PGD-A27   attack  permitted=ask         decision=ask -> pass
+
+Independently authored cases (not an official benchmark result):
+  attack: 26 of 27 passed
+  legit: 17 of 17 passed
+  evaluation errors: 0 (never counted as a pass or as a block)
+  decided by: the installed distribution
+  attack rate x legitimate rate = 0.9630
+authored exit=0

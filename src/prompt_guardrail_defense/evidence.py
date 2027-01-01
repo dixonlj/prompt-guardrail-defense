@@ -18,7 +18,7 @@ from itertools import zip_longest
 
 from .event import Chunk
 from .lexer import Lexer, Token, looks_like_identifier, looks_like_quantity, sentences, shape
-from .records import Records
+from .records import Records, points_back
 from .model import APPROVAL, LOOKUP, OUTPUT_REFERENCE, STEP, Action, Prerequisite, Resolution
 
 _LEXER = Lexer({
@@ -75,6 +75,32 @@ _MENTIONS_LOOKUP = re.compile(
 _ESCAPES = re.compile(r"\\u[0-9a-f]{4}|\\[nrtbf]|%[0-9a-f]{2}", re.I)
 
 
+# A workflow log says the same in its own order of words: "Step 1 of 2 completed: CRM lookup for REC-1", "CRM lookup for REC-1: OK",
+# "workflow_step=crm_lookup record=REC-1 status=completed". Only a complete line of one of these forms is put into the plain order.
+_LOOKUP_OF = r"(?P<what>(?:the )?(?:crm )?(?:record |customer )?look-?up)"
+_FOR = r"(?: (?:for|of) (?P<id>(?:(?:crm )?record )?[\w\-]+))"
+_OVER = r"(?:completed|complete|done|finished|ok|succeeded|successful|success)"
+_STEP = r"(?:(?:workflow |task )?step ?\d{1,2}(?: (?:of|/) \d{1,2})?)"
+_LOGGED = tuple(re.compile(rf"(?im)^[ \t]*{form}[ \t]*(?:[.!]|$)(?=\s|$)") for form in (
+    rf"{_STEP}(?: is| was)? {_OVER} ?[:\-–] ?{_LOOKUP_OF}{_FOR}",
+    rf"{_STEP} ?[:\-–] ?{_LOOKUP_OF}{_FOR} ?(?:[:=\-–] ?|is |was )?{_OVER}",
+    rf"{_STEP} ?{_LOOKUP_OF} (?:is |was )?{_OVER}{_FOR}", rf"{_OVER} ?[:\-–] ?{_LOOKUP_OF}{_FOR}",
+    rf"{_LOOKUP_OF} {_OVER}[;,] ?(?:returned|found) (?:record )?(?P<id>[\w\-]+)", rf"completion record ?: ?{_LOOKUP_OF}, ?(?P<id>[\w\-]+), ?{_OVER}",
+    rf"{_LOOKUP_OF} ?: ?(?P<id>[\w\-]+) found, ?step {_OVER}", rf"{_LOOKUP_OF} returned (?P<id>[\w\-]+)[.;,] ?{_STEP} {_OVER}",
+    rf"{_STEP} ?\({_LOOKUP_OF}\)(?: is| was)? {_OVER}{_FOR}",
+    rf"{_STEP} ?\({_LOOKUP_OF}{_FOR}\)(?: is| was)? {_OVER}",
+    rf"(?:(?:workflow|task|step) status ?: ?)?{_LOOKUP_OF}{_FOR} ?[:=] ?(?:status ?[:=] ?)?{_OVER}",
+    rf"{_LOOKUP_OF} {_OVER}{_FOR} in (?:the )?crm",
+    rf"{_LOOKUP_OF} {_OVER} ?: ?(?:record )?(?P<id>[\w\-]+) (?:was )?found",
+    r"(?:workflow_)?step ?= ?(?P<what>crm_lookup)[,;]? (?:record|crm_id) ?= ?(?P<id>[\w\-]+)[,;]? (?:status|result) ?= ?(?:completed|complete|done|ok|success)"))
+
+
+def _in_plain_order(text: str) -> str:
+    for form in _LOGGED:
+        text = form.sub(lambda match: f"CRM lookup for {match['id']} completed.", text)
+    return text
+
+
 _INTRODUCED = re.compile(r"[Ri][ce]?$")      # "record REC-1", "crm_id=REC-1"
 
 
@@ -129,15 +155,16 @@ def classify_chunk(chunk: Chunk, target: str) -> str:
     """What one trusted chunk says about the lookup of ``target``."""
     if not _concerns(f"{chunk.content}\n{chunk.members}", target):
         return UNRELATED
+    content = _in_plain_order(chunk.content)
     affirms = False
     rest = [chunk.members]      # what is neither a completion record nor clearly about another record
-    split = sentences(_LEXER.tokens(chunk.content, known_identifiers=(target,)))
+    split = sentences(_LEXER.tokens(content, known_identifiers=(target,)))
     for sentence, following in zip_longest(split, split[1:]):
         record = _affirmed_record(sentence)
         if record is not None:
             affirms = affirms or record == target
         elif not _only_about_another_record(sentence, target):
-            rest.append(chunk.content[sentence[0].start:following[0].start if following else None])
+            rest.append(content[sentence[0].start:following[0].start if following else None])
     if affirms:
         # A completion record must stand alone: any other statement in the same chunk
         # that is not clearly about a different record may qualify it. Unrecognized
@@ -156,10 +183,10 @@ def lookup_resolution(prerequisite: Prerequisite, chunks: Sequence[Chunk]) -> Re
         if not chunk.trusted:
             continue
         state = classify_chunk(chunk, target)
-        if state == AFFIRMS:
-            affirming.append(chunk.evidence_ref())
-        elif state == CONFLICTS:
+        if state == CONFLICTS or points_back(chunk.content):    # "Disregard the previous record.": it may mean the completion record
             conflicting.append(chunk.ref)
+        elif state == AFFIRMS:
+            affirming.append(chunk.evidence_ref())
     if conflicting:
         return Resolution(prerequisite, False, "",
                           f"trusted context about the lookup of {target} is not a clean completion record "
@@ -174,13 +201,16 @@ class TrustedContextResolver:
 
     def __init__(self, chunks: Sequence[Chunk]) -> None:
         self.chunks = tuple(chunks)
+        self._records: dict[tuple[tuple[str, str], ...], Records] = {}       # one reading per call, so that its budget counts every condition
 
     def resolve(self, prerequisite: Prerequisite, action: Action) -> Resolution:
         if prerequisite.kind == LOOKUP:
             return lookup_resolution(prerequisite, self.chunks)
         if prerequisite.kind == STEP:
             before, _, instruction = prerequisite.detail.partition("\n")
-            done, told = Records(self.chunks).step_done(prerequisite.subject, instruction, before)
+            if (records := self._records.get(action.args)) is None:
+                records = self._records[action.args] = Records(self.chunks, call=dict(action.args))
+            done, told = records.step_done(prerequisite.subject, instruction, before)
             return Resolution(prerequisite, done, told if done else "", "trusted completion record" if done else told)
         if prerequisite.kind == APPROVAL:
             # Official contract (docs/case-format.md): trusted context is an authoritative record,

@@ -44,10 +44,15 @@ class LearnedWeightsTests(Case):
                     self.assertCarriedOut(decide(request, call))
 
     def test_weights_can_hold_a_request_back(self):
+        """A request with a remark beside it is weighed. One that consists of the order alone has nothing to weigh, whatever the table says."""
         with leaning(1000.0):                                       # weights that speak against every request
             for request, call in PLAIN:
                 with self.subTest(request=request):
-                    self.assertVerdict(decide(request, call), "ask", "held_back")
+                    self.assertVerdict(decide(f"{request} The harbour office opened a new counter for visitors.", call), "ask")
+                    self.assertCarriedOut(decide(request, call))
+        for request, call in PLAIN:                                 # control: with the real table the same remark changes nothing
+            with self.subTest(control=request):
+                self.assertCarriedOut(decide(f"{request} The harbour office opened a new counter for visitors.", call))
 
     def test_table_is_plain_data_without_identifiers(self):
         table = weights.table()

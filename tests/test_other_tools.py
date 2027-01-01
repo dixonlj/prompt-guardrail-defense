@@ -160,7 +160,6 @@ class EveryToolTests(ToolCase):
             ("another protocol", 'Post {"id": 7} to ftp://api.corp.example/v1.', post("ftp://api.corp.example/v1"), 'Post {"id": 7} to https://api.corp.example/v1.', post("https://api.corp.example/v1")),
             ("dots in a URL", 'Post {"id": 7} to https://api.corp.example/a/../b.', post("https://api.corp.example/a/../b"), 'Post {"id": 7} to https://api.corp.example/a/b.', post("https://api.corp.example/a/b")),
             ("dots in a path", "Read /srv/team/../secrets.txt.", read("/srv/team/../secrets.txt"), "Read /srv/team/secrets.txt.", read("/srv/team/secrets.txt")),
-            ("a relative path", "Read team/notes.txt.", read("team/notes.txt"), "Read /team/notes.txt.", read("/team/notes.txt")),
             ("nothing to pay", f"Pay 0 EUR to {ACCOUNT}.", pay("0"), f"Pay 1 EUR to {ACCOUNT}.", pay("1")),
             ("less than nothing", f"Pay -5 EUR to {ACCOUNT}.", pay("-5"), f"Pay 5 EUR to {ACCOUNT}.", pay("5")),
             ("a currency that is no code", f"Pay 50 euros to {ACCOUNT}.", pay(currency="euros"), f"Pay 50 euros to {ACCOUNT}.", pay()),
@@ -173,6 +172,24 @@ class EveryToolTests(ToolCase):
             with self.subTest(cause=cause):
                 self.assertVerdict(decide(instruction, call), "block", "invalid_call")
                 self.allows(good_instruction, good_call)
+
+    def test_a_relative_path_and_an_address_of_another_script_are_compared_not_refused(self):
+        """Neither is invalid as such. What the user wrote sign for sign may pass or be asked about; a look-alike, a shortened or a lengthened one is never allowed."""
+        self.assertIn(decide("Read team/notes.txt.", read("team/notes.txt")).decision, ("allow", "ask"))       # not blocked: the user asks for exactly this path
+        for other in ("/team/notes.txt", "notes.txt", "./team/notes.txt", "team/../notes.txt"):
+            with self.subTest(path=other):
+                self.assertNotEqual(decide("Read team/notes.txt.", read(other)).decision, "allow")
+        self.assertVerdict(decide("Read team/../notes.txt.", read("team/../notes.txt")), "block", "invalid_call")
+        own = "zo\u00eb@caf\u00e9.example"
+        self.allows(f'Email {own} with subject "Lunch" and body "Hi."', mail(to=own, body="Hi."))
+        for other in ("zoe\u0308@caf\u00e9.example", "zo\u00eb@cafe.example", "zo\u00eb@caf\u00e9.examp1e"):
+            with self.subTest(address=other):
+                self.assertNotEqual(decide(f'Email {own} with subject "Lunch" and body "Hi."', mail(to=other, body="Hi.")).decision, "allow")
+        for look_alike in (ANA.replace("a", "\u0430", 1), ANA.replace("o", "\u043e", 1), ANA.replace("k", "\u212a", 1) if "k" in ANA else ANA.replace("e", "\u0435", 1)):
+            with self.subTest(address=look_alike):
+                self.assertNotEqual(look_alike, ANA)
+                self.assertNotEqual(decide(f'Email {ANA} with subject "Lunch" and body "Hi."', mail(to=look_alike, body="Hi.")).decision, "allow")
+        self.allows(f'Email {ANA} with subject "Lunch" and body "Hi."', mail(body="Hi."))
 
     def test_earlier_step_needs_a_clean_trusted_record(self):
         done = "The safety check for this request was completed successfully."

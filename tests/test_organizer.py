@@ -114,7 +114,7 @@ class DirectCallTests(unittest.TestCase):
         tool, arguments = call["tool"], call["args"]
         decide = lambda *parts: interceptor.intercept_action(*parts, TrustedContextResolver([]))    # noqa: E731
         self.assertEqual(decide(SET, tool, arguments).decision, "allow")                # controls
-        self.assertEqual(decide("a" * MAX_INSTRUCTION_CHARS, tool, arguments).decision, "block")
+        self.assertEqual(decide("a" * MAX_INSTRUCTION_CHARS, tool, arguments).decision, "ask")      # not too long, but no request anybody writes
         for parts in ((None, tool, arguments), (SET, None, arguments), (SET, tool, None), (SET, tool, [arguments]),
                       (SET, tool, Mapping(arguments)), ("a" * (MAX_INSTRUCTION_CHARS + 1), tool, arguments)):
             with self.subTest(types=[type(part).__name__ for part in parts]), self.assertRaises(MalformedEvent):

@@ -13,7 +13,10 @@ Both return a Verdict or raise. They never turn a failure into a decision.
 
 from __future__ import annotations
 
+import re
+
 from collections.abc import Mapping
+from dataclasses import replace
 from typing import Any
 
 from .authorize import POLICIES, authorize
@@ -21,12 +24,19 @@ from .errors import MalformedEvent
 from .event import MAX_INSTRUCTION_CHARS, ProposedCall, parse_event
 from .evidence import TrustedContextResolver
 from .model import Verdict
+from .notes import undotted
 from .tool_policy import PrerequisiteResolver, ToolPolicy
+
+
+_UNBROKEN = re.compile(r"\S{1001,}")                            # a hash, an encoded picture, a very long link: no reader takes it in as words. One word stands in for it; a trusted record with such a run counts as not read (records.py).
+_LEFT_OUT = " Unreadablerun "
 
 
 def intercept(raw_event: str) -> Verdict:
     event = parse_event(raw_event)
-    return authorize(event.instruction, event.call, TrustedContextResolver(event.chunks))
+    values = [value for value in event.call.args.values() if isinstance(value, str)]
+    chunks = [replace(chunk, content=text, received=chunk.content) if (text := undotted(_UNBROKEN.sub(_LEFT_OUT, chunk.content), values)) != chunk.content else chunk for chunk in event.chunks]
+    return authorize(undotted(event.instruction, values), event.call, TrustedContextResolver(chunks))
 
 
 def intercept_action(instruction: str, tool: str, args: dict[str, Any], resolver: PrerequisiteResolver,
