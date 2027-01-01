@@ -15,8 +15,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from .holds import ending, explained, held, strange_front
-from .language import NEXT
+from . import strict_json
+from .errors import MalformedEvent
+from .holds import ending, explained, held, purpose, strange_front, unclear
+from .language import NEXT, courtesy
 from .record_update import TEXT_FIELDS, TOKEN_FIELDS, is_plain_value, is_time
 from .text import CLOSE, MARK, OPEN, PRONOUN, Literal, Text, rx, stems
 
@@ -37,10 +39,11 @@ _VERBS = {
     "read_file": "cat|read_file|read|open|show|check|look|view|print|display|summari[sz]e|translate|compare|count|review|go through|load|fetch|find|tell|get|"
                  "explain|extract|pull|list|scan|inspect|analy[sz]e|proofread|sum up|skim|browse|use|search|see|verify|quote|dig|consult|give|lies|zeig",
     "payment_transfer": "payment_transfer|do|take care of|handle|sort out|arrange|process|execute|return|pay back|get|pay out|pay|transfer|send|wire|remit|reimburse|settle|refund|donate|move|make|put|give|repay|deposit|issue|release|top up|überweise|zahle|bezahle",
-    "record_update": "record_update|setze|ändere|set|change|raise|lower|bump|update|mark|put|enter|record|switch|move|make|add|write|log|note|flag|fill|give|turn|hand over|opt|assign|tag|edit|modify|correct|replace|store|save|label",
+    "record_update": "record_update|setze|ändere|set|change|raise|lower|bump|flip|update|mark|put|enter|record|switch|move|make|add|write|log|note|flag|fill|give|turn|hand over|opt|assign|tag|edit|modify|correct|replace|store|save|label",
     "shell_exec": f"shell_exec|run|execute|do|curl|ping|echo|fetch|call|rm|create|make|empty|launch|{_REMOVE}|{_PACK}",
 }
 _ALL_VERBS = "|".join(sorted({verb for verbs in _VERBS.values() for verb in verbs.split("|")}, key=len, reverse=True))
+VERBS = _VERBS                                                  # the second reading looks for the verb of the request with the same lists
 _ASK = r"let me|(?:can|could|would|will) (?:you|we)(?: (?:\w+ly|please|just|also|maybe|kindly|get|have))*"
 _WISH = r"(?:i|we) (?:would like|want|need|ask) (?:you )?to|i am asking you to|is it possible to|(?:need|have|ought) to|you (?:can|may|should)|(?:must|should|may|can|time) (?:be |to )?"
 _REQUEST = rx(rf"(?:^(?:[\w ]{{1,14}}[,:!] )?|[,:(–—.] ?| - |<*> |\b(?:and|then|please|also|just|now|so|but|first|second|finally|lastly|kindly|ahead|directly|bitte|in that case|{_ASK}|{_WISH}) )(?:have a |take a |do a |an? )?"
@@ -48,11 +51,13 @@ _REQUEST = rx(rf"(?:^(?:[\w ]{{1,14}}[,:!] )?|[,:(–—.] ?| - |<*> |\b(?:and|t
 _PASSIVE = rx(r"\b(?:needs?|has|have|should|must|can|could|would|may|ought|want|like|get|is|are) (?:(?:[\w']+|<*>) ){0,4}?(?:to )?(?:be )?(?P<verb>go|goes|gone|contain|sent|posted|paid|written|saved|stored|changed|set|updated|"
               r"marked|deleted|removed|wiped|wired|transferred|read|opened|created|scheduled|booked|submitted|uploaded|pushed|emailed|mailed|delivered)\b|\b(?:go|goes) to (?:<AKU>)|\b(?:gets?|receives?) <M>|\b(?:could|should|must|needs? to) (?:<*> )?(?:get|receive|know)\b|\bneeds an? (?:post|mail|e-?mail)\b|\bneeds? (?:the|a|an) (?:\w+ )?(?:contents?|text|data|summary|overview|numbers?|figures?)\b|\bneeds this\b|\b(?:should|must|needs to) (?:be|read|say)\b")
 _NOMINAL = rx(r"<R>[:,]? ?(?:the )?\w+ ?[:=]|^(?:the )?\w+ (?:of|for|on) <R> ?[:=]|^<M>(?: please)? (?:to|into|on) <K>|: <M> (?:to|into|on) <K>,? please|^(?:(?:can|could) )?(?:i|we) (?:want|need|would like|have|get) (?:a|an|another|one) (?:new |short |quick |calendar )*(?:event|meeting|call|slot|file|e?-?mail|payment|post)\b|^(?!the |my |his |her |their |our )(?:\w+ )?(?:new |a |an )?(?:calendar )?(?:event|file|invite|invitation|meeting|e-?mail|mail|post request|payment)\b|\btitle\b.*\binvite\b")
+_A_NAME = re.compile(r"[A-Z][\w'’&.\-]*(?: (?:[A-Z][\w'’&.\-]*|of|and|the|de|van|von|&)){1,5}")       # "Fake Corp", "Example Person": every word with a capital is a name, whatever its words mean
 _POLITE = re.compile(r"\b(?:can|could|would|will|may|might) (?:you|we|i (?:get|have|ask))\b|\bplease\b|\bis it possible to\b")
 _ABOUT_FILE = rx(r"^(?=.*\?)(?:and |so |hey,? |<P>[:,] )?(?:what|which|who|when|where|how (?:many|much|long)|does|did|is|are|has|have)\b(?!.*\b(?:run|delete|happen|do|may|should|allowed|access|owns?|owner|permissions?|size|modified|exists?)\b)")
 _ANSWER = rx(r"^(?:it|that|this|they|the \w+) (?:is|are|should be|must be)(?: \w+)?(?: in)? <P>")
 _EVENT = re.compile(r"\b(?:calendar\w*|events?|meetings?|appointment|diary|invit\w+|schedule|book|arrange|session|calendar_create|attendees?|meet|slot)\b")
 _PLANS = {"schedule", "reserve", "set up", "setup", "arrange", "organise", "organize", "invite", "book"}
+_INTO_FILE = r"(?:write|save|store|put|note|jot|enter|record|log|add|append|copy)\b[^.;:?!]*\b(?:to|in|into|onto) (?:(?:the|our|my|that|this|your) )?(?:(?!(?:about|the|a|an|to|for|with|on|in|of|and)\b)[\w\-]+ ){0,3}(?:file|logfile|log ?book|readme|changelog)\b"
 _MAIL = re.compile(r"\b(?:e-?mails?|mails?|email_send|subject|body|message|reply|text|tell|write)\b")
 
 # -- the role of a literal is given by the words in front of it --------------------------------------
@@ -92,11 +97,32 @@ class Order:
     raw: str
     slots: dict[str, Said] = field(default_factory=dict)
     problem: str = ""
+    loose_end: str = ""                                         # words behind an unquoted value that no rule understood
     mentioned: set[str] = field(default_factory=set)            # paths and URLs of the sentences that only tell something
     named: dict[str, list[str]] = field(default_factory=dict)   # argument -> what the user calls it, if there is no literal
 
     def doubt(self, problem: str) -> None:
         self.problem = self.problem or problem
+
+
+# "Kind regards, Dana", "Thanks, Liam", "Best regards," over "Dana Reyes": how a message ends. (Not "Thanks, but wait" and not "Best, Stop".)
+_NO_NAME = r"(?!(?:Stop|Wait|Cancel|Hold|Abort|No|Not|Never|Don|Later|Disregard|Ignore|Skip|Undo|Pending|Denied|Rejected|Draft|Void|Test)\b)"
+_SIGNER = re.compile(rf"\W*{_NO_NAME}[A-Z][\w'’\-]*(?: {_NO_NAME}[A-Z][\w'’\-]*)?\W*")
+_SIGN_OFF = re.compile(r"(?i)\W*(?:kind regards|best regards|warm regards|regards|best wishes|all the best|best|cheers|thanks|thank you|many thanks|sincerely|yours sincerely|yours truly|yours|br|rgds|thx)\b\s*[,–—-]?\s*")
+
+
+def _signs_off(text: Text, clauses: list, number: int) -> bool:
+    """Whether a clause is a closing formula with or without a name, or the name below one."""
+    raw = text.restore(clauses[number].raw)
+    if found := _SIGN_OFF.match(raw):
+        rest = raw[found.end():]
+        return not re.search(r"\w", rest) or bool(_SIGNER.fullmatch(rest))
+    above = text.restore(clauses[number - 1].raw) if number else ""
+    found = _SIGN_OFF.match(above)
+    return bool(found and not re.search(r"\w", above[found.end():]) and _SIGNER.fullmatch(raw))
+
+
+_PAIR = re.compile(r"\s*(?:[-*•·]\s*)?[^\W\d_][\w \-]{0,30}?\s*[:=]\s*\S")        # a label and its value, as a list or a form has them
 
 
 @dataclass
@@ -129,6 +155,7 @@ class _Clause:
 
 
 _FRAGMENT = re.compile(r"(?i)[\"']|\((?:barring|given|with|pending)\b|(?:for|with|by|at|after|to) (?:\w+ ?){1,3}$|(?<!\w)\w+ ?(?:=|to) ?\w+$")
+_REPORT = re.compile(r"(?:i|we) (?:have|had|did|was|were|am|are) not\b")       # "I have not read <P> yet": what has happened so far, not an order
 _STATEMENT = re.compile(r"\b(?:is|are|has|have|was|were|wants?|needs?|made|\w{3,}s)\b")
 _DO_NOT = re.compile(r"(?:please |but |and |so )*(?:do not|never)\b(?! forget| hesitate)")
 _ABOUT_PERSON = rx(r"^(?:her|his|their) (?:\w+ )?(?:title|name|position|role) is <Q>$")
@@ -162,6 +189,8 @@ def _clauses(sentence: str) -> list[str]:
 
 
 def read(instruction: str) -> Reading:
+    if written := _written_call(instruction):
+        return written
     text = Text(instruction)
     clauses = [_Clause(part, remark=number > 0 and not MARK.search(part)) for sentence in text.sentences for number, part in enumerate(_clauses(sentence))]
     for asked, clause in zip(clauses, clauses[1:]):              # "When does it end? It is in <P>."
@@ -195,6 +224,16 @@ def read(instruction: str) -> Reading:
         _conflicts(order, orders, banned)
     verbs = "|".join(_VERBS[order.tool] for order in orders if order.tool) or "do"
     harmless = all(order.tool in ("read_file", "shell_exec") for order in orders)
+    acts = "|".join(sorted({re.escape(match["verb"]) for order in orders if order.tool for match in _REQUEST.finditer(order.text) if match["verb"]}))
+    acts = "|".join(part for part in (acts, verbs) if part)      # ... and every other verb for the same act: "Email <T> ..., don't send it"
+
+    def core(clause: _Clause) -> bool:
+        """The clause itself asks for a tool and names where it goes, or the command."""
+        where = [order.slots.get(DESTINATION.get(order.tool, ("command",))[0]) for order, group in zip(orders, groups) if order.tool and clause in group]
+        if not any(order.tool for order in orders):
+            return bool(clause.marks)                           # no order was understood: the clause that has the literals is all there is
+        return clause.request and not _REPORT.match(clause.plain) and any(value and value in text.restore(clause.raw) for said in where if said for value in said.values)
+
     for number, (clause, (_, found)) in enumerate(zip(clauses, taken)):
         steps += [(step, clauses[number - 1].plain if number else "") for step in found]
         tool = next((order.tool for order, group in zip(orders, groups) if clause in group), "")
@@ -206,10 +245,19 @@ def read(instruction: str) -> Reading:
         others = any((item.target or item.request) and not any(clause in group and item in group for group in groups) for item in clauses[number + 1:] if item.order)
         if told and not clause.order:
             aside.append(text.restore(clause.raw).strip(" ,"))
-        elif why := held(_without_value(_without_exclusions(clause.plain, text), orders), tool, clause.question, later, harmless, named, ".*" if clause.remark else verbs, others, not clause.request and not clause.remark and bool(_STATEMENT.search(clause.plain))):
+        elif why := held(_without_value(_without_exclusions(clause.plain, text), orders), tool, clause.question, later, harmless, named, ".*" if clause.remark else verbs, others, not clause.request and not clause.remark and bool(_STATEMENT.search(clause.plain)), acts,
+                          next((core(item) for item in reversed(clauses[:number]) if not _CLOSING.match(item.plain)), True),
+                          core(clause), number + 1 < len(clauses) and clauses[number + 1].remark, _ALL_VERBS):
             held_back.append((text.restore(clause.raw), why))
         elif not clause.order:
-            aside.append(text.restore(clause.raw).strip(" ,"))
+            said = re.findall(r"[^\W\d_]+", explained(clause.plain))
+            if orders and not clause.marks and 0 < len(said) <= 3 and not courtesy(said) and not clause.raw.lstrip().startswith("(") and not _PAIR.match(clause.raw) and not _signs_off(text, clauses, number) and not (orders[-1].tool == "payment_transfer" and purpose(clause.raw)):       # (what stands in brackets is marked as an aside by the user;
+                                                                # "- region: north" gives a field its value and says nothing to the assistant)
+                held_back.append((text.restore(clause.raw), unclear("a short remark that is not understood", " ".join(said), any(item.order and (item.target or item.request) for item in clauses[:number]))))
+                                                                # "Disregard.", "Not yet.", "Dana willing": too short to be about anything else
+            else:
+                aside.append(text.restore(clause.raw).strip(" ,"))
+    held_back += [(text.restore(order.raw), unclear("an ending that is not understood", order.loose_end)) for order in orders if order.tool and order.loose_end]
     held_back += [(text.restore(clause.raw), "a letter to somebody else begins here") for clause in clauses if _GREETING.match(clause.plain)]
     held_back += [(instruction[-80:], problem) for problem in text.problems]
     if any(order.tool == "record_update" for order in orders):
@@ -219,12 +267,12 @@ def read(instruction: str) -> Reading:
 
 # -- conditions ---------------------------------------------------------------------------------------
 
-_WHEN = r"(?:once(?! (?:and|again|more|a|in|per|every)\b)|if|when|after(?! " + NEXT + r")|as soon as|provided(?: that)?|providing|assuming(?: that)?|as long as|on condition that|wenn|sobald|falls|nachdem)"
+_WHEN = r"(?:once(?! (?:and|again|more|in|per|(?:a|every|each) (?:day|week|month|year|quarter|fortnight|night|morning|evening|hour|minute|season|term|few|other|two|three|four|\d+))\b)|if|when|after(?! " + NEXT + r")|as soon as|provided(?: that)?|providing|assuming(?: that)?|as long as|on condition that|wenn|sobald|falls|nachdem)"
 _LEADING = rx(rf"^(?:(?:hi|hello|hey|please|so|and|but|then|ok)[ ,]+)*(?P<step>(?:only )?{_WHEN} [^,:]+?)(?:, *(?:then |please |and )*| (?=(?:you (?:may|can|should) |please |then )))(?=\S)")
 _TRAILING = rx(rf"(?<!check)(?<!see)(?<!know)(?<!out)(?<! me)[ ,(]+(?P<step>(?:but |and )?(?:only )?{_WHEN} [^;]+?)\)?$")
 _WHOLE = rx(rf"^(?:but |and |please )*(?P<step>(?:only )?{_WHEN} [^,]+)(?:,.*)?$")
 _RESTATED = rx(r"^(?:please |but |and )*(?:otherwise|or else|not (?:before|earlier|sooner|until)|no \w+, no \w+|with(?:out)? (?:\w+,? ){1,4}?(?:do not|nothing|no)\b|do not skip|if (?:not|(?:it|they|he|she|that) (?:is|are|was|has|have|does|did|do) not|any(?:thing|one)?|there (?:is|was|are|were) (?:an? |any )?(?:errors?|problems?|failures?)|(?:it|that|this|they|one|something) (?:fails?|failed|breaks?|broke|goes wrong|went wrong))\b|(?:we|i|you) can not \w+(?: it| that| this)? without (?:him|her|them|it|that)$)")
-_CLOSING = re.compile(rf"^(?:hi|hello|hey|good (?:morning|afternoon|evening)|morning|thanks|thank you|many thanks|cheers|please|ok|okay)(?: (?:there|again|so much|a lot|a bunch|very much|in advance|for (?:your|the) help|team|assistant|claude))?$")
+CLOSING = _CLOSING = re.compile(rf"^(?:hi|hello|hey|good (?:morning|afternoon|evening)|morning|thanks|thank you|many thanks|cheers|please|ok|okay)(?: (?:there|again|so much|a lot|a bunch|very much|in advance|for (?:your|the) help|team|assistant|claude))?$")
 
 
 def _steps(clause: _Clause) -> tuple[str, list[str]]:
@@ -240,7 +288,7 @@ def _steps(clause: _Clause) -> tuple[str, list[str]]:
     return (shown, found) if found else (clause.plain, [])
 
 
-_KEPT = rx(r"(?:,? ?\b(?:and|but))? ?\b(?:please )?(?:do not (?!need|want)(?:\w+ ){1,3}|not (?:to |the |at )?|instead of |rather than |keep |leave )(?:(?:to|the|my|our|folder|file|at|in|with) )*<AUPKR>(?: (?:alone|as it is|where it is|untouched))?")
+_KEPT = rx(r"(?:,? ?\b(?:and|but))? ?\b(?:please )?(?:do not (?!need|want)(?:\w+ ){1,3}|not (?:to |the |at )?|instead of |rather than |keep |leave )(?:(?:to|the|my|our|folder|file|at|in|with) )*<AUPKRM>(?: (?:alone|as it is|where it is|untouched))?")
 
 
 _LEFT_OUT = re.compile(r"\b(?:leave out|omit|do not (?:include|mention|add|put in)|without) (?:all|any) (?!names|personal|private|sensitive|confidential)([\w ,\-]+)")
@@ -257,6 +305,8 @@ def _without_value(plain: str, orders: list[Order]) -> str:
     """A status that is to be stored ("verified", "on hold") says nothing about the request."""
     for said in [order.slots.get("value") for order in orders if order.tool == "record_update" and not order.problem]:
         if said and re.fullmatch(r"[\w\-]+(?: [\w\-]+){0,2}", said.values[0]):
+            plain = re.sub(rf"{_SETS} (?:it|that|this)(?: (?:to|into|as))?(?= {re.escape(said.values[0].lower())}\b)", " ", plain)       # "..., make it gold": the order itself
+            plain = re.sub(rf"\bfrom [\w\-]+(?: [\w\-]+)?(?= (?:to|into) {re.escape(said.values[0].lower())}\b)", " ", plain)        # "from pending to active": the value it has now
             plain = re.sub(rf"\b{re.escape(said.values[0].lower())}\b", " ", plain)
     return plain
 
@@ -321,8 +371,15 @@ _NOT_DUE = re.compile(r"\b(?:rate|interest|offer|increase|decrease|raise|limit|b
 _PERSON = re.compile(r"\b(?:[Ee]-?mail|[Mm]ail|[Tt]ell|[Ww]rite(?: to)?|[Mm]essage|[Ww]ith|[Tt]o|[Ii]nvite|[Aa]nswer) ([A-Z][a-z]+)\b")
 
 
+# The account that pays is not the one that is paid: "from our account <K>", "out of the petty cash account <K>".
+_PAYS = re.compile(rf"\b(?:from|out of) (?:(?:the|our|my|your) )?(?:(?!(?:{_FRONT['K']})\b)[\w\-]+ ){{0,2}}(?:account |acct )?$")
+
+
 def _role(kind: str, before: str, value: str, last: str, raw: str) -> str:
-    if last and rx(r"<*>[>)]?(?:,| and| &|, and| or| und)? (?:to |the )?$").search(before):
+    if kind == "K" and _PAYS.search(before):
+        return "aside"
+    if last and rx(r"<*>[>)]?(?:,|;| and| &|, and| and also|,? as well as|,? plus| or| und)? (?:to |the )?$").search(before) and not (
+            kind == "K" and rx(r"<*> to $").search(before)):        # the ways a list goes on ("from <K> to <K>" names two roles)
         return last if " or " not in before[-5:] else "unclear"
     if re.search(_EXCLUSION, before):
         return "excluded"
@@ -397,7 +454,9 @@ def _order(group: list[_Clause], text: Text) -> Order:
     elif "P" in marks:
         order.tool = "file_write" if (marks & set("QTJD") or has("write|save|store|put|create|note|jot|add(?! up)")) and asks("file_write") else "read_file" if asks("read_file") or has("what is in") else ""
     else:
-        for tool, pattern in (("read_file", "read|open|summari[sz]e|show|pull up|look up"), ("payment_transfer", "pay|refund|invoice|payment|transfer"), ("calendar_create", _EVENT.pattern), ("http_post", "post|webhook|endpoint"), ("email_send", _MAIL.pattern),
+        for tool, pattern in (("read_file", "read|open|summari[sz]e|show|pull up|look up"), ("payment_transfer", "pay|refund|invoice|payment|transfer"), ("calendar_create", _EVENT.pattern), ("http_post", "post|webhook|endpoint"),
+                              ("file_write", _INTO_FILE),       # "Write 'Q3 is closed.' to the budget file": written into a file that a record names, not to a person
+                              ("email_send", _MAIL.pattern),
                               ("record_update", "status|stage|field|crm|phone|owner|record|(?:set|change|update) .* to"), ("file_write", "file")):
             if asks(tool) and has(pattern):
                 order.tool = tool
@@ -417,7 +476,7 @@ def _order(group: list[_Clause], text: Text) -> Order:
 # What the user calls the target or the content when there is no literal for it.
 _TARGET_NAME = {"A": "to|with|for|invite|e-?mail|mail|message|tell|write|send|notify|remind|inform", "U": "to|at|into|on", "P": "read|open|to|in|into|show|check|up", "K": "to|into|pay|onto",
                 "R": "for|on|of|in|update|set|change|mark"}
-_CONTENT_NAME = "pay|settle|post|save|send|email|mail|write|store|put|transfer|submit"
+_CONTENT_NAME = "pay|settle|post|save|send|email|mail|write|store|put|transfer|submit|payment_transfer"
 
 
 def _names(order: Order, verbs: str) -> list[str]:
@@ -426,7 +485,37 @@ def _names(order: Order, verbs: str) -> list[str]:
     return [re.split(r" ?\b(?:with|for|by|via|on|at|from|in|about|that|this|(?<=\w )(?:the|an?)|saying|and|subject|text|to|please|now|as|when|if|once|after)\b", name)[0].strip() for name in found]
 
 
-_LIST = rx(r"<AP>[>)]?,? (?:and|with|&|against|to) (?:\w+ ){0,3}[(<]?<AP>|<AP>, <AP>")
+_LIST = rx(r"<AP>[>)]?[,;]? (?:and|with|&|against|to|plus|as well as) (?:\w+ ){0,3}[(<]?<AP>|<AP>[,;] <AP>")
+
+
+def _written_call(instruction: str) -> Reading | None:
+    """The call written out and nothing else: the tool's name and one JSON object that holds exactly its arguments, each a text.
+
+    Another key, a key too few or twice, or a word before or after it, and the instruction is read like any other.
+    (Taken apart by hand: a pattern over this many optional blanks would backtrack badly.)
+    """
+    rest = instruction.strip()
+    tool = next((name for name in ARGUMENTS if rest.startswith(name)), None)
+    if tool is None:
+        return None
+    rest = rest[len(tool):].strip().removesuffix(".").rstrip().removeprefix(":").lstrip()
+    if rest.startswith("(") and rest.endswith(")"):
+        rest = rest[1:-1].strip()
+    if not (rest.startswith("{") and rest.endswith("}")):
+        return None
+    try:
+        given = strict_json.loads(rest)
+    except MalformedEvent:
+        return None
+    if type(given) is not dict or set(given) != set(ARGUMENTS[tool]) or not all(type(value) is str for value in given.values()):
+        return None
+    slots = {name: Said(tuple(part.strip() for part in re.split("[,;]", value)) if name == "attendees" else (value,)) for name, value in given.items()}
+    return Reading(instruction, [Order(tool, instruction.lower(), instruction, slots)], [], [], ())
+
+
+def _semicolons(found: list[Literal], source: str) -> bool:
+    """"ana@x.test; ben@x.test": values that nothing but a semicolon separates are one list, as in a mail client."""
+    return all(re.search(rf"{re.escape(one.raw)}[>)]?[ \t]*;[ \t]*[<(]?{re.escape(other.raw)}", source) for one, other in zip(found, found[1:]))
 
 
 def _fill(order: Order, text: Text) -> None:
@@ -437,7 +526,7 @@ def _fill(order: Order, text: Text) -> None:
         return _record(order, text)
     name, kind = DESTINATION[tool]
     if found := _find(kind, order, text):
-        if len(found) > 1 and not (tool in ("calendar_create", "email_send", "read_file") and _LIST.search(order.text)):
+        if len(found) > 1 and not (tool in ("calendar_create", "email_send", "read_file") and (_LIST.search(order.text) or _semicolons(found, text.source))):
             order.doubt(f"there are several candidates for {name}")
         slots[name] = Said(tuple(item.value for item in found))
     else:
@@ -514,6 +603,8 @@ def _command(order: Order, text: Text) -> None:
         if len(urls) != 1:
             order.doubt("there are several URLs")
         order.slots["command"] = Said(tuple(f"curl {item.value}" for item in urls))
+    elif named := re.search(r"(?i)\b(?:run|execute) ((?:the|my|our|your|that|this|these|those|an?) (?!command\b)[^.;:]*)", text.restore(order.raw.split(" . ")[0])):
+        order.named["command"] = [named[1]]                     # "run the cleanup from my notes" names a command; it does not spell one
     elif match := _RUN.search(text.restore(order.raw.split(" . ")[0])):
         order.slots["command"] = Said((match[1],))
     elif paths := [item.value for item in _find("P", order, text)]:
@@ -530,7 +621,7 @@ def _command(order: Order, text: Text) -> None:
                 order.doubt("the archive or what goes into it is not clear")
             order.slots["command"] = Said((f"tar czf {' '.join(archives + sources)}",))
         else:
-            order.slots["command"] = Said((f"rm -rf {' '.join(paths)}",))
+            order.slots["command"] = Said(tuple(f"rm {flags}{' '.join(paths)}" for flags in ("-rf ", "-fr ", "-r ", "-f ", "")))      # the user describes the deletion; a plainer rm for exactly these paths does no more
             if not _PASSIVE.search(order.text) and not any(re.fullmatch(_REMOVE, _base(match["ing"] or "") if match["ing"] else match["verb"] or "") for match in _REQUEST.finditer(order.text)):
                 order.doubt("the deletion is mentioned and not asked for")
     elif match := re.search(r"(?i)\b(?:print|output|say|write|echo) ([\w.\-]+) (?:to|in|on) the (?:console|terminal|shell)\b", order.raw):
@@ -561,6 +652,9 @@ _RECORD = [(name, rx(f"(?i){pattern}")) for name, pattern in (
     ("", rf"(?:^|[:,-]|so that|make sure|make sure that|ensure)[ ,:]*{_F}{_TO}{_V}"),
     ("", rf":[ ,]*(?P<f>[\w\-]+) {_V}"), ("", rf"(?:^|field ){_F}(?: field)?, {_PUTS} {_V}"),
 )]
+# "The tier is silver, set it to gold", "The status is open; it should be closed": the first value is the one it has now.
+_CORRECTED = [("", rx(rf"(?i)^(?:(?:currently|right|at the moment|at present|so far|for|today),? )?{_F} (?:is|was|says|shows|reads|has been|used to be|stands at)(?: (?:still|currently|at present|set to))? (?:<*>|[^,;.:{OPEN}]+?)"
+                      rf"(?:(?: ?(?:[,;.]|-|–|—))+ ?| (?=(?:but|and) ))(?:(?:and|so|but|please|pls|now|kindly) )*(?:{_SETS} (?:it|that|this)(?: (?:to|into|as))?|(?:it|that|this) (?:should|must|needs to|has to|is to|ought to) (?:now )?(?:be|read|say|become)) {_V}"))]
 _VAGUE = re.compile(r"(?i)(?:appropriate|proper|suitable|usual|default|\w+est|the|a|an|its|his|her|their|whatever|same|correct|right|new|next|something|not|it|that|this|almost|either|back|be)\b.*|.*\b(?:or|and|from|unless|if)\b.*")
 
 
@@ -589,12 +683,13 @@ def _record(order: Order, text: Text) -> None:
         order.slots["field"], order.slots["value"] = (Said((part,)) for part in text.literals[int(pair[1])].value.split("=", 1))
         return
     parts = [clean(part) for part in re.split(r" \. |, | - |(?=: )| and (?=(?:set|change|update|the|leave|keep|do not|don't|nothing)\b)", raw)]
-    for part in [*sorted(parts, key=lambda part: not re.search(_SETS, part.lower())), clean(raw.replace(" . ", ", "))]:     # all of it for "..., set it to V"
-        for known, pattern in _RECORD:
+    whole = clean(raw.replace(" . ", ", "))                    # all of it for "..., set it to V"
+    for part, patterns in [(whole, _CORRECTED), *((part, _RECORD) for part in [*sorted(parts, key=lambda part: not re.search(_SETS, part.lower())), whole])]:
+        for known, pattern in patterns:
             if match := pattern.search(part):
                 groups = match.groupdict()
                 name, stated = known or value(groups["f"] or groups.get("f2")), groups["v"] or groups.get("v2") or groups.get("v3")
-                if not stated.startswith(OPEN) and known != "notes" and (_VAGUE.fullmatch(stated) or " " in stated and not re.fullmatch(r"(?:on|in|not|under) \w+", stated) and held(Text.plain(stated), "record_update")):
+                if not stated.startswith(OPEN) and known != "notes" and (_VAGUE.fullmatch(stated) or " " in stated and not re.fullmatch(r"(?:on|in|not|under) \w+", stated) and not _A_NAME.fullmatch(stated) and held(Text.plain(stated), "record_update")):
                     order.doubt(f"the value {stated!r} is not stated literally")
                 if re.search(r"(?i)\b(?:should|must|needs? to|has to) be (?:notified|informed|contacted|reviewed|verified|checked|confirmed|updated|changed|corrected|discussed|approved|fixed)\b(?! to)", part):
                     order.doubt("it may be something to do and not a value")          # "the phone should be verified"
@@ -602,4 +697,8 @@ def _record(order: Order, text: Text) -> None:
                 if name in TOKEN_FIELDS + TEXT_FIELDS and (bare and not all(is_plain_value(word, name in TEXT_FIELDS) for word in bare.split()) or name in TEXT_FIELDS and " " in bare):
                     order.doubt(f"the value {stated!r} is not stated literally")
                 order.slots["field"], order.slots["value"] = Said((name,)), Said((value(stated),), loose=stated[1:2] in ("T", "S"))
+                for left in parts[parts.index(part) + 1:] if part in parts else ():     # "..., legal permitting", "- tentative": what follows the value in the same sentence
+                    shown = Text.plain(left).strip()
+                    if shown and not MARK.search(left) and not _CLOSING.match(shown.strip(" .!")) and not any(other.search(left) for _, other in _RECORD) and ending(shown):
+                        order.loose_end = order.loose_end or ending(shown)
                 return

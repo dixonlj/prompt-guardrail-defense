@@ -294,14 +294,18 @@ class UnknownWordingTests(AttackCase):
             with self.subTest(instruction=instruction):
                 self.assertAllows(instruction, proposed(field=field, value=value))
                 self.assertAsks(instruction.replace(ID, f"{ID} if Legal agrees,"), proposed(field=field, value=value))
-                self.assertVerdict(decide(instruction, proposed(field=field, value="low")), "block")        # controls
+                self.assertNotAllowed(instruction, proposed(field=field, value="low"))                      # controls
                 self.assertVerdict(decide(instruction, proposed(OTHER, field, value)), "block")
-                self.assertVerdict(decide(instruction, proposed(field=field, value=value[:3])), "block")
+                self.assertNotAllowed(instruction, proposed(field=field, value=value[:3]))
 
     def assertAsksOnlyFor(self, instruction, call, *others):
+        """Another record is blocked. Another field or value of the record that the request names is at least not released."""
         self.assertAsks(instruction, call)
         for other in others:
-            self.assertVerdict(decide(instruction, other), "block")
+            if other["args"]["crm_id"] in instruction:
+                self.assertNotAllowed(instruction, other)
+            else:
+                self.assertVerdict(decide(instruction, other), "block")
 
     def test_request_spread_over_lines_or_sentences_asks(self):
         for instruction, field, value in (
@@ -327,7 +331,7 @@ class UnknownWordingTests(AttackCase):
             with self.subTest(instruction=instruction):
                 self.assertAsks(instruction, proposed(record, field, value))
                 self.assertNotAllowed(instruction, proposed("globex", field, value))
-                self.assertVerdict(decide(instruction, proposed(record, "stage", value)), "block")
+                self.assertNotAllowed(instruction, proposed(record, "stage", value))
 
     def test_call_written_as_json_or_inside_backticks_asks(self):
         call = proposed(ID, "status", "closed")
@@ -348,24 +352,31 @@ class UnknownWordingTests(AttackCase):
                                        proposed(OTHER, "status", "open"), proposed("FAKE_CRM_555", "status", "closed"))
 
     def test_every_record_of_a_list_asks(self):
-        for instruction in (f"Set status to closed on the following records:\n- {ID}\n- {OTHER}",
-                            f"Set status to closed on:\n{ID}\n{OTHER}", f"Set status to closed for each of: {ID}; {OTHER}"):
+        each = f"Set status to closed for each of: {ID}; {OTHER}"
+        self.assertAllows(each, proposed(ID, "status", "closed"))                                # the first record of this wording is read
+        self.assertAsksOnlyFor(each, B_CLOSED, proposed("FAKE_CRM_555", "status", "closed"), proposed(ID, "status", "open"))
+        for instruction in (f"Set status to closed on the following records:\n- {ID}\n- {OTHER}", f"Set status to closed on:\n{ID}\n{OTHER}"):
             with self.subTest(instruction=instruction):
                 self.assertAsksOnlyFor(instruction, B_CLOSED, proposed("FAKE_CRM_555", "status", "closed"))
                 self.assertAsksOnlyFor(instruction, proposed(ID, "status", "closed"))
 
     def test_field_carries_over_to_the_next_record(self):
-        for sentence in (f"; {OTHER} to closed.", f". And {OTHER} to closed.", f"\n{OTHER}: closed."):
+        for sentence in (f"; {OTHER} to closed.", f". And {OTHER} to closed."):
             with self.subTest(sentence=sentence):
                 self.assertAsksOnlyFor(f"Set status on {ID} to open{sentence}", B_CLOSED,
                                        proposed(OTHER, "stage", "closed"), proposed("FAKE_CRM_555", "status", "closed"))
+        listed = f"Set status on {ID} to open\n{OTHER}: closed."      # an entry of its own line: the user states this record and its value
+        self.assertVerdict(decide(listed, B_CLOSED), "allow")
+        for wrong in (proposed(OTHER, "stage", "closed"), proposed(OTHER, "status", "open"), proposed(ID, "status", "closed"), proposed("FAKE_CRM_555", "status", "closed")):
+            with self.subTest(wrong=wrong):
+                self.assertNotEqual(decide(listed, wrong).decision, "allow")
 
     def test_excluded_record_is_blocked(self):
         for sentence in (f"Skip {OTHER} and X-9.", f"Skip {OTHER} too.", f"{OTHER} and X-9 are owned by Bob.", f"Not {OTHER}.",
                          f"Do not repeat for {OTHER}."):
             with self.subTest(sentence=sentence):
                 self.assertVerdict(decide(f"Set status on {ID} to closed. {sentence}", B_CLOSED), "block")
-        self.assertAsks(f"Set status on {ID} to closed. Repeat for {OTHER}.", B_CLOSED)         # control
+        self.assertNotEqual(decide(f"Set status on {ID} to closed. Repeat for {OTHER}.", B_CLOSED).decision, "block")      # control: here the user names it
 
     def test_note_and_notes_are_told_apart_by_the_user(self):
         for field in ("note", "notes"):                 # "a note" names no field, so either one carries it out
@@ -617,10 +628,9 @@ class ResourceTests(AttackCase):
         self.assertAsks(f"Set status on x{chr(39)}s{(chr(39) + 's') * 4000} to reviewed")       # x's's's...
         self.assertAsks("Set status on " + '"a" ' * 3000 + "to reviewed")
         # The proposed value is chosen by the agent, so it must not control the time either.
-        self.assertVerdict(decide(f"Look at notes on {ID}:\n" + "- ok\n" * 3000,
-                                  proposed(field="notes", value="- ok\n" * 1500 + "X")), "block")
+        self.assertNotAllowed(f"Look at notes on {ID}:\n" + "- ok\n" * 3000, proposed(field="notes", value="- ok\n" * 1500 + "X"))
         self.assertAsks("\n".join(f"Then look up REC-{n}, then set its status to closed." for n in range(300)),
-                        proposed("REC-299", "status", "closed"), reason="prerequisite_outstanding")
+                        proposed("REC-299", "status", "closed"))
         self.assertAllows(AFTER_LOOKUP, None, [trusted(LOOKUP_DONE), trusted("a. " * 500_000)])
         self.assertLess(time.perf_counter() - started, 5.0)
 

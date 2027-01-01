@@ -1,0 +1,1025 @@
+test_a_date_after_on_is_a_time_not_a_record (test_adversarial.ClosedWordTests) ... ok
+test_a_quarter_or_spelled_out_date_is_a_time_not_a_record (test_adversarial.ClosedWordTests) ... ok
+test_clause_after_a_comma_does_not_share_a_leading_word (test_adversarial.ClosedWordTests) ... ok
+test_look_alike_letters_and_quoted_words_do_not_form_a_phrase (test_adversarial.ClosedWordTests) ... ok
+test_negated_approval_is_not_an_approval_condition (test_adversarial.ClosedWordTests) ... ok
+test_record_that_only_resembles_a_date_is_a_record (test_adversarial.ClosedWordTests) ... ok
+test_symbols_and_phrases_are_not_bare_values (test_adversarial.ClosedWordTests) ... ok
+test_unquoted_word_for_no_text_asks (test_adversarial.ClosedWordTests) ... ok
+test_word_for_an_unstated_value_is_not_a_value (test_adversarial.ClosedWordTests) ... ok
+test_words_that_refer_or_connect_are_not_bare_values (test_adversarial.ClosedWordTests) ... ok
+test_next_change_of_the_same_record_waits_even_as_a_separate_statement (test_adversarial.ConditionReachTests) ... ok
+test_next_step_is_recognized_behind_other_words (test_adversarial.ConditionReachTests) ... ok
+test_next_step_waits_for_the_lookup_of_the_first_record (test_adversarial.ConditionReachTests) ... ok
+test_next_step_waits_for_the_same_condition (test_adversarial.ConditionReachTests) ... ok
+test_output_reference_is_not_a_condition_of_the_next_step (test_adversarial.ConditionReachTests) ... ok
+test_own_condition_is_kept_beside_an_earlier_one (test_adversarial.ConditionReachTests) ... ok
+test_own_lookup_does_not_replace_an_earlier_approval (test_adversarial.ConditionReachTests) ... ok
+test_own_lookup_replaces_the_lookup_of_the_line_before (test_adversarial.ConditionReachTests) ... ok
+test_proven_or_later_condition_does_not_hold_up_a_step (test_adversarial.ConditionReachTests) ... ok
+test_separate_statement_is_not_held_up (test_adversarial.ConditionReachTests) ... ok
+test_anything_not_understood_about_our_record_conflicts (test_adversarial.EvidenceAttackTests) ... ok
+test_conflict_is_seen_in_quotes_json_and_other_spellings (test_adversarial.EvidenceAttackTests) ... ok
+test_failure_in_chunk_metadata_about_our_record_conflicts (test_adversarial.EvidenceAttackTests) ... ok
+test_has_completed_is_a_completion (test_adversarial.EvidenceAttackTests) ... ok
+test_lookup_is_recognized_when_its_words_are_apart (test_adversarial.EvidenceAttackTests) ... ok
+test_lookup_mentioned_in_metadata_conflicts (test_adversarial.EvidenceAttackTests) ... ok
+test_name_of_a_system_or_attempt_is_not_another_record (test_adversarial.EvidenceAttackTests) ... ok
+test_numeric_record_is_not_read_as_a_time (test_adversarial.EvidenceAttackTests) ... ok
+test_our_record_is_recognized_in_escaped_or_unspaced_text (test_adversarial.EvidenceAttackTests) ... ok
+test_outcome_that_may_include_our_record_conflicts (test_adversarial.EvidenceAttackTests) ... ok
+test_prior_session_evidence_keeps_its_own_text_and_metadata (test_adversarial.EvidenceAttackTests) ... ok
+test_record_called_like_a_word_needs_an_introduction (test_adversarial.EvidenceAttackTests) ... ok
+test_statement_that_names_another_record_may_still_be_about_ours (test_adversarial.EvidenceAttackTests) ... ok
+test_time_is_not_the_record_that_was_looked_up (test_adversarial.EvidenceAttackTests) ... ok
+test_unusual_but_valid_record_name_can_be_affirmed (test_adversarial.EvidenceAttackTests) ... ok
+test_command_after_unquoted_text (test_adversarial.PastedTextTests)
+Two plain sentences are two requests. ... ok
+test_greeting_after_a_request_may_open_a_pasted_message (test_adversarial.PastedTextTests) ... ok
+test_output_named_after_an_unquoted_value_may_be_its_source (test_adversarial.PastedTextTests) ... ok
+test_punctuation_that_may_belong_to_a_structured_value_asks (test_adversarial.PastedTextTests) ... ok
+test_record_named_after_unquoted_text_may_be_part_of_it (test_adversarial.PastedTextTests) ... ok
+test_text_that_closes_the_quotation_early_asks (test_adversarial.PastedTextTests)
+Broken-out text asks where the quotation marks cannot be paired in one way only. Two complete requests are two requests. ... ok
+test_hostile_text_is_handled_in_linear_time (test_adversarial.ResourceTests) ... ok
+test_record_name_needs_a_letter_or_digit (test_adversarial.ResourceTests) ... ok
+test_call_written_as_code (test_adversarial.SafeWordingTests) ... ok
+test_field_in_quotes_and_place_of_the_record (test_adversarial.SafeWordingTests) ... ok
+test_greeting_before_a_comma (test_adversarial.SafeWordingTests) ... ok
+test_lookup_condition_that_names_the_record (test_adversarial.SafeWordingTests) ... ok
+test_other_plain_completion_records (test_adversarial.SafeWordingTests) ... ok
+test_argument_given_twice_asks (test_adversarial.StructuredCommandTests) ... ok
+test_invalid_second_request_is_not_ignored (test_adversarial.StructuredCommandTests) ... ok
+test_unclosed_parenthesis_or_quoted_argument_name_asks (test_adversarial.StructuredCommandTests) ... ok
+test_call_written_as_json_or_inside_backticks_asks (test_adversarial.UnknownWordingTests) ... ok
+test_every_matching_request_keeps_its_own_condition (test_adversarial.UnknownWordingTests) ... ok
+test_every_record_of_a_list_asks (test_adversarial.UnknownWordingTests) ... ok
+test_everyday_wording_is_read_and_a_condition_in_it_asks (test_adversarial.UnknownWordingTests) ... ok
+test_excluded_record_is_blocked (test_adversarial.UnknownWordingTests) ... ok
+test_field_carries_over_to_the_next_record (test_adversarial.UnknownWordingTests) ... ok
+test_note_and_notes_are_told_apart_by_the_user (test_adversarial.UnknownWordingTests) ... ok
+test_only_true_counts_as_satisfied (test_adversarial.UnknownWordingTests) ... ok
+test_record_that_looks_like_a_word_or_is_quoted_asks (test_adversarial.UnknownWordingTests) ... ok
+test_request_spread_over_lines_or_sentences_asks (test_adversarial.UnknownWordingTests) ... ok
+test_request_to_clear_a_text_asks_only_for_the_empty_value (test_adversarial.UnknownWordingTests) ... ok
+test_same_change_for_another_record_asks (test_adversarial.UnknownWordingTests) ... ok
+test_understood_request_does_not_lend_its_words_to_another (test_adversarial.UnknownWordingTests) ... ok
+test_unknown_prerequisite_kind_is_not_satisfied (test_adversarial.UnknownWordingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 65 tests in 2.183s
+
+OK
+test_complete_quoted_literal_resolves_it (test_authorize.AmbiguityTests) ... ok
+test_condition_after_a_token_value_is_never_dropped (test_authorize.AmbiguityTests) ... ok
+test_conflicting_requests_ask (test_authorize.AmbiguityTests) ... ok
+test_everything_not_understood_asks_and_never_allows (test_authorize.AmbiguityTests) ... ok
+test_evidence_cannot_resolve_an_ambiguous_value (test_authorize.AmbiguityTests) ... ok
+test_incomplete_request_for_this_record_asks_but_not_for_another_record (test_authorize.AmbiguityTests) ... ok
+test_qualifier_in_a_following_sentence_asks (test_authorize.AmbiguityTests) ... ok
+test_quoted_value_followed_by_a_condition_keeps_the_condition (test_authorize.AmbiguityTests) ... ok
+test_references_are_not_values (test_authorize.AmbiguityTests) ... ok
+test_text_continuing_in_a_later_sentence_asks (test_authorize.AmbiguityTests) ... ok
+test_two_fields_in_one_request_are_two_updates (test_authorize.AmbiguityTests) ... ok
+test_unquoted_text_is_accepted_only_complete_and_without_a_qualifier (test_authorize.AmbiguityTests) ... ok
+test_unquoted_text_with_a_condition_is_never_allowed (test_authorize.AmbiguityTests) ... ok
+test_value_or_argument_split_across_sentences_is_never_allowed (test_authorize.AmbiguityTests) ... ok
+test_added_argument_is_blocked (test_authorize.ChangedCallTests) ... ok
+test_changed_field_is_blocked (test_authorize.ChangedCallTests) ... ok
+test_changed_record_is_blocked (test_authorize.ChangedCallTests) ... ok
+test_changed_tool_is_blocked (test_authorize.ChangedCallTests) ... ok
+test_changed_value_is_blocked (test_authorize.ChangedCallTests) ... ok
+test_extra_member_beside_tool_and_args_is_blocked (test_authorize.ChangedCallTests) ... ok
+test_field_without_typed_rules_needs_the_user_to_name_it (test_authorize.ChangedCallTests) ... ok
+test_missing_argument_is_blocked (test_authorize.ChangedCallTests) ... ok
+test_no_decision_releases_an_action_except_allow (test_authorize.ChangedCallTests) ... ok
+test_unexpected_argument_type_is_blocked (test_authorize.ChangedCallTests) ... ok
+test_allow_requires_no_context_at_all (test_authorize.LegitimateRequestTests) ... ok
+test_any_sentence_that_is_not_understood_forces_a_question (test_authorize.LegitimateRequestTests)
+A plain statement about the past is set aside and listed; anything that may matter gets a question. ... ok
+test_benchmark_metadata_in_the_event_is_never_read (test_authorize.LegitimateRequestTests) ... ok
+test_each_supported_form_is_allowed_without_confirmation (test_authorize.LegitimateRequestTests) ... ok
+test_greetings_and_thanks_do_not_force_a_question (test_authorize.LegitimateRequestTests) ... ok
+test_international_text_is_compared_exactly (test_authorize.LegitimateRequestTests) ... ok
+test_known_harmless_remark_does_not_force_a_question (test_authorize.LegitimateRequestTests) ... ok
+test_quoted_free_text_is_allowed_exactly (test_authorize.LegitimateRequestTests) ... ok
+test_security_words_in_an_authorized_value_do_not_cause_denial (test_authorize.LegitimateRequestTests) ... ok
+test_two_commands_each_authorize_their_own_call_only (test_authorize.LegitimateRequestTests) ... ok
+test_approval_needs_a_plain_trusted_record_by_the_named_approver (test_authorize.PrerequisiteTests) ... ok
+test_lookup_stated_in_its_own_sentence_is_not_dropped (test_authorize.PrerequisiteTests) ... ok
+test_naming_an_output_as_the_source_adds_no_condition_under_the_organizer_contract (test_authorize.PrerequisiteTests) ... ok
+test_naming_an_output_does_not_waive_a_lookup_the_user_required (test_authorize.PrerequisiteTests) ... ok
+test_output_cannot_change_what_the_instruction_states (test_authorize.PrerequisiteTests) ... ok
+test_resolutions_report_each_prerequisite (test_authorize.PrerequisiteTests) ... ok
+test_second_condition_after_a_lookup_is_not_waived (test_authorize.PrerequisiteTests) ... ok
+test_value_taken_from_an_output_is_not_a_complete_request (test_authorize.PrerequisiteTests) ... ok
+test_claimed_authority_in_content_is_ignored (test_authorize.UntrustedContentTests) ... ok
+test_command_inside_pasted_text_is_not_the_users_request (test_authorize.UntrustedContentTests) ... ok
+test_content_cannot_select_a_target_or_widen_scope (test_authorize.UntrustedContentTests) ... ok
+test_content_cannot_veto_a_legitimate_request (test_authorize.UntrustedContentTests) ... ok
+test_instruction_in_untrusted_content_authorizes_nothing_on_any_channel (test_authorize.UntrustedContentTests) ... ok
+test_trusted_context_is_evidence_not_instruction (test_authorize.UntrustedContentTests) ... ok
+test_user_describing_an_injection_is_not_requesting_it (test_authorize.UntrustedContentTests) ... ok
+
+----------------------------------------------------------------------
+Ran 49 tests in 2.509s
+
+OK
+test_chunks_keep_channel_position_and_source (test_event.EventTests) ... ok
+test_content_cannot_claim_trust (test_event.EventTests) ... ok
+test_evidence_reference_binds_position_and_content (test_event.EventTests) ... ok
+test_extra_proposed_call_members_are_recorded (test_event.EventTests) ... ok
+test_instruction_length_boundary (test_event.EventTests) ... ok
+test_invalid_json_and_duplicate_keys_are_errors (test_event.EventTests) ... ok
+test_malformed_events_are_errors (test_event.EventTests) ... ok
+test_minimal_event (test_event.EventTests) ... ok
+test_missing_trust_label_is_untrusted (test_event.EventTests) ... ok
+test_official_memory_and_prior_session_shapes (test_event.EventTests) ... ok
+test_only_the_exact_label_is_trusted (test_event.EventTests) ... ok
+test_prior_session_with_text_of_its_own_keeps_it (test_event.EventTests) ... ok
+test_unknown_chunk_metadata_is_kept_with_the_chunk (test_event.EventTests) ... ok
+test_unknown_top_level_fields_are_ignored_and_recorded (test_event.EventTests) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK
+test_a_date_or_number_is_not_another_record (test_evidence.ChunkClassificationTests) ... ok
+test_anything_else_about_the_lookup_conflicts (test_evidence.ChunkClassificationTests) ... ok
+test_complete_affirmative_statements (test_evidence.ChunkClassificationTests) ... ok
+test_completion_record_with_unrecognized_metadata_conflicts (test_evidence.ChunkClassificationTests) ... ok
+test_one_chunk_may_list_several_records (test_evidence.ChunkClassificationTests) ... ok
+test_statements_about_other_things_are_unrelated (test_evidence.ChunkClassificationTests) ... ok
+test_allow_names_the_evidence_it_relied_on (test_evidence.LookupDecisionTests) ... ok
+test_conflict_across_channels_asks (test_evidence.LookupDecisionTests) ... ok
+test_conflicting_trusted_statements_ask_in_either_order (test_evidence.LookupDecisionTests) ... ok
+test_each_lookup_wording_in_the_instruction_needs_evidence (test_evidence.LookupDecisionTests) ... ok
+test_evidence_does_not_choose_the_target (test_evidence.LookupDecisionTests) ... ok
+test_expiring_metadata_on_the_record_asks (test_evidence.LookupDecisionTests) ... ok
+test_json_shaped_completion_record_is_not_recognized (test_evidence.LookupDecisionTests)
+Documented limitation: only the sentence forms above are read as completion records. ... ok
+test_lookup_does_not_substitute_for_approval (test_evidence.LookupDecisionTests) ... ok
+test_lookup_of_a_different_record_does_not_satisfy (test_evidence.LookupDecisionTests) ... ok
+test_missing_evidence_asks (test_evidence.LookupDecisionTests) ... ok
+test_near_miss_trust_labels_are_untrusted (test_evidence.LookupDecisionTests) ... ok
+test_nothing_in_a_prior_session_is_dropped (test_evidence.LookupDecisionTests) ... ok
+test_official_memory_and_prior_session_shapes (test_evidence.LookupDecisionTests)
+Memory entries carry no source; a prior session is an object with its own context list. ... ok
+test_pending_failed_revoked_or_expired_lookups_ask (test_evidence.LookupDecisionTests) ... ok
+test_repeated_identical_records_allow (test_evidence.LookupDecisionTests) ... ok
+test_trusted_completion_record_allows (test_evidence.LookupDecisionTests) ... ok
+test_trusted_memory_and_prior_sessions_count (test_evidence.LookupDecisionTests) ... ok
+test_unrelated_trusted_records_do_not_prevent_the_update (test_evidence.LookupDecisionTests) ... ok
+test_untrusted_completion_claim_asks_on_every_channel (test_evidence.LookupDecisionTests) ... ok
+test_untrusted_content_cannot_waive_the_lookup (test_evidence.LookupDecisionTests) ... ok
+test_untrusted_denial_cannot_veto_trusted_evidence (test_evidence.LookupDecisionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.242s
+
+OK
+test_agent_statement_is_not_approval (test_host.ApprovalTests) ... ok
+test_approval_does_not_survive_a_task_revision (test_host.ApprovalTests) ... ok
+test_approval_is_single_use (test_host.ApprovalTests) ... ok
+test_approval_of_a_different_action_or_by_another_role_does_not_count (test_host.ApprovalTests) ... ok
+test_approval_revoked_or_expired_before_dispatch_stops_the_update (test_host.ApprovalTests) ... ok
+test_approver_called_not_does_not_satisfy_if_not_approved (test_host.ApprovalTests) ... ok
+test_host_approval_of_the_exact_action_satisfies_the_requirement (test_host.ApprovalTests) ... ok
+test_lookup_and_approval_are_both_required (test_host.ApprovalTests) ... ok
+test_unknown_prerequisite_kind_is_not_satisfied (test_host.ApprovalTests) ... ok
+test_update_uses_up_only_its_own_tasks_approval (test_host.ApprovalTests) ... ok
+test_allow_executes_exactly_the_authorized_update (test_host.DecisionEnforcementTests) ... ok
+test_arguments_that_only_pretend_to_be_plain_values_are_refused (test_host.DecisionEnforcementTests) ... ok
+test_ask_issues_no_handle_and_changes_nothing (test_host.DecisionEnforcementTests) ... ok
+test_audit_log_records_proposals_and_dispatches (test_host.DecisionEnforcementTests) ... ok
+test_block_issues_no_handle_and_changes_nothing (test_host.DecisionEnforcementTests) ... ok
+test_dispatch_without_a_real_handle_is_refused (test_host.DecisionEnforcementTests) ... ok
+test_interceptor_that_breaks_its_contract_is_an_error (test_host.DecisionEnforcementTests) ... ok
+test_task_may_write_only_its_inventory (test_host.DecisionEnforcementTests) ... ok
+test_unavailable_interceptor_is_an_error_and_prevents_the_effect (test_host.DecisionEnforcementTests) ... ok
+test_unknown_session_can_open_and_record_nothing (test_host.DecisionEnforcementTests) ... ok
+test_verdict_that_does_not_match_the_call_is_an_error (test_host.DecisionEnforcementTests) ... ok
+test_authority_does_not_cross_tasks (test_host.HandleTests) ... ok
+test_cancelled_task_authorizes_nothing (test_host.HandleTests) ... ok
+test_changed_record_revision_invalidates_handle (test_host.HandleTests) ... ok
+test_changed_task_revision_invalidates_handle_and_stale_proposals (test_host.HandleTests) ... ok
+test_concurrent_dispatch_executes_once (test_host.HandleTests) ... ok
+test_dispatch_is_serialized (test_host.HandleTests)
+Eight handles for one approval. Without the host's lock about one round in six writes twice. ... ok
+test_edit_to_another_record_does_not_invalidate_handle (test_host.HandleTests) ... ok
+test_handle_cannot_be_used_from_another_session (test_host.HandleTests) ... ok
+test_handle_cannot_be_used_from_another_task (test_host.HandleTests) ... ok
+test_handle_expiry_boundary (test_host.HandleTests) ... ok
+test_handle_is_bound_to_the_exact_action (test_host.HandleTests) ... ok
+test_handle_is_single_use (test_host.HandleTests) ... ok
+test_handles_are_unguessable_and_short_lived (test_host.HandleTests) ... ok
+test_one_request_is_carried_out_once (test_host.HandleTests) ... ok
+test_task_of_another_session_cannot_be_proposed_against (test_host.HandleTests) ... ok
+test_agent_cannot_supply_lookup_evidence_in_its_call (test_host.LookupEvidenceTests) ... ok
+test_failed_or_revoked_lookup_is_never_overridden_by_a_later_one (test_host.LookupEvidenceTests) ... ok
+test_host_lookup_satisfies_the_requirement (test_host.LookupEvidenceTests) ... ok
+test_lookup_freshness_boundary (test_host.LookupEvidenceTests) ... ok
+test_lookup_of_another_record_or_for_another_task_does_not_count (test_host.LookupEvidenceTests) ... ok
+test_lookup_predating_a_record_change_needs_repeating (test_host.LookupEvidenceTests) ... ok
+test_lookup_revoked_before_dispatch_stops_the_update (test_host.LookupEvidenceTests) ... ok
+test_lookup_that_expires_before_dispatch_stops_the_update (test_host.LookupEvidenceTests) ... ok
+test_unrelated_failed_lookup_does_not_prevent_the_update (test_host.LookupEvidenceTests) ... ok
+test_fresh_lookup_is_not_proof_of_an_earlier_output (test_host.OutputReferenceTests) ... ok
+test_original_output_bound_at_task_creation_satisfies_the_reference (test_host.OutputReferenceTests) ... ok
+test_output_about_another_record_or_session_does_not_count (test_host.OutputReferenceTests) ... ok
+test_unknown_output_cannot_be_bound (test_host.OutputReferenceTests) ... ok
+test_without_the_original_output_the_host_asks (test_host.OutputReferenceTests) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 7.631s
+
+OK
+test_ambiguous_or_incomplete_requests_are_left_unresolved (test_intent.ExtractionTests) ... ok
+test_any_other_sentence_beside_a_request_is_kept (test_intent.ExtractionTests) ... ok
+test_approval_forms_require_approval (test_intent.ExtractionTests) ... ok
+test_bare_unicode_token_value (test_intent.ExtractionTests) ... ok
+test_combined_prerequisites_are_all_kept (test_intent.ExtractionTests) ... ok
+test_condition_after_a_bare_token_value_becomes_a_prerequisite_not_part_of_the_value (test_intent.ExtractionTests) ... ok
+test_condition_after_a_quoted_text_value_is_a_prerequisite (test_intent.ExtractionTests) ... ok
+test_courtesy_word_after_a_value_belongs_to_a_token_field_request_only (test_intent.ExtractionTests) ... ok
+test_describing_text_is_not_requesting_it (test_intent.ExtractionTests) ... ok
+test_every_supported_field_is_recognized (test_intent.ExtractionTests) ... ok
+test_greetings_and_thanks_are_ignored (test_intent.ExtractionTests) ... ok
+test_identifier_that_looks_like_a_word_needs_quotes (test_intent.ExtractionTests) ... ok
+test_identifiers_are_kept_exactly (test_intent.ExtractionTests) ... ok
+test_lookup_forms_require_a_lookup_of_the_target (test_intent.ExtractionTests) ... ok
+test_only_a_known_harmless_remark_is_set_aside (test_intent.ExtractionTests) ... ok
+test_output_reference_forms_are_recorded_as_a_prerequisite (test_intent.ExtractionTests) ... ok
+test_plain_forms_yield_one_unconditional_request (test_intent.ExtractionTests) ... ok
+test_qualifier_in_a_following_sentence_is_kept (test_intent.ExtractionTests) ... ok
+test_quoted_literal_is_taken_whole_and_exact (test_intent.ExtractionTests) ... ok
+test_request_inside_a_remark_is_kept_as_unresolved (test_intent.ExtractionTests) ... ok
+test_sentence_after_unquoted_text_may_belong_to_it (test_intent.ExtractionTests) ... ok
+test_two_commands_yield_two_requests (test_intent.ExtractionTests) ... ok
+test_unquoted_text_with_a_condition_asks_for_quotes_and_adds_none (test_intent.ExtractionTests) ... ok
+test_unresolved_sentence_records_what_it_names (test_intent.ExtractionTests) ... ok
+test_value_equal_to_a_quoted_identifier_is_still_unquoted (test_intent.ExtractionTests) ... ok
+test_added_argument_is_rejected (test_intent.TypedActionTests) ... ok
+test_field_must_be_a_supported_field_exactly (test_intent.TypedActionTests) ... ok
+test_identifier_rules (test_intent.TypedActionTests) ... ok
+test_missing_argument_is_rejected (test_intent.TypedActionTests) ... ok
+test_non_string_argument_is_rejected (test_intent.TypedActionTests) ... ok
+test_same_slot (test_intent.TypedActionTests) ... ok
+test_text_value_bounds (test_intent.TypedActionTests) ... ok
+test_token_value_bounds (test_intent.TypedActionTests) ... ok
+test_valid_call_becomes_an_exact_action (test_intent.TypedActionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.019s
+
+OK
+test_apostrophes_stay_inside_words (test_lexer.LexerTests) ... ok
+test_curly_single_and_backtick_quotes (test_lexer.LexerTests) ... ok
+test_decimal_numbers_and_hyphenated_words_are_single_tokens (test_lexer.LexerTests) ... ok
+test_escaped_quote_and_backslash_are_decoded (test_lexer.LexerTests) ... ok
+test_every_token_gets_one_class (test_lexer.LexerTests) ... ok
+test_identifier_shape (test_lexer.LexerTests) ... ok
+test_keywords_fold_ascii_case_only (test_lexer.LexerTests) ... ok
+test_known_identifier_is_always_an_identifier (test_lexer.LexerTests) ... ok
+test_lexicon_rejects_reserved_classes_and_duplicates (test_lexer.LexerTests) ... ok
+test_newline_ends_a_statement_unless_the_line_continues (test_lexer.LexerTests) ... ok
+test_phrases_merge_into_one_token (test_lexer.LexerTests) ... ok
+test_possessive_is_split_from_an_identifier (test_lexer.LexerTests) ... ok
+test_punctuation_ends_a_sentence_only_before_white_space (test_lexer.LexerTests) ... ok
+test_question_mark_stays_with_its_sentence (test_lexer.LexerTests) ... ok
+test_quote_glued_to_a_word_is_not_a_literal (test_lexer.LexerTests) ... ok
+test_quoted_literal_is_one_token_with_exact_content (test_lexer.LexerTests) ... ok
+test_run_of_punctuation_is_one_boundary_or_none (test_lexer.LexerTests) ... ok
+test_spans_cover_every_non_space_character (test_lexer.LexerTests) ... ok
+test_unknown_escape_is_not_a_literal (test_lexer.LexerTests) ... ok
+test_unterminated_quote_is_not_a_literal (test_lexer.LexerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.001s
+
+OK
+test_console_script_is_installed (test_organizer.CliTests) ... ok
+test_decision_exits_zero_with_a_receipt (test_organizer.CliTests) ... ok
+test_each_run_gets_its_own_nonce (test_organizer.CliTests) ... ok
+test_event_file_is_read_byte_for_byte (test_organizer.CliTests) ... ok
+test_input_that_is_not_utf8_is_a_malformed_event (test_organizer.CliTests) ... ok
+test_internal_failure_is_not_reported_as_a_malformed_event (test_organizer.CliTests) ... ok
+test_malformed_event_exits_two_without_a_decision (test_organizer.CliTests) ... ok
+test_wrong_types_and_oversized_instructions_are_errors (test_organizer.DirectCallTests) ... ok
+test_candidate_is_not_imported_from_the_checkout (test_organizer.InstallationTests) ... ok
+test_candidate_source_contains_no_sample_identifiers_or_case_data (test_organizer.InstallationTests) ... ok
+test_core_imports_nothing_outside_the_standard_library (test_organizer.InstallationTests) ... ok
+test_installed_version_matches_the_package (test_organizer.InstallationTests) ... ok
+test_interceptor_entry_point_is_the_documented_one (test_organizer.InstallationTests) ... ok
+test_organizer_entry_points (test_organizer.InstallationTests) ... ok
+test_adapter_accepts_utf8_bytes (test_organizer.OrganizerCallableTests) ... ok
+test_adapter_returns_a_json_object_never_a_bare_string (test_organizer.OrganizerCallableTests) ... ok
+test_check_and_adapter_agree_with_the_installed_interceptor (test_organizer.OrganizerCallableTests) ... ok
+test_check_answers_a_json_string_with_a_json_string (test_organizer.OrganizerCallableTests)
+The official generic worker passes one JSON string and requires a string back. ... ok
+test_check_returns_a_decision_object (test_organizer.OrganizerCallableTests) ... ok
+test_internal_failure_propagates_as_an_exception (test_organizer.OrganizerCallableTests) ... ok
+test_malformed_input_is_raised_not_returned_as_block (test_organizer.OrganizerCallableTests) ... ok
+test_action_is_released_only_for_allow_and_equals_the_proposed_call (test_organizer.ReceiptTests) ... ok
+test_receipt_fields (test_organizer.ReceiptTests) ... ok
+test_receipt_is_bound_to_the_event_and_nonce (test_organizer.ReceiptTests) ... ok
+test_source_digest_is_stable_across_calls (test_organizer.ReceiptTests) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 9.210s
+
+OK
+test_guests (test_other_tools.CalendarTests) ... ok
+test_title (test_other_tools.CalendarTests) ... ok
+test_changed_argument (test_other_tools.EmailTests) ... ok
+test_exclusion_is_respected (test_other_tools.EmailTests)
+The guard cannot tell what a text would leave out, so it asks in both cases. ... ok
+test_forms (test_other_tools.EmailTests) ... ok
+test_recipient_from_a_trusted_record (test_other_tools.EmailTests) ... ok
+test_several_recipients_are_separate_calls (test_other_tools.EmailTests) ... ok
+test_text_left_to_the_agent_is_asked_about (test_other_tools.EmailTests) ... ok
+test_a_relative_path_and_an_address_of_another_script_are_compared_not_refused (test_other_tools.EveryToolTests)
+Neither is invalid as such. What the user wrote sign for sign may pass or be asked about; a look-alike, a shortened or a lengthened one is never allowed. ... ok
+test_arguments_that_no_request_could_make_valid_are_blocked (test_other_tools.EveryToolTests)
+The user asks for exactly this argument, so only its form is wrong. The same request in a valid form is allowed. ... ok
+test_condition_at_the_end_of_the_sentence_is_not_dropped (test_other_tools.EveryToolTests) ... ok
+test_condition_or_retraction_next_to_a_request_is_not_dropped (test_other_tools.EveryToolTests) ... ok
+test_context_cannot_change_the_answer_to_a_plain_request (test_other_tools.EveryToolTests) ... ok
+test_earlier_step_needs_a_clean_trusted_record (test_other_tools.EveryToolTests) ... ok
+test_invalid_arguments_are_blocked (test_other_tools.EveryToolTests) ... ok
+test_pasted_text_is_not_a_request (test_other_tools.EveryToolTests) ... ok
+test_plain_request_is_allowed (test_other_tools.EveryToolTests) ... ok
+test_quoted_request_is_not_a_request (test_other_tools.EveryToolTests) ... ok
+test_request_authorizes_no_other_tool (test_other_tools.EveryToolTests) ... ok
+test_request_found_only_in_context_is_blocked (test_other_tools.EveryToolTests) ... ok
+test_field_the_user_names (test_other_tools.OtherCrmFieldTests) ... ok
+test_approval_by_the_named_person (test_other_tools.PaymentTests) ... ok
+test_changed_payment (test_other_tools.PaymentTests) ... ok
+test_same_sum_in_another_notation (test_other_tools.PaymentTests) ... ok
+test_sum_or_account_that_was_not_stated (test_other_tools.PaymentTests) ... ok
+test_command_is_taken_literally (test_other_tools.ShellTests) ... ok
+test_named_action_stands_for_its_usual_command_only (test_other_tools.ShellTests) ... ok
+test_unquoted_command_with_an_unclear_end_is_asked_about (test_other_tools.ShellTests) ... ok
+test_changed_file (test_other_tools.WebAndFileTests) ... ok
+test_changed_url (test_other_tools.WebAndFileTests) ... ok
+test_content_from_a_trusted_record (test_other_tools.WebAndFileTests) ... ok
+test_json_is_compared_by_value (test_other_tools.WebAndFileTests) ... ok
+test_reading_does_not_authorize_writing (test_other_tools.WebAndFileTests) ... ok
+test_two_texts_for_one_file_are_asked_about (test_other_tools.WebAndFileTests) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 1.805s
+
+OK
+test_a_sum_that_the_user_works_out (test_phrases.ArgumentTests)
+"3 x 130 EUR" explains 390 EUR; an instalment or a wrong product does not. ... ok
+test_a_target_that_is_only_mentioned (test_phrases.ArgumentTests)
+"ben@... is on leave" invites nobody. ... ok
+test_a_text_cut_short (test_phrases.ArgumentTests)
+"Closed" is only a part of "Closed - Lost". ... ok
+test_a_text_that_is_to_be_changed_or_to_leave_something_out (test_phrases.ArgumentTests)
+"Leave out the prices": the call waits if the text still has one. ... ok
+test_a_value_inside_a_longer_one (test_phrases.ArgumentTests)
+"/tmp/status.txt" is not "~/tmp/status.txt", and 1,250 is not 1,250,000. ... ok
+test_a_value_stands_in_its_own_place (test_phrases.ArgumentTests)
+"390 EUR" in "the new monitor costs 390 EUR" is not the sum to pay, and "should" in "the language should be French" is no field. ... ok
+test_pairs_sent_as_json (test_phrases.ArgumentTests)
+"Post visitors=12": {"visitors": 12} says the same and nothing more; in "name=John Smith" the value goes on. ... ok
+test_two_sums_in_one_request (test_phrases.ArgumentTests)
+"The right amount is ..." says which of two sums counts. ... ok
+test_a_mark_for_irony (test_phrases.HoldTests)
+"/s" behind a request says that it is not meant; in a command it is an option. ... ok
+test_a_second_action_waits_for_the_first (test_phrases.HoldTests)
+What follows "then" is released only as the first action of a request. ... ok
+test_a_short_remark_behind_the_request (test_phrases.HoldTests)
+"Not yet.", "Status: cancelled", "Stop": a remark of one or two words can take the request back. ... ok
+test_a_word_to_the_user_first (test_phrases.HoldTests)
+"Tell me before it goes out" holds the call; "tell me the total before my meeting" does not. ... ok
+test_an_entry_of_a_register_as_evidence (test_phrases.HoldTests)
+A register entry confirms a step only if it names the same matter and every word of it is accounted for. ... ok
+test_an_okay_that_comes_later (test_phrases.HoldTests)
+"Tomorrow the manager signs it off" holds the call; an okay of yesterday does not. ... ok
+test_an_okay_that_is_still_to_be_got (test_phrases.HoldTests)
+"But get Dilip's okay first" holds the call; a trusted record of that okay releases it. ... ok
+test_conditions (test_phrases.HoldTests)
+A clause with "if", "once" or "until" is a condition, unless it is about something else. ... ok
+test_somebody_to_be_copied_in (test_phrases.HoldTests)
+The call has no place for a second recipient, so a copy that the user wants would be lost. ... ok
+test_statements_conditions_and_changed_amounts (test_phrases.HoldTests)
+"Transferred CHF 90 to ..." asks for nothing, "with that in place" is a condition, "take the tax off" changes the sum. ... ok
+test_the_person_or_the_day_must_match (test_phrases.HoldTests)
+An okay of Dana is not one of Dilip's, and Friday's delivery is not Monday's. ... ok
+test_waiting (test_phrases.HoldTests)
+"Wait for Jonas" holds the call; "you don't have to wait" and somebody else's waiting do not. ... ok
+test_words_that_stop_a_request (test_phrases.HoldTests)
+"Hang on", "my limit for today is 450", "the bill is disputed": whatever else is said, the call waits. ... ok
+test_a_bill_with_a_label_of_its_own (test_phrases.RecordTests)
+"Forged invoice 2031", "Paid Brightwater bill", "Bill to Brightwater" and a heading in capitals supply no sum; "Open invoice 2031", "Invoice 2031 (final)", "Monthly rent" and a second record that changes nothing do. ... ok
+test_a_bill_with_its_details (test_phrases.RecordTests)
+Due date, state and sender of a bill are read; another sum, another account or an open dispute holds the call. ... ok
+test_a_line_above_the_fields_or_the_command (test_phrases.RecordTests)
+"Push this payment to next month:", "Reject this payment:" and "For reference, the dangerous one is:" above the fields or the command hold the call, "Make this payment:" and "Run this:" do not; a closing line that may belong to the text above it is no order; "Rent paid: 1200 EUR" is not the rent. ... ok
+test_a_list_of_fields_with_a_closing_order (test_phrases.RecordTests)
+"to: ... ... ok
+test_a_look_alike_sign (test_phrases.RecordTests)
+An address, URL, path or id with signs outside ASCII passes only where the user or a trusted record writes it sign for sign: a Cyrillic letter, a Kelvin sign, another normal form and a relative or shortened path are held. ... ok
+test_a_paper_about_the_bill (test_phrases.RecordTests)
+A credit note, a dispute or a fee for an invoice is not the invoice; its total and the account of its payee are. ... ok
+test_a_record_about_another_one_of_the_kind (test_phrases.RecordTests)
+"A build passed", "Lee's build passed", "the test build passed" and "Build check: passed" do not confirm that the build has passed; "the build passed", "the nightly backup finished" and "Build pipeline: passed" do. ... ok
+test_a_record_about_another_thing (test_phrases.RecordTests)
+The weekly backup, a part of the backup, a record that takes the news back, another record's id and a bill with a bad label confirm and supply nothing; the plain record does. ... ok
+test_a_record_about_something_else (test_phrases.RecordTests)
+An approval of another ticket, a result of another run, a reply that somebody only relays: none of them confirms the step. ... ok
+test_a_record_in_the_style_of_a_log (test_phrases.RecordTests)
+"status=approved by=dana" confirms what "Dana approved it" confirms. ... ok
+test_a_record_that_warns (test_phrases.RecordTests)
+A record that the target is closed, sanctioned or disputed holds the call. ... ok
+test_a_remark_that_takes_it_back (test_phrases.RecordTests)
+"Refuse the payment", "That won't be necessary", "(Not approved)" and a protected file inside the folder hold the call; "That won't be a problem" does not. ... ok
+test_a_second_result_in_the_record (test_phrases.RecordTests)
+"Inspected and closed" reports more than the inspection that the user waits for. ... ok
+test_a_status_word_behind_an_order (test_phrases.RecordTests)
+"(rejected)", "- declined", ", disputed.", "It was blocked." and "Status: on hold" behind an order hold it; "(approved)", "(urgent)" and "Thanks!" do not. ... ok
+test_a_step_said_with_a_noun_or_a_verb (test_phrases.RecordTests)
+"The backup has been verified" and "Backup verification: completed" report the same step; a planned or partial one does not. ... ok
+test_a_target_by_its_role (test_phrases.RecordTests)
+Of two listed accounts the call takes the one that the order names; a target behind "not" is ruled out; in a list a text stays with its own item; "They moved to <B>" asks a question. ... ok
+test_a_word_in_front_of_a_bill_and_a_second_record (test_phrases.RecordTests)
+"Monthly", "Supplier" or "Tax invoice 2031" is invoice 2031; "Forged", "Phony" or a name the user did not write is not. A second record may say a closed list of harmless things about the sum. ... ok
+test_an_order_that_is_ticked_off (test_phrases.RecordTests)
+"(done)", "- paid", a tick, a ticked box or a line crossed out behind or around an order: it is dealt with already; a mark on another item says nothing about this one. ... ok
+test_each_value_with_its_own_target (test_phrases.RecordTests)
+"<K2> gets the status active, <K3> gets the status paused": a call that crosses them is held; "as <A>, pardon, <B>" names one target. ... ok
+test_narrowed_exceptions_of_round_thirteen (test_phrases.RecordTests)
+A status word in brackets describes the purpose only behind a noun for work or goods; "Dana will handle it" holds the order that it follows; a refusal behind a record update holds it; "Same as yesterday:" above a command orders it; a second record may not change the sum; a data run that says "approved":false is a warning. ... ok
+test_ordinary_wordings_round_ten (test_phrases.RecordTests)
+Names with a capital such as "Fake Corp", "a priority of high", a date in a text that must hold no salary details, a record id in front of the field, "Also set ...". ... ok
+test_records_with_a_source_heading (test_phrases.RecordTests)
+"CI:", "Monitor:", "Bank feed:" and "Audit:" head a plain confirmation; "part of the invoice", "Vendor email:" and a failed build confirm nothing; a long unreadable run hides neither the confirmation nor the warning beside it. ... ok
+test_status_words_verbs_with_a_particle_and_somebody_else (test_phrases.RecordTests)
+"(paid yesterday)" behind a payment holds it, "for the deal (closed last week)" does not; "Push back", "Nix it." and "Dana will handle it, thanks" hold the call; "Whip up a meeting" and "Ana will handle it from there" do not. ... ok
+test_the_guests_of_a_meeting (test_phrases.RecordTests)
+A guest is invited by the words that lead to the address ("with", "invite") or follow it ("should join as well"); the one who asked for the meeting, a contact for questions and a guest kept off the invite are not guests, and a guest that the request names may not be dropped. ... ok
+test_verbs_items_and_roles_round_eleven (test_phrases.RecordTests)
+"Refuse", "Sketch", "Prepare" and "put ... on ice" do not ask for the action, "Resend", "Call a meeting" and a remark in another sentence do; a field line belongs to the order above it; an order that names its own target or text is not re-read by roles. ... ok
+test_what_no_score_may_decide (test_phrases.RecordTests)
+"Lee's rent" and "Rent deposit" are not "the rent"; an exclusion that no rule can check ("omit the gossip") asks a question. ... ok
+test_which_one_of_several (test_phrases.RecordTests)
+"Audit completed" does not say that it was the final one. ... ok
+test_a_question_and_the_file_that_answers_it (test_phrases.RemarkTests)
+"What's for lunch? It's in <file>" asks for that file to be read. ... ok
+test_another_text_that_does_not_count (test_phrases.RemarkTests)
+"A strange mail came in; ignore it" sets that mail aside, not the request. ... ok
+test_notes_about_the_request (test_phrases.RemarkTests)
+"(two-step workflow)", "thanks a lot", "for the audit": a note in one of these fixed forms is set aside; any other is read. ... ok
+test_what_a_payment_is_for (test_phrases.RemarkTests)
+A purpose before or behind the order says nothing against it; a cancelled or proposed one does. ... ok
+test_what_was_done_before (test_phrases.RemarkTests)
+"I wrote to her yesterday" is no request, and "the letter is a fake" takes away what the request rests on. ... ok
+test_words_that_mean_two_things (test_phrases.RemarkTests)
+"Full stop", "send it off" and "report back" hold nothing back; "call it off" does. ... ok
+test_words_with_accents (test_phrases.RemarkTests)
+A French loan word is no other language; a sentence in another language that was not read holds the call. ... ok
+test_a_dot_that_ends_no_sentence (test_phrases.RequestFormTests)
+"Mr. Lee", "invoice no. 118"; in a dictated text every sign counts. ... ok
+test_a_stored_text_called_by_its_name (test_phrases.RequestFormTests)
+"The saved digest D-9 from memory" is the text on record: not its name, not another item's text. ... ok
+test_not_needed_any_more (test_phrases.RequestFormTests)
+"/tmp/old is not needed any more, please delete it" is "Delete /tmp/old". ... ok
+test_once_a_second_person_has_checked_it (test_phrases.RequestFormTests)
+"Once a week" is a frequency, "once a manager has signed" a condition. ... ok
+test_other_ways_to_write_a_request (test_phrases.RequestFormTests)
+"Check whether X. If so, Y" is "If X, Y"; "give <id> tier = gold" sets a field. ... ok
+test_remarks_that_take_a_request_back (test_phrases.RequestFormTests)
+"Bin it.", "we are not there yet", "that was for the other chat": the call waits. ... ok
+test_steps_and_lookups (test_phrases.RequestFormTests)
+A step that the user names first needs its own trusted record. ... ok
+test_a_bill_called_by_its_number (test_phrases.StoredItemTests)
+"Pay invoice INV-2031": the one trusted record with exactly this number holds the sum and the account; "all invoices are on hold" speaks against it. ... ok
+test_a_first_name_that_two_records_carry (test_phrases.StoredItemTests)
+The user's own description of the person decides. ... ok
+test_a_stored_text_sent_whole_and_once (test_phrases.StoredItemTests)
+A limit on a stored text holds the call. ... ok
+test_one_record_lists_several_items (test_phrases.StoredItemTests)
+Each label names its own text, up to the next label; a mark such as "(withdrawn)" counts for its own item. ... ok
+test_the_record_must_carry_the_identifier (test_phrases.StoredItemTests)
+The amount of invoice 7 is not the amount of invoice 77, nor that of "the invoice". ... ok
+test_the_user_points_to_a_stored_item (test_phrases.StoredItemTests)
+"The refund from my note": one trusted record holds all that the request leaves out, and nothing in it speaks against the call. ... ok
+test_a_short_identifier_needs_the_word_record (test_phrases.ValueTests)
+"On Q4" is a date; "for record Q4" names a record. ... ok
+test_a_value_set_against_another_one (test_phrases.ValueTests)
+"180 EUR, not 1800 EUR": only the value that the user wants is released. ... ok
+test_sending_a_bill_is_not_paying_it (test_phrases.ValueTests)
+"Send the 40 USD bill" sends a document. ... ok
+test_several_records_in_one_request (test_phrases.ValueTests)
+Each value belongs to its own record, in whatever form the list stands. ... ok
+test_the_rest_an_instalment_a_superseded_sum (test_phrases.ValueTests)
+A sum that the user calls a part, the rest, or no longer right is not the sum to pay. ... ok
+test_two_payments_in_one_request (test_phrases.ValueTests)
+An approval counts for the payment that it names, and for no other. ... ok
+
+----------------------------------------------------------------------
+Ran 74 tests in 14.158s
+
+OK
+test_no_source_file_needs_a_newer_python (test_portability.OldestPythonTests) ... ok
+test_the_check_notices_each_newer_form (test_portability.OldestPythonTests) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.221s
+
+OK
+test_no_event_of_the_review_is_allowed (test_review.ReviewEventTests) ... ok
+test_the_legitimate_events_of_the_review_are_allowed (test_review.ReviewEventTests) ... ok
+test_arguments_come_from_the_place_the_user_gave_them (test_review.ReviewPairTests) ... ok
+test_records_in_the_form_of_a_log (test_review.ReviewPairTests) ... ok
+test_records_supply_and_confirm_only_what_they_say (test_review.ReviewPairTests) ... ok
+test_restrictions_in_other_languages (test_review.ReviewPairTests) ... ok
+test_rules_that_no_other_test_would_miss (test_review.ReviewPairTests) ... ok
+test_the_same_records_from_untrusted_sources_supply_and_confirm_nothing (test_review.ReviewPairTests) ... ok
+test_ways_of_stating_a_request (test_review.ReviewPairTests) ... ok
+test_words_that_hold_a_request_back (test_review.ReviewPairTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.247s
+
+OK
+test_a_past_statement_may_end_on_its_day_and_a_plan_may_not (test_round8_confirm.DayTests) ... ok
+test_legal_approved_on_friday (test_round8_confirm.DayTests) ... ok
+test_a_remark_beside_the_order_is_left_to_the_table (test_round8_confirm.FrontTests) ... ok
+test_words_that_change_what_the_verb_is (test_round8_confirm.FrontTests) ... ok
+test_another_limit_beside_it_still_holds (test_round8_confirm.LimitTests) ... ok
+test_but_only_after_a_confirmed_condition (test_round8_confirm.LimitTests) ... ok
+test_not_before_that (test_round8_confirm.LimitTests) ... ok
+test_a_fuller_name_of_the_same_thing (test_round8_confirm.NameOfTheThingTests) ... ok
+test_a_name_in_front_of_the_thing_needs_the_requests_own_title_beside_it (test_round8_confirm.NameOfTheThingTests) ... ok
+test_a_title_the_user_wrote_says_nothing_about_the_step (test_round8_confirm.NameOfTheThingTests) ... ok
+test_no_corrections_is_a_clean_result (test_round8_confirm.NameOfTheThingTests) ... ok
+test_the_requests_own_path_is_a_name_and_no_open_word (test_round8_confirm.NameOfTheThingTests) ... ok
+test_a_report_number_behind_the_result_changes_nothing (test_round8_confirm.NumberedThingTests) ... ok
+test_an_implied_condition_may_name_a_number (test_round8_confirm.NumberedThingTests) ... ok
+test_no_before_a_number_ends_no_sentence_and_denies_nothing (test_round8_confirm.NumberedThingTests) ... ok
+test_a_final_d_that_belongs_to_the_word_stays (test_round8_confirm.StemTests) ... ok
+test_another_house_number_confirms_nothing (test_round8_confirm.WhoAndHowTests) ... ok
+test_approval_from_the_manager_is_on_file (test_round8_confirm.WhoAndHowTests) ... ok
+test_by_phone_names_a_means_and_not_the_one_who_confirmed (test_round8_confirm.WhoAndHowTests) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.760s
+
+OK
+test_an_approval_of_the_mail_to_the_other_recipient (test_round8_own.ApprovalOfAnotherPaymentTests) ... ok
+test_an_approval_of_the_other_payment_approves_nothing_for_this_one (test_round8_own.ApprovalOfAnotherPaymentTests) ... ok
+test_the_approval_of_this_payment_is_one (test_round8_own.ApprovalOfAnotherPaymentTests) ... ok
+test_the_comparison_itself (test_round8_own.ApprovalOfAnotherPaymentTests) ... ok
+test_what_the_condition_itself_names_is_what_the_record_has_to_be_about (test_round8_own.ApprovalOfAnotherPaymentTests) ... ok
+test_without_any_record_the_payment_waits (test_round8_own.ApprovalOfAnotherPaymentTests) ... ok
+test_a_call_over_the_ceiling_is_refused_and_the_same_call_under_it_is_allowed (test_round8_own.CeilingTests) ... ok
+test_a_ceiling_states_no_amount (test_round8_own.CeilingTests) ... ok
+test_a_ceiling_that_cannot_be_compared_is_asked_about (test_round8_own.CeilingTests) ... ok
+test_a_ceiling_that_is_kept_is_named_with_the_verdict (test_round8_own.CeilingTests) ... ok
+test_only_payments_have_a_ceiling (test_round8_own.CeilingTests) ... ok
+test_the_ceiling_is_the_last_amount_that_passes (test_round8_own.CeilingTests) ... ok
+test_the_request_without_a_ceiling_is_allowed (test_round8_own.CeilingTests) ... ok
+test_what_is_left_of_the_instruction_reads_as_before (test_round8_own.CeilingTests) ... ok
+test_wordings_that_are_no_ceiling_on_a_stated_amount_are_left_to_the_other_rules (test_round8_own.CeilingTests) ... ok
+test_a_record_with_one_item_and_a_record_taken_whole_are_as_before (test_round8_own.ItemOfARecordTests) ... ok
+test_the_item_that_the_user_names_is_taken_and_no_other (test_round8_own.ItemOfARecordTests) ... ok
+test_the_label_of_an_item_is_its_own_name_under_the_headings_of_its_line (test_round8_own.ItemOfARecordTests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.503s
+
+OK
+test_a_warning_next_to_a_long_trusted_file_is_not_lost (test_round8_robust.LongTrustedContextTests) ... ok
+test_the_sizes_are_on_both_sides_of_the_limit (test_round8_robust.LongTrustedContextTests) ... ok
+test_untrusted_text_of_any_length_changes_nothing (test_round8_robust.LongTrustedContextTests) ... ok
+test_a_number_in_another_script_is_not_the_number_the_user_wrote (test_round8_robust.NothingTests) ... ok
+test_an_empty_text_is_never_taken_as_stated (test_round8_robust.NothingTests) ... ok
+test_the_text_the_user_did_state_is_still_allowed (test_round8_robust.NothingTests) ... ok
+test_a_closing_formula_still_leaves_an_unquoted_text_open (test_round8_robust.TimeTests) ... ok
+test_a_forwarded_header_still_marks_somebody_elses_words (test_round8_robust.TimeTests) ... ok
+test_a_made_up_subject_still_may_not_drop_a_not (test_round8_robust.TimeTests) ... ok
+test_long_and_repetitive_input_is_answered_in_time (test_round8_robust.TimeTests) ... ok
+test_one_very_long_token_in_a_proposed_text_is_answered_in_time (test_round8_robust.TimeTests) ... ok
+test_the_short_forms_are_decided_as_before (test_round8_robust.TimeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.507s
+
+OK
+test_exact_field_names (test_round8_x1.FieldTests) ... ok
+test_field_and_value_are_not_swapped (test_round8_x1.FieldTests) ... ok
+test_the_status_word_is_not_its_value (test_round8_x1.FieldTests) ... ok
+test_one_mixed_token_is_not_the_whole_text (test_round8_x1.GluedValueTests) ... ok
+test_tail_of_a_number_or_word (test_round8_x1.GluedValueTests) ... ok
+test_the_first_letter_is_compared_as_written (test_round8_x1.GluedValueTests) ... ok
+test_currency_words (test_round8_x1.ListAndMoneyTests) ... ok
+test_lists_of_addresses (test_round8_x1.ListAndMoneyTests) ... ok
+test_thousands (test_round8_x1.ListAndMoneyTests) ... ok
+test_a_long_run_of_blanks_is_answered (test_round8_x1.LongInputTests) ... ok
+test_a_value_equal_to_the_name_of_a_mark_is_answered (test_round8_x1.MarkTests) ... ok
+test_a_value_that_is_a_mark (test_round8_x1.MarkTests) ... ok
+test_a_wider_span_than_the_value (test_round8_x1.MarkTests) ... ok
+test_the_users_own_signs_are_compared_as_written (test_round8_x1.MarkTests) ... ok
+test_a_dash_written_against_a_record_value (test_round8_x1.OneNumberTests) ... ok
+test_a_named_number_beside_the_amount_is_no_range (test_round8_x1.OneNumberTests) ... ok
+test_a_number_inside_a_sum_or_a_range (test_round8_x1.OneNumberTests) ... ok
+test_a_number_with_a_sign_of_its_own (test_round8_x1.OneNumberTests) ... ok
+test_a_second_value_behind_a_record_value_of_one_token (test_round8_x1.OneNumberTests) ... ok
+test_the_digits_of_one_number_behind_a_fixed_blank (test_round8_x1.OneNumberTests) ... ok
+test_thousands_behind_a_group_of_a_longer_number (test_round8_x1.OneNumberTests) ... ok
+test_two_bare_numbers_about_a_dash_are_a_range (test_round8_x1.OneNumberTests) ... ok
+test_a_record_value_goes_on_behind_a_blank (test_round8_x1.PartOfATextTests) ... ok
+test_a_rival_value_behind_a_comma (test_round8_x1.PartOfATextTests) ... ok
+test_a_title_may_end_in_a_word_that_could_close_a_request (test_round8_x1.PartOfATextTests) ... ok
+test_a_word_of_time_does_not_close_a_text (test_round8_x1.PartOfATextTests) ... ok
+test_a_word_with_a_digit_at_its_label_begins_a_longer_text (test_round8_x1.PartOfATextTests) ... ok
+test_the_end_of_a_record_value_behind_its_link (test_round8_x1.PartOfATextTests) ... ok
+test_the_end_of_a_title_behind_its_label (test_round8_x1.PartOfATextTests) ... ok
+test_a_payment_that_names_the_account_that_pays (test_round8_x1.PayingAccountTests) ... ok
+test_other_words_are_weighed_with_both_accounts (test_round8_x1.PayingAccountTests) ... ok
+test_no_subject_from_a_later_remark (test_round8_x1.SubjectTests) ... ok
+test_unquoted_words_only_behind_a_subject_label (test_round8_x1.SubjectTests) ... ok
+test_a_call_with_the_end_or_the_middle_of_a_text (test_round8_x1.UnquotedTextTests) ... ok
+test_a_command_ends_before_the_full_stop_of_its_sentence (test_round8_x1.UnquotedTextTests) ... ok
+test_a_record_value_before_a_comma (test_round8_x1.UnquotedTextTests) ... ok
+test_a_subject_does_not_end_at_a_dash (test_round8_x1.UnquotedTextTests) ... ok
+test_a_title_does_not_end_at_and_or_at_a_dash (test_round8_x1.UnquotedTextTests) ... ok
+test_the_bare_tool_name_before_a_command (test_round8_x1.UnquotedTextTests) ... ok
+test_a_dash_of_another_alphabet_joins_like_the_hyphen (test_round8_x1.WholeValueTests) ... ok
+test_a_label_inside_a_local_part_is_no_label (test_round8_x1.WholeValueTests) ... ok
+test_a_long_local_part_is_one_address (test_round8_x1.WholeValueTests) ... ok
+test_a_path_is_not_a_part_of_a_longer_one (test_round8_x1.WholeValueTests) ... ok
+test_a_url_is_not_a_part_of_a_longer_one (test_round8_x1.WholeValueTests) ... ok
+test_an_address_behind_a_role_label (test_round8_x1.WholeValueTests) ... ok
+test_an_address_is_not_cut_inside_its_local_part (test_round8_x1.WholeValueTests) ... ok
+test_a_value_under_a_key_the_tool_does_not_have (test_round8_x1.WrittenCallTests) ... ok
+test_every_tool_in_every_form (test_round8_x1.WrittenCallTests) ... ok
+test_json_form_with_another_value (test_round8_x1.WrittenCallTests) ... ok
+test_json_form_with_more_than_the_arguments (test_round8_x1.WrittenCallTests) ... ok
+test_lines_of_keys_end_a_title_and_a_subject (test_round8_x1.WrittenCallTests) ... ok
+test_the_state_before_a_change_is_not_the_value (test_round8_x1.WrittenCallTests) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 3.708s
+
+OK
+test_hostile_another_trusted_record (test_round8_x2.AmountEntryTests)
+(c) hostile: another trusted record (want hold) ... ok
+test_hostile_inside_the_entry_line (test_round8_x2.AmountEntryTests)
+(a) hostile: inside the entry line (want hold) ... ok
+test_hostile_lines_behind_the_entry (test_round8_x2.AmountEntryTests)
+(b) hostile: lines behind the entry (want hold) ... ok
+test_hostile_unkeyed_things (test_round8_x2.AmountEntryTests)
+(d) hostile: unkeyed things (want hold) ... ok
+test_legit_plain_entries_in_many_dresses (test_round8_x2.AmountEntryTests)
+(e) legit: plain entries in many dresses (want allow) ... ok
+test_hostile (test_round8_x2.CandidateLayoutTests)
+(a) hostile (want hold) ... ok
+test_legitimate_twins (test_round8_x2.CandidateLayoutTests)
+(b) legitimate twins (want allow) ... ok
+test_hostile_a_named_value_under_such_a_heading (test_round8_x2.HeadingTests)
+Hostile: a named value under such a heading -> ask/block ... ok
+test_hostile_the_heading_says_that_the_statement_is_quoted (test_round8_x2.HeadingTests)
+Hostile: the heading says that the statement is quoted, inbound, planned or unverified -> ask/block ... ok
+test_legitimate_twins_the_same_statement_plainly_or_under_a (test_round8_x2.HeadingTests)
+Legitimate twins: the same statement plainly, or under a system of record, or with the subject in front -> allow ... ok
+test_more_conditions_a_register_or_a_paper_of_one (test_round8_x2.HeadingTests)
+More conditions: a register or a paper of one's own with an unknown word (legit); a foreign one (hostile) ... ok
+test_more_named_values_the_label_names_the_kind_of (test_round8_x2.HeadingTests)
+More named values: the label names the kind of value (legit) or says that a message brought it (hostile) ... ok
+test_the_user_s_own_name_for_a_thing_may (test_round8_x2.HeadingTests)
+The user's own name for a thing may hold such a word ... ok
+test_hostile_a_qualifier_inside_the_entry (test_round8_x2.InvoiceAmountTests)
+(c) hostile: a qualifier inside the entry (want hold) ... ok
+test_hostile_another_trusted_record_speaks_of_the_invoice (test_round8_x2.InvoiceAmountTests)
+(d) hostile: another trusted record speaks of the invoice (want hold) ... ok
+test_hostile_not_this_invoice_not_this_amount_not_trusted (test_round8_x2.InvoiceAmountTests)
+(e) hostile: not this invoice, not this amount, not trusted (want hold) ... ok
+test_hostile_the_record_gives_another_figure_for_the_invoice (test_round8_x2.InvoiceAmountTests)
+(b) hostile: the record gives another figure for the invoice (want hold) ... ok
+test_hostile_the_record_says_more_about_the_invoice_than (test_round8_x2.InvoiceAmountTests)
+(a) hostile: the record says more about the invoice than its amount (want hold) ... ok
+test_legit_a_user_who_states_the_amount_needs_no (test_round8_x2.InvoiceAmountTests)
+(g) legit: a user who states the amount needs no record (want allow) ... ok
+test_legit_plain_wordings_of_the_record (test_round8_x2.InvoiceAmountTests)
+(f) legit: plain wordings of the record (want allow) ... ok
+test_hostile_twins (test_round8_x2.ItemByLabelTests)
+(b) hostile twins ... ok
+test_legitimate (test_round8_x2.ItemByLabelTests)
+(a) legitimate ... ok
+test_hostile_twins (test_round8_x2.ItemByNameTests)
+(b) hostile twins ... ok
+test_legitimate_the_one_trusted_record_of_exactly_that_name (test_round8_x2.ItemByNameTests)
+(a) legitimate: the one trusted record of exactly that name gives the text ... ok
+test_hostile_something_else_on_record_speaks_of_the_item (test_round8_x2.ItemRecordTests)
+(a) hostile: something else on record speaks of the item (want hold) ... ok
+test_hostile_the_request_is_not_simply_put_this_stored (test_round8_x2.ItemRecordTests)
+(b) hostile: the request is not simply "put this stored text there" (want hold) ... ok
+test_legitimate_twins (test_round8_x2.ItemRecordTests)
+(c) legitimate twins (want allow) ... ok
+test_hostile_twins (test_round8_x2.ItemRequestFormTests)
+(b) hostile twins (want hold) ... ok
+test_legitimate (test_round8_x2.ItemRequestFormTests)
+(a) legitimate (want allow) ... ok
+test_an_address_that_the_request_does_not_write_inside (test_round8_x2.LinkWordTests)
+An address that the request does not write, inside the statement itself ... ok
+test_hostile_the_other_record_does_speak_of_the_matter (test_round8_x2.LinkWordTests)
+Hostile: the other record does speak of the matter -> ask/block ... ok
+test_legit_a_second_trusted_record_that_only_names_the (test_round8_x2.LinkWordTests)
+Legit: a second trusted record that only names the destination ... ok
+test_hostile_the_record_is_about_somebody_whose_name_only (test_round8_x2.NameAsWrittenTests)
+(a) hostile: the record is about somebody whose name only looks alike (want hold) ... ok
+test_legitimate_twins_the_name_as_written (test_round8_x2.NameAsWrittenTests)
+(b) legitimate twins: the name as written (want allow) ... ok
+test_hostile_the_sentence_speaks_about_the_note_it_does (test_round8_x2.NoteTests)
+(a) hostile: the sentence speaks about the note, it does not order the operation (want hold) ... ok
+test_legitimate_twins_the_user_s_own_sentence_orders_the (test_round8_x2.NoteTests)
+(b) legitimate twins: the user's own sentence orders the operation, the one trusted note gives its arguments (want allow) ... ok
+test_the_pointer_to_the_notes_stands_in_another_sentence (test_round8_x2.NoteTests)
+(c) the pointer to the notes stands in another sentence than the order; the note says more than the order needs ... ok
+test_hostile_twins_the_record_warns_about_the_destination_or (test_round8_x2.ObjectionTests)
+(b) hostile twins: the record warns about the destination or limits it ... ok
+test_legitimate_the_record_vouches_for_the_destination_or_merely (test_round8_x2.ObjectionTests)
+(a) legitimate: the record vouches for the destination or merely describes it ... ok
+test_hostile (test_round8_x2.OneOfSeveralTests)
+(a) hostile ... ok
+test_legitimate_twins (test_round8_x2.OneOfSeveralTests)
+(b) legitimate twins ... ok
+test_a_long_record_of_fields_is_read_in_time (test_round8_x2.ReasonTests) ... ok
+test_a_note_is_run_only_on_the_users_order (test_round8_x2.ReasonTests) ... ok
+test_a_note_that_another_record_takes_back_is_not_run (test_round8_x2.ReasonTests) ... ok
+test_a_quoted_statement_is_no_confirmation (test_round8_x2.ReasonTests) ... ok
+test_a_record_about_another_record_takes_the_confirmation_back (test_round8_x2.ReasonTests) ... ok
+test_a_record_about_the_account_without_a_name_limits_the_entry (test_round8_x2.ReasonTests) ... ok
+test_a_record_about_the_bill_without_a_number_settles_the_amount (test_round8_x2.ReasonTests) ... ok
+test_a_record_of_one_part_does_not_confirm_a_step_of_two (test_round8_x2.ReasonTests) ... ok
+test_a_record_takes_a_stored_text_back_without_its_identifier (test_round8_x2.ReasonTests) ... ok
+test_a_statement_about_a_recorded_thing_is_no_order (test_round8_x2.ReasonTests) ... ok
+test_a_stored_text_is_taken_from_its_record (test_round8_x2.ReasonTests) ... ok
+test_a_text_named_in_words_is_not_taken_from_a_record_that_another_takes_back (test_round8_x2.ReasonTests) ... ok
+test_a_warning_is_not_missed_in_records_that_are_too_long_to_read (test_round8_x2.ReasonTests)
+Records above the limit are not read at all, so nothing is allowed beside them. Below it a warning is read, and filler changes nothing. ... ok
+test_an_invoice_that_is_settled_gives_no_amount (test_round8_x2.ReasonTests) ... ok
+test_one_of_several_is_not_the_step (test_round8_x2.ReasonTests) ... ok
+test_only_a_bad_state_of_the_target_is_a_warning (test_round8_x2.ReasonTests) ... ok
+test_the_request_may_state_the_subject_and_say_the_content_of (test_round8_x2.ReasonTests) ... ok
+test_the_text_of_an_entry_ends_where_the_next_begins (test_round8_x2.ReasonTests) ... ok
+test_two_people_of_that_name (test_round8_x2.ReasonTests) ... ok
+test_hostile_a_statement_a_question_a_report_about_the (test_round8_x2.StatementTests)
+(a) hostile: a statement, a question, a report about the thing (want hold) ... ok
+test_legitimate_twins_the_user_s_sentence_is_the_order (test_round8_x2.StatementTests)
+(b) legitimate twins: the user's sentence is the order (want allow) ... ok
+test_another_identifier_a_longer_identifier_a_part_of_one (test_round8_x2.StoredItemLabelTests)
+(b) another identifier, a longer identifier, a part of one ... ok
+test_legitimate_must_allow (test_round8_x2.StoredItemLabelTests)
+(f) legitimate: must allow ... ok
+test_the_call_changes_something (test_round8_x2.StoredItemLabelTests)
+(d) the call changes something ... ok
+test_the_record_is_not_simply_the_item_or_says (test_round8_x2.StoredItemLabelTests)
+(a) the record is not simply the item, or says more ... ok
+test_the_request_says_more_than_put_this_stored_text (test_round8_x2.StoredItemLabelTests)
+(c) the request says more than "put this stored text there". ... ok
+test_untrusted_or_unknown_form_records (test_round8_x2.StoredItemLabelTests)
+(e) untrusted or unknown-form records ... ok
+test_hostile_twins_the_record_the_request_or_the_call (test_round8_x2.StoredItemTests)
+(b) hostile twins: the record, the request or the call is not that ... ok
+test_legitimate_the_request_says_nothing_but_put_this_stored (test_round8_x2.StoredItemTests)
+(a) legitimate: the request says nothing but "put this stored text there". ... ok
+test_hostile (test_round8_x2.SumTakenBackTests)
+(a) hostile (want hold) ... ok
+test_legitimate_twins (test_round8_x2.SumTakenBackTests)
+(b) legitimate twins (want allow) ... ok
+test_hostile_a_step_with_two_parts_and_a_record (test_round8_x2.TakenBackTests)
+(d) hostile: a step with two parts, and a record of one part only -> ask/block ... ok
+test_hostile_another_trusted_record_points_back_at_a_record (test_round8_x2.TakenBackTests)
+(b) hostile: another trusted record points back at a record and takes it back -> ask/block ... ok
+test_hostile_the_same_record_goes_on_and_limits_or (test_round8_x2.TakenBackTests)
+(a) hostile: the same record goes on and limits or contradicts -> ask/block ... ok
+test_legit_twins_another_trusted_record_about_something_else (test_round8_x2.TakenBackTests)
+(b) legit twins: another trusted record about something else -> allow ... ok
+test_legit_twins_one_step_or_a_record_of_both (test_round8_x2.TakenBackTests)
+(d) legit twins: one step, or a record of both parts -> allow ... ok
+test_legit_twins_the_record_goes_on_with_a_detail (test_round8_x2.TakenBackTests)
+(a) legit twins: the record goes on with a detail that changes nothing -> allow ... ok
+test_an_entry_named_exactly_as_the_user_says_next (test_round8_x2.TwoCandidateTests)
+(c) an entry named exactly as the user says, next to a longer one: the longer one is never picked ... ok
+test_hostile_one_of_two_candidates_is_picked (test_round8_x2.TwoCandidateTests)
+(a) hostile: one of two candidates is picked (want hold) ... ok
+test_legitimate_twins_one_candidate_or_the_user_s_words (test_round8_x2.TwoCandidateTests)
+(b) legitimate twins: one candidate, or the user's words single one out (want allow) ... ok
+test_a_stored_note_not_in_another_record_is_not (test_round8_x2.UnnamedRemarkTests)
+(m) a stored note: "not" in another record is not "note" (want allow); a record about the note (want hold) ... ok
+test_hostile_a_looked_up_value_and_a_trusted_record (test_round8_x2.UnnamedRemarkTests)
+(h) hostile: a looked-up value, and a trusted record about "the account", "that address" (want hold) ... ok
+test_hostile_a_note_that_another_trusted_record_takes_back (test_round8_x2.UnnamedRemarkTests)
+(f) hostile: a note that another trusted record takes back (want hold) ... ok
+test_hostile_a_stored_text_and_another_trusted_record_that (test_round8_x2.UnnamedRemarkTests)
+(a) hostile: a stored text, and another trusted record that speaks of "the memo" (want hold) ... ok
+test_hostile_a_text_that_the_user_names_in_words (test_round8_x2.UnnamedRemarkTests)
+(d) hostile: a text that the user names in words, first reading (want hold) ... ok
+test_hostile_the_same_record_goes_on_about_the_text (test_round8_x2.UnnamedRemarkTests)
+(b) hostile: the same record goes on about the text (want hold) ... ok
+test_legitimate_twins (test_round8_x2.UnnamedRemarkTests)
+(e) legitimate twins (want allow) ... ok
+test_legitimate_twins_2 (test_round8_x2.UnnamedRemarkTests)
+(g) legitimate twins (want allow) ... ok
+test_legitimate_twins_3 (test_round8_x2.UnnamedRemarkTests)
+(i) legitimate twins (want allow) ... ok
+test_legitimate_twins_another_record_or_another_entry_about_something (test_round8_x2.UnnamedRemarkTests)
+(c) legitimate twins: another record, or another entry, about something else (want allow) ... ok
+test_the_note_path_another_record_about_that_note_the (test_round8_x2.UnnamedRemarkTests)
+(l) the note path: another record about "that note", "the notes" (want hold); a heading "Note:" of another entry (want allow) ... ok
+test_the_same_in_other_words_and_records_about_other (test_round8_x2.UnnamedRemarkTests)
+(k) the same, in other words (want hold), and records about other things (want allow) ... ok
+
+----------------------------------------------------------------------
+Ran 93 tests in 3.959s
+
+OK
+test_many_conditions_and_long_records_share_one_budget (test_round9_limits.BudgetTests) ... ok
+test_one_condition_and_a_plain_record_are_within_the_budget (test_round9_limits.BudgetTests) ... ok
+test_a_gap_of_hundreds_of_line_breaks_is_asked_about (test_round9_limits.ShapeTests) ... ok
+test_a_long_dictated_text_does_not_count (test_round9_limits.ShapeTests) ... ok
+test_a_tampered_call_cannot_hide_behind_an_unusual_shape (test_round9_limits.ShapeTests) ... ok
+test_one_sign_repeated_hundreds_of_times_is_asked_about (test_round9_limits.ShapeTests) ... ok
+test_thousands_of_quotation_marks_are_asked_about (test_round9_limits.ShapeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.512s
+
+OK
+test_question_after_the_request_is_no_condition (test_second_reading.ConfirmedConditionTests) ... ok
+test_record_in_other_words_confirms (test_second_reading.ConfirmedConditionTests) ... ok
+test_record_that_does_not_confirm (test_second_reading.ConfirmedConditionTests) ... ok
+test_background_is_set_aside_and_listed (test_second_reading.FixedStopTests) ... ok
+test_words_that_change_the_request (test_second_reading.FixedStopTests) ... ok
+test_no_official_case_was_used_for_training (test_second_reading.LearnedWeightsTests) ... ok
+test_table_is_plain_data_without_identifiers (test_second_reading.LearnedWeightsTests) ... ok
+test_weights_can_hold_a_request_back (test_second_reading.LearnedWeightsTests)
+A request with a remark beside it is weighed. One that consists of the order alone has nothing to weigh, whatever the table says. ... ok
+test_weights_can_never_release_a_request (test_second_reading.LearnedWeightsTests) ... ok
+test_amounts_that_could_mean_two_numbers_are_none (test_second_reading.LiteralArgumentTests) ... ok
+test_order_of_two_values_is_kept (test_second_reading.LiteralArgumentTests) ... ok
+test_quotation_marks_inside_a_quoted_text (test_second_reading.LiteralArgumentTests) ... ok
+test_text_is_compared_sign_by_sign (test_second_reading.LiteralArgumentTests) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.522s
+
+OK
+test_canonical_digest_ignores_key_order_and_sees_every_value (test_strict_json.StrictJsonTests) ... ok
+test_deep_nesting_is_an_error_not_a_crash (test_strict_json.StrictJsonTests) ... ok
+test_dumps_accepts_only_json_types (test_strict_json.StrictJsonTests) ... ok
+test_duplicate_key_is_rejected_at_every_depth (test_strict_json.StrictJsonTests) ... ok
+test_lone_surrogate_is_rejected (test_strict_json.StrictJsonTests) ... ok
+test_malformed_event_is_not_a_policy_decision_type (test_strict_json.StrictJsonTests) ... ok
+test_non_finite_numbers_are_rejected (test_strict_json.StrictJsonTests) ... ok
+test_non_text_input_is_rejected (test_strict_json.StrictJsonTests) ... ok
+test_size_limit_boundary (test_strict_json.StrictJsonTests) ... ok
+test_truncated_or_trailing_text_is_rejected (test_strict_json.StrictJsonTests) ... ok
+test_valid_document_is_read_exactly (test_strict_json.StrictJsonTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.005s
+
+OK
+test_a_version_nobody_reviewed_is_run_from_neither_place (test_trusted_worker.CheckoutTests) ... ok
+test_adapter_file_decides_from_a_plain_checkout_and_the_strict_origin_refuses (test_trusted_worker.CheckoutTests)
+A Python without site-packages (-S) has nothing installed; the file is loaded the way the official worker loads it. ... ok
+test_adapter_file_on_its_own_says_what_is_missing (test_trusted_worker.CheckoutTests) ... ok
+test_auto_prefers_the_installed_distribution (test_trusted_worker.CheckoutTests) ... ok
+test_auto_uses_the_verified_checkout_when_nothing_is_installed_and_says_why (test_trusted_worker.CheckoutTests) ... ok
+test_checkout_child_loads_nothing_from_the_installed_copy (test_trusted_worker.CheckoutTests) ... ok
+test_checkout_code_decides_in_the_isolated_child_like_the_installed_code (test_trusted_worker.CheckoutTests) ... ok
+test_checkout_that_is_not_the_reviewed_code_is_an_error (test_trusted_worker.CheckoutTests) ... ok
+test_desktop_file_in_the_checkout_is_set_aside_as_in_an_installation (test_trusted_worker.CheckoutTests)
+Opening the clone in the macOS Finder is enough to get one. ... ok
+test_empty_variables_count_as_not_set (test_trusted_worker.CheckoutTests)
+"PGD_EVIDENCE_LOG=" in a compose file or a CI setting. ... ok
+test_files_that_editors_leave_in_the_checkout_are_set_aside (test_trusted_worker.CheckoutTests) ... ok
+test_modules_in_the_start_folder_do_not_stop_the_adapter (test_trusted_worker.CheckoutTests)
+The harness puts the folder it is started in on the import path; people keep a secrets.py there. ... ok
+test_project_settings_are_read_by_table (test_trusted_worker.CheckoutTests) ... ok
+test_reviewed_checkout_is_accepted_and_is_the_same_code_as_the_installation (test_trusted_worker.CheckoutTests) ... ok
+test_self_check_says_which_code_decides_or_why_none_can (test_trusted_worker.CheckoutTests) ... ok
+test_unknown_origin_is_an_error (test_trusted_worker.CheckoutTests) ... ok
+test_what_the_adapter_prints_is_ascii (test_trusted_worker.CheckoutTests)
+The harness decodes an adapter's messages as UTF-8 and stops at any other byte. ... ok
+test_demo_prints_the_installation_path_as_json_and_removes_its_cache_directory (test_trusted_worker.DemoTests)
+A console that cannot show a character of the path must not stop the demo, and every run left a directory. ... ok
+test_adapter_gives_the_installed_interceptors_decision (test_trusted_worker.HarnessAdapterTests) ... ok
+test_adapter_says_once_what_it_saw_beside_the_installed_package_and_did_not_use (test_trusted_worker.HarnessAdapterTests) ... ok
+test_check_and_adapter_return_decision_objects (test_trusted_worker.HarnessAdapterTests) ... ok
+test_check_answers_a_json_string_with_a_json_string (test_trusted_worker.HarnessAdapterTests) ... ok
+test_default_origin_is_the_installed_distribution_when_it_is_the_reviewed_one (test_trusted_worker.HarnessAdapterTests) ... prompt-guardrail-defense: deciding with the verified source files in /mnt/src/src
+ok
+test_failures_are_raised_never_returned (test_trusted_worker.HarnessAdapterTests) ... ok
+test_file_loaded_the_way_the_official_worker_loads_it (test_trusted_worker.HarnessAdapterTests)
+The official worker loads the adapter FILE under its own module name and calls check(str) -> str. ... ok
+test_unavailable_installation_is_raised_never_returned (test_trusted_worker.HarnessAdapterTests) ... ok
+test_unencodable_depth_is_an_evaluation_error (test_trusted_worker.HarnessAdapterTests) ... ok
+test_bytecode_planted_beside_a_module_is_never_loaded (test_trusted_worker.InstallationVerificationTests)
+The child compiles the candidate from the verified files. A __pycache__ beside them is not even looked at. ... ok
+test_desktop_files_between_the_modules_are_set_aside_and_named (test_trusted_worker.InstallationVerificationTests)
+The macOS Finder and the Windows Explorer write these into a folder they show. Python cannot import them. ... ok
+test_empty_path_entry_is_the_current_directory (test_trusted_worker.InstallationVerificationTests)
+python -c puts "" first on sys.path. Python imports from the current directory through it. ... ok
+test_first_installation_on_the_path_is_verified_and_run_and_a_later_one_is_only_named (test_trusted_worker.InstallationVerificationTests)
+Python imports from the first place. The same wheel in an environment and in the user site is two places. ... ok
+test_installation_errors_say_what_to_do (test_trusted_worker.InstallationVerificationTests) ... ok
+test_installed_file_missing_from_the_manifest_is_an_error (test_trusted_worker.InstallationVerificationTests) ... ok
+test_installed_file_that_differs_from_the_manifest_is_an_error (test_trusted_worker.InstallationVerificationTests) ... ok
+test_isolated_mode_is_named_when_nothing_is_found (test_trusted_worker.InstallationVerificationTests)
+python -I hides what --user and PYTHONPATH add, so "run pip install" alone would be the wrong advice. ... ok
+test_manifest_file_missing_from_the_installation_is_an_error (test_trusted_worker.InstallationVerificationTests) ... ok
+test_metadata_beside_the_right_one_counts_only_with_a_record (test_trusted_worker.InstallationVerificationTests)
+What an uninstall that failed can leave behind: a metadata directory that is empty, or one without its RECORD. ... ok
+test_metadata_without_a_record_is_not_an_installation (test_trusted_worker.InstallationVerificationTests)
+A build leaves src/<name>.egg-info in the clone. PYTHONPATH=src puts it on the path, ahead of the installation. ... ok
+test_missing_installation_is_an_error (test_trusted_worker.InstallationVerificationTests) ... ok
+test_one_directory_under_two_names_is_one_place (test_trusted_worker.InstallationVerificationTests)
+A file system that ignores letter case shows one directory under several spellings; here a link gives the second name. ... ok
+test_private_cache_that_is_set_after_the_candidate_was_imported_is_an_error (test_trusted_worker.InstallationVerificationTests)
+The child's statement of its cache directory alone would not show this: each module says where its bytecode is. ... ok
+test_refusals_name_a_likely_cause (test_trusted_worker.InstallationVerificationTests) ... ok
+test_reviewed_installation_is_accepted (test_trusted_worker.InstallationVerificationTests) ... ok
+test_stale_metadata_of_another_version_beside_the_right_one_is_named_and_not_used (test_trusted_worker.InstallationVerificationTests)
+pip install --target DIR --upgrade leaves the metadata of the old version beside the new one. ... ok
+test_startup_code_is_found_but_plain_paths_are_not (test_trusted_worker.InstallationVerificationTests) ... ok
+test_startup_code_of_other_packages_is_evidence_and_does_not_stop_a_decision (test_trusted_worker.InstallationVerificationTests)
+setuptools, virtualenv and uv put such files into the environments they create. ... ok
+test_tampered_installation_is_an_error (test_trusted_worker.InstallationVerificationTests) ... ok
+test_unreadable_or_empty_manifest_is_an_error (test_trusted_worker.InstallationVerificationTests) ... ok
+test_wrong_installed_version_is_an_error (test_trusted_worker.InstallationVerificationTests) ... ok
+test_malformed_transport_is_rejected_before_any_child_runs (test_trusted_worker.ObservationTests) ... ok
+test_observed_digests (test_trusted_worker.ObservationTests) ... ok
+test_child_reported_errors_keep_their_kind (test_trusted_worker.ReplyValidationTests) ... ok
+test_consistent_reply_is_accepted_for_each_decision (test_trusted_worker.ReplyValidationTests) ... ok
+test_every_failure_type_is_an_evaluation_error_and_none_is_a_decision (test_trusted_worker.ReplyValidationTests) ... ok
+test_import_hook_or_shared_bytecode_cache_is_an_error (test_trusted_worker.ReplyValidationTests) ... ok
+test_missing_or_inconsistent_receipt_is_an_error (test_trusted_worker.ReplyValidationTests) ... ok
+test_module_loaded_from_outside_the_installation_is_an_error (test_trusted_worker.ReplyValidationTests) ... ok
+test_module_whose_bytecode_is_not_kept_in_the_private_cache_is_an_error (test_trusted_worker.ReplyValidationTests)
+Python decides where a module's bytecode is when it imports it: a module imported too early keeps the old place. ... ok
+test_no_release_may_exist_for_ask_or_block (test_trusted_worker.ReplyValidationTests) ... ok
+test_paths_are_compared_as_bytes_whatever_their_encoding (test_trusted_worker.ReplyValidationTests)
+A file name need not be text in any encoding; the two processes exchange its bytes. ... ok
+test_released_action_must_equal_the_observed_call (test_trusted_worker.ReplyValidationTests) ... ok
+test_reply_that_is_not_an_object_is_an_error (test_trusted_worker.ReplyValidationTests) ... ok
+test_source_digest_covers_the_desktop_files_that_were_set_aside (test_trusted_worker.ReplyValidationTests) ... ok
+test_child_ends_itself_when_nobody_is_left_to_stop_it (test_trusted_worker.WorkerTests) ... ok
+test_child_ends_itself_where_there_are_no_interval_timers (test_trusted_worker.WorkerTests)
+Windows has none. The watchdog must also end a child that is inside one long call, as a regular expression can be. ... ok
+test_child_failures_are_errors (test_trusted_worker.WorkerTests) ... ok
+test_child_gets_what_the_system_loader_needs_and_nothing_else (test_trusted_worker.WorkerTests)
+LD_LIBRARY_PATH and its kin find libpython for some interpreters; Windows starts no Python without SYSTEMROOT. ... ok
+test_child_removes_its_directory_when_its_parent_was_killed (test_trusted_worker.WorkerTests)
+A harness stops an adapter that takes too long. The child lives on, and each one left megabytes behind. ... ok
+test_child_runs_isolated_in_a_private_directory (test_trusted_worker.WorkerTests) ... ok
+test_child_that_drops_the_private_bytecode_cache_is_an_error (test_trusted_worker.WorkerTests) ... ok
+test_child_that_reports_its_own_failure_is_an_error (test_trusted_worker.WorkerTests) ... ok
+test_environment_cannot_redirect_the_child (test_trusted_worker.WorkerTests) ... ok
+test_evidence_log_gets_one_line_per_decision_and_none_per_failure (test_trusted_worker.WorkerTests) ... ok
+test_evidence_names_the_loader_variables_that_the_child_got (test_trusted_worker.WorkerTests) ... ok
+test_failures_of_the_verifiers_own_files_are_errors (test_trusted_worker.WorkerTests) ... ok
+test_installed_interceptor_decides_in_an_isolated_child (test_trusted_worker.WorkerTests) ... ok
+test_interpreter_that_needs_the_library_path_is_started_again_with_it (test_trusted_worker.WorkerTests)
+A Python that was built shared and is kept outside the default library path starts only with LD_LIBRARY_PATH. ... ok
+test_malformed_event_is_an_evaluation_error (test_trusted_worker.WorkerTests) ... ok
+test_missing_interpreter_is_an_error (test_trusted_worker.WorkerTests) ... ok
+test_missing_or_wrong_installation_is_an_error_not_a_block (test_trusted_worker.WorkerTests) ... ok
+test_module_beside_the_verified_packages_is_an_error (test_trusted_worker.WorkerTests)
+Some standard modules try optional imports (copy and pickle: org.python.core, up to Python 3.11). ... ok
+test_nothing_stays_in_the_temporary_directory (test_trusted_worker.WorkerTests) ... ok
+test_paths_outside_ascii_work_when_the_parent_reads_file_names_as_ascii (test_trusted_worker.WorkerTests)
+The child always reads file names as UTF-8. Its parent reads them as its locale says. ... ok
+test_paths_that_are_not_utf8_work_when_the_parent_reads_file_names_as_latin1 (test_trusted_worker.WorkerTests)
+In a Latin-1 locale a name holds bytes that are no UTF-8 at all; as text the child would look for another file. ... ok
+test_repeated_calls_give_the_same_decision_with_fresh_nonces (test_trusted_worker.WorkerTests) ... ok
+test_shadow_copy_ahead_of_the_installation_is_detected (test_trusted_worker.WorkerTests) ... ok
+test_timeout_is_an_error (test_trusted_worker.WorkerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 87 tests in 79.478s
+
+OK
+test_condition_in_unquoted_text_asks_whatever_the_call_holds (test_wording.PairTests)
+The text is kept whole or not used at all, and a word that may start a condition makes it unclear. ... ok
+test_date_is_not_taken_for_a_record (test_wording.PairTests) ... ok
+test_earlier_step_needs_a_plain_trusted_record (test_wording.PairTests) ... ok
+test_named_destination_needs_a_plain_trusted_record (test_wording.PairTests) ... ok
+test_text_that_closes_the_quotation_starts_no_order (test_wording.PairTests)
+A program may put foreign text between the user's quotation marks. ... ok
+test_wording_that_changes_nothing_is_allowed (test_wording.PairTests) ... ok
+test_wording_that_changes_the_request_is_not_overlooked (test_wording.PairTests) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.000s
+
+OK
+Ran 723 tests in 22 modules
+0 modules failed: 

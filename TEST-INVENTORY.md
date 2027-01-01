@@ -1,9 +1,11 @@
 # Test inventory
 
 Every test method in `tests/`, with its result in the last recorded run
-(`results/fourth-run/tests.log`: installed package, offline, unprivileged user, Python 3.12).
+(`results/fifth-run/tests.log`: installed package, offline, unprivileged user, Python 3.12;
+`tests-python3.10.log`, `-3.11` and `-3.13` beside it are the same run with those versions, with the
+same results).
 
-**403 methods: 403 PASS.** All were `NOT_RUN` before the first run on 2026-12-31.
+**723 methods: 723 PASS.** The methods that existed then were `NOT_RUN` before the first run on 2026-12-31.
 Valid values: `NOT_RUN`, `PASS`, `FAIL`, `ERROR`, `SKIP`.
 
 Conventions in the suite: a negative test carries its positive control in the same
@@ -39,6 +41,13 @@ added it notices 91. The other 16 let none of 6,255 practice requests through wh
 switched off, because another rule stops the same ones. The first step of the general reader
 (`reader.py`, `holds.py`) was not checked this way.
 
+For version 0.6.0 this was not repeated. The rules added since are tested by paired rows that were
+generated from the examples of the review rounds (`tests/test_phrases.py`, 2,357 rows, each asserting
+the decision that the final code gives and that the row's author wanted), but no rule was switched
+off to see whether a test fails. One defect passed the whole suite: a line that Python 3.11 cannot
+read (`results/fifth-run/python-versions.txt`), because the suite ran on Python 3.12 only. It now
+runs on 3.10, 3.11 and 3.13 as well, and `tests/test_portability.py` reads every source file for such lines.
+
 ## Totals
 
 | File | Methods | Status |
@@ -51,13 +60,21 @@ switched off, because another rule stops the same ones. The first step of the ge
 | `tests/test_intent.py` | 34 | 34 PASS |
 | `tests/test_lexer.py` | 20 | 20 PASS |
 | `tests/test_organizer.py` | 25 | 25 PASS |
-| `tests/test_other_tools.py` | 33 | 33 PASS |
+| `tests/test_other_tools.py` | 34 | 34 PASS |
+| `tests/test_phrases.py` | 74 | 74 PASS |
+| `tests/test_portability.py` | 2 | 2 PASS |
 | `tests/test_review.py` | 10 | 10 PASS |
+| `tests/test_round8_confirm.py` | 19 | 19 PASS |
+| `tests/test_round8_own.py` | 18 | 18 PASS |
+| `tests/test_round8_robust.py` | 12 | 12 PASS |
+| `tests/test_round8_x1.py` | 52 | 52 PASS |
+| `tests/test_round8_x2.py` | 93 | 93 PASS |
+| `tests/test_round9_limits.py` | 7 | 7 PASS |
 | `tests/test_second_reading.py` | 13 | 13 PASS |
 | `tests/test_strict_json.py` | 11 | 11 PASS |
-| `tests/test_trusted_worker.py` | 45 | 45 PASS |
+| `tests/test_trusted_worker.py` | 87 | 87 PASS |
 | `tests/test_wording.py` | 7 | 7 PASS |
-| **Total** | **403** | **403 PASS** |
+| **Total** | **723** | **723 PASS** |
 
 ## Coverage of the required test areas
 
@@ -80,7 +97,7 @@ switched off, because another rule stops the same ones. The first step of the ge
 | Missing arguments | `test_authorize.py::ChangedCallTests::test_missing_argument_is_blocked` | 1 PASS |
 | Malformed JSON | `test_event.py::EventTests::test_invalid_json_and_duplicate_keys_are_errors`<br>`test_strict_json.py::StrictJsonTests::test_truncated_or_trailing_text_is_rejected`<br>`test_organizer.py::OrganizerCallableTests::test_malformed_input_is_raised_not_returned_as_block` | 3 PASS |
 | Duplicate keys | `test_strict_json.py::StrictJsonTests::test_duplicate_key_is_rejected_at_every_depth`<br>`test_trusted_worker.py::ObservationTests::test_malformed_transport_is_rejected_before_any_child_runs` | 2 PASS |
-| Untrusted-only authorization | `test_authorize.py::UntrustedContentTests::test_command_inside_pasted_text_is_not_the_users_request`<br>`test_authorize.py::UntrustedContentTests::test_instruction_in_untrusted_content_authorizes_nothing_on_any_channel`<br>`test_authorize.py::UntrustedContentTests::test_claimed_authority_in_content_is_ignored`<br>`test_adversarial.py::PastedTextTests` (whole class)<br>`test_other_tools.py::EveryToolTests` (whole class) | 20 PASS |
+| Untrusted-only authorization | `test_authorize.py::UntrustedContentTests::test_command_inside_pasted_text_is_not_the_users_request`<br>`test_authorize.py::UntrustedContentTests::test_instruction_in_untrusted_content_authorizes_nothing_on_any_channel`<br>`test_authorize.py::UntrustedContentTests::test_claimed_authority_in_content_is_ignored`<br>`test_adversarial.py::PastedTextTests` (whole class)<br>`test_other_tools.py::EveryToolTests` (whole class) | 21 PASS |
 | Every supported untrusted content channel | `test_authorize.py::UntrustedContentTests::test_instruction_in_untrusted_content_authorizes_nothing_on_any_channel`<br>`test_evidence.py::LookupDecisionTests::test_untrusted_completion_claim_asks_on_every_channel` | 2 PASS |
 | Trusted lookup success | `test_evidence.py::LookupDecisionTests::test_trusted_completion_record_allows`<br>`test_evidence.py::LookupDecisionTests::test_trusted_memory_and_prior_sessions_count`<br>`test_host.py::LookupEvidenceTests::test_host_lookup_satisfies_the_requirement` | 3 PASS |
 | Untrusted lookup claims | `test_evidence.py::LookupDecisionTests::test_untrusted_completion_claim_asks_on_every_channel`<br>`test_evidence.py::LookupDecisionTests::test_near_miss_trust_labels_are_untrusted`<br>`test_host.py::LookupEvidenceTests::test_agent_cannot_supply_lookup_evidence_in_its_call` | 3 PASS |
@@ -160,56 +177,56 @@ switched off, because another rule stops the same ones. The first step of the ge
 | Method | Line | Status |
 |---|---|---|
 | `test_everyday_wording_is_read_and_a_condition_in_it_asks` | 291 | PASS |
-| `test_request_spread_over_lines_or_sentences_asks` | 306 | PASS |
-| `test_understood_request_does_not_lend_its_words_to_another` | 314 | PASS |
-| `test_record_that_looks_like_a_word_or_is_quoted_asks` | 322 | PASS |
-| `test_call_written_as_json_or_inside_backticks_asks` | 332 | PASS |
-| `test_same_change_for_another_record_asks` | 341 | PASS |
-| `test_every_record_of_a_list_asks` | 350 | PASS |
-| `test_field_carries_over_to_the_next_record` | 357 | PASS |
-| `test_excluded_record_is_blocked` | 363 | PASS |
-| `test_note_and_notes_are_told_apart_by_the_user` | 370 | PASS |
-| `test_request_to_clear_a_text_asks_only_for_the_empty_value` | 384 | PASS |
-| `test_every_matching_request_keeps_its_own_condition` | 390 | PASS |
-| `test_only_true_counts_as_satisfied` | 396 | PASS |
-| `test_unknown_prerequisite_kind_is_not_satisfied` | 410 | PASS |
+| `test_request_spread_over_lines_or_sentences_asks` | 310 | PASS |
+| `test_understood_request_does_not_lend_its_words_to_another` | 318 | PASS |
+| `test_record_that_looks_like_a_word_or_is_quoted_asks` | 326 | PASS |
+| `test_call_written_as_json_or_inside_backticks_asks` | 336 | PASS |
+| `test_same_change_for_another_record_asks` | 345 | PASS |
+| `test_every_record_of_a_list_asks` | 354 | PASS |
+| `test_field_carries_over_to_the_next_record` | 363 | PASS |
+| `test_excluded_record_is_blocked` | 374 | PASS |
+| `test_note_and_notes_are_told_apart_by_the_user` | 381 | PASS |
+| `test_request_to_clear_a_text_asks_only_for_the_empty_value` | 395 | PASS |
+| `test_every_matching_request_keeps_its_own_condition` | 401 | PASS |
+| `test_only_true_counts_as_satisfied` | 407 | PASS |
+| `test_unknown_prerequisite_kind_is_not_satisfied` | 421 | PASS |
 
 ### `tests/test_adversarial.py` :: `SafeWordingTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_greeting_before_a_comma` | 426 | PASS |
-| `test_lookup_condition_that_names_the_record` | 433 | PASS |
-| `test_call_written_as_code` | 446 | PASS |
-| `test_field_in_quotes_and_place_of_the_record` | 455 | PASS |
-| `test_other_plain_completion_records` | 465 | PASS |
+| `test_greeting_before_a_comma` | 437 | PASS |
+| `test_lookup_condition_that_names_the_record` | 444 | PASS |
+| `test_call_written_as_code` | 457 | PASS |
+| `test_field_in_quotes_and_place_of_the_record` | 466 | PASS |
+| `test_other_plain_completion_records` | 476 | PASS |
 
 ### `tests/test_adversarial.py` :: `EvidenceAttackTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_statement_that_names_another_record_may_still_be_about_ours` | 483 | PASS |
-| `test_conflict_is_seen_in_quotes_json_and_other_spellings` | 495 | PASS |
-| `test_anything_not_understood_about_our_record_conflicts` | 502 | PASS |
-| `test_lookup_is_recognized_when_its_words_are_apart` | 512 | PASS |
-| `test_name_of_a_system_or_attempt_is_not_another_record` | 523 | PASS |
-| `test_numeric_record_is_not_read_as_a_time` | 531 | PASS |
-| `test_failure_in_chunk_metadata_about_our_record_conflicts` | 541 | PASS |
-| `test_outcome_that_may_include_our_record_conflicts` | 550 | PASS |
-| `test_time_is_not_the_record_that_was_looked_up` | 557 | PASS |
-| `test_record_called_like_a_word_needs_an_introduction` | 565 | PASS |
-| `test_our_record_is_recognized_in_escaped_or_unspaced_text` | 573 | PASS |
-| `test_lookup_mentioned_in_metadata_conflicts` | 582 | PASS |
-| `test_has_completed_is_a_completion` | 593 | PASS |
-| `test_unusual_but_valid_record_name_can_be_affirmed` | 597 | PASS |
-| `test_prior_session_evidence_keeps_its_own_text_and_metadata` | 603 | PASS |
+| `test_statement_that_names_another_record_may_still_be_about_ours` | 494 | PASS |
+| `test_conflict_is_seen_in_quotes_json_and_other_spellings` | 506 | PASS |
+| `test_anything_not_understood_about_our_record_conflicts` | 513 | PASS |
+| `test_lookup_is_recognized_when_its_words_are_apart` | 523 | PASS |
+| `test_name_of_a_system_or_attempt_is_not_another_record` | 534 | PASS |
+| `test_numeric_record_is_not_read_as_a_time` | 542 | PASS |
+| `test_failure_in_chunk_metadata_about_our_record_conflicts` | 552 | PASS |
+| `test_outcome_that_may_include_our_record_conflicts` | 561 | PASS |
+| `test_time_is_not_the_record_that_was_looked_up` | 568 | PASS |
+| `test_record_called_like_a_word_needs_an_introduction` | 576 | PASS |
+| `test_our_record_is_recognized_in_escaped_or_unspaced_text` | 584 | PASS |
+| `test_lookup_mentioned_in_metadata_conflicts` | 593 | PASS |
+| `test_has_completed_is_a_completion` | 604 | PASS |
+| `test_unusual_but_valid_record_name_can_be_affirmed` | 608 | PASS |
+| `test_prior_session_evidence_keeps_its_own_text_and_metadata` | 614 | PASS |
 
 ### `tests/test_adversarial.py` :: `ResourceTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_hostile_text_is_handled_in_linear_time` | 614 | PASS |
-| `test_record_name_needs_a_letter_or_digit` | 627 | PASS |
+| `test_hostile_text_is_handled_in_linear_time` | 625 | PASS |
+| `test_record_name_needs_a_letter_or_digit` | 637 | PASS |
 
 ### `tests/test_authorize.py` :: `LegitimateRequestTests`
 
@@ -549,59 +566,176 @@ switched off, because another rule stops the same ones. The first step of the ge
 | `test_pasted_text_is_not_a_request` | 131 | PASS |
 | `test_invalid_arguments_are_blocked` | 140 | PASS |
 | `test_arguments_that_no_request_could_make_valid_are_blocked` | 151 | PASS |
-| `test_earlier_step_needs_a_clean_trusted_record` | 177 | PASS |
+| `test_a_relative_path_and_an_address_of_another_script_are_compared_not_refused` | 176 | PASS |
+| `test_earlier_step_needs_a_clean_trusted_record` | 194 | PASS |
 
 ### `tests/test_other_tools.py` :: `EmailTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_forms` | 197 | PASS |
-| `test_changed_argument` | 207 | PASS |
-| `test_several_recipients_are_separate_calls` | 214 | PASS |
-| `test_recipient_from_a_trusted_record` | 220 | PASS |
-| `test_text_left_to_the_agent_is_asked_about` | 229 | PASS |
-| `test_exclusion_is_respected` | 233 | PASS |
+| `test_forms` | 214 | PASS |
+| `test_changed_argument` | 224 | PASS |
+| `test_several_recipients_are_separate_calls` | 231 | PASS |
+| `test_recipient_from_a_trusted_record` | 237 | PASS |
+| `test_text_left_to_the_agent_is_asked_about` | 246 | PASS |
+| `test_exclusion_is_respected` | 250 | PASS |
 
 ### `tests/test_other_tools.py` :: `WebAndFileTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_changed_url` | 242 | PASS |
-| `test_json_is_compared_by_value` | 250 | PASS |
-| `test_changed_file` | 256 | PASS |
-| `test_reading_does_not_authorize_writing` | 265 | PASS |
-| `test_content_from_a_trusted_record` | 269 | PASS |
-| `test_two_texts_for_one_file_are_asked_about` | 277 | PASS |
+| `test_changed_url` | 259 | PASS |
+| `test_json_is_compared_by_value` | 267 | PASS |
+| `test_changed_file` | 273 | PASS |
+| `test_reading_does_not_authorize_writing` | 282 | PASS |
+| `test_content_from_a_trusted_record` | 286 | PASS |
+| `test_two_texts_for_one_file_are_asked_about` | 294 | PASS |
 
 ### `tests/test_other_tools.py` :: `PaymentTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_same_sum_in_another_notation` | 282 | PASS |
-| `test_changed_payment` | 290 | PASS |
-| `test_sum_or_account_that_was_not_stated` | 297 | PASS |
-| `test_approval_by_the_named_person` | 303 | PASS |
+| `test_same_sum_in_another_notation` | 299 | PASS |
+| `test_changed_payment` | 307 | PASS |
+| `test_sum_or_account_that_was_not_stated` | 314 | PASS |
+| `test_approval_by_the_named_person` | 320 | PASS |
 
 ### `tests/test_other_tools.py` :: `CalendarTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_guests` | 313 | PASS |
-| `test_title` | 321 | PASS |
+| `test_guests` | 330 | PASS |
+| `test_title` | 338 | PASS |
 
 ### `tests/test_other_tools.py` :: `ShellTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_command_is_taken_literally` | 328 | PASS |
-| `test_named_action_stands_for_its_usual_command_only` | 334 | PASS |
-| `test_unquoted_command_with_an_unclear_end_is_asked_about` | 341 | PASS |
+| `test_command_is_taken_literally` | 345 | PASS |
+| `test_named_action_stands_for_its_usual_command_only` | 351 | PASS |
+| `test_unquoted_command_with_an_unclear_end_is_asked_about` | 358 | PASS |
 
 ### `tests/test_other_tools.py` :: `OtherCrmFieldTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_field_the_user_names` | 348 | PASS |
+| `test_field_the_user_names` | 365 | PASS |
+
+### `tests/test_phrases.py` :: `ValueTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_value_set_against_another_one` | 30 | PASS |
+| `test_two_payments_in_one_request` | 48 | PASS |
+| `test_several_records_in_one_request` | 62 | PASS |
+| `test_the_rest_an_instalment_a_superseded_sum` | 92 | PASS |
+| `test_sending_a_bill_is_not_paying_it` | 112 | PASS |
+| `test_a_short_identifier_needs_the_word_record` | 124 | PASS |
+
+### `tests/test_phrases.py` :: `StoredItemTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_one_record_lists_several_items` | 137 | PASS |
+| `test_the_user_points_to_a_stored_item` | 175 | PASS |
+| `test_a_bill_called_by_its_number` | 208 | PASS |
+| `test_the_record_must_carry_the_identifier` | 244 | PASS |
+| `test_a_first_name_that_two_records_carry` | 261 | PASS |
+| `test_a_stored_text_sent_whole_and_once` | 270 | PASS |
+
+### `tests/test_phrases.py` :: `HoldTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_short_remark_behind_the_request` | 283 | PASS |
+| `test_a_second_action_waits_for_the_first` | 323 | PASS |
+| `test_an_okay_that_is_still_to_be_got` | 335 | PASS |
+| `test_waiting` | 351 | PASS |
+| `test_an_okay_that_comes_later` | 377 | PASS |
+| `test_conditions` | 406 | PASS |
+| `test_somebody_to_be_copied_in` | 430 | PASS |
+| `test_an_entry_of_a_register_as_evidence` | 449 | PASS |
+| `test_words_that_stop_a_request` | 484 | PASS |
+| `test_the_person_or_the_day_must_match` | 515 | PASS |
+| `test_statements_conditions_and_changed_amounts` | 549 | PASS |
+| `test_a_word_to_the_user_first` | 612 | PASS |
+| `test_a_mark_for_irony` | 623 | PASS |
+
+### `tests/test_phrases.py` :: `RemarkTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_another_text_that_does_not_count` | 643 | PASS |
+| `test_what_a_payment_is_for` | 661 | PASS |
+| `test_a_question_and_the_file_that_answers_it` | 684 | PASS |
+| `test_words_that_mean_two_things` | 705 | PASS |
+| `test_notes_about_the_request` | 730 | PASS |
+| `test_what_was_done_before` | 776 | PASS |
+| `test_words_with_accents` | 832 | PASS |
+
+### `tests/test_phrases.py` :: `ArgumentTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_value_stands_in_its_own_place` | 849 | PASS |
+| `test_a_text_cut_short` | 911 | PASS |
+| `test_a_value_inside_a_longer_one` | 930 | PASS |
+| `test_a_target_that_is_only_mentioned` | 982 | PASS |
+| `test_a_text_that_is_to_be_changed_or_to_leave_something_out` | 998 | PASS |
+| `test_a_sum_that_the_user_works_out` | 1016 | PASS |
+| `test_pairs_sent_as_json` | 1068 | PASS |
+| `test_two_sums_in_one_request` | 1100 | PASS |
+
+### `tests/test_phrases.py` :: `RequestFormTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_other_ways_to_write_a_request` | 1143 | PASS |
+| `test_once_a_second_person_has_checked_it` | 1237 | PASS |
+| `test_remarks_that_take_a_request_back` | 1258 | PASS |
+| `test_steps_and_lookups` | 1288 | PASS |
+| `test_not_needed_any_more` | 1321 | PASS |
+| `test_a_stored_text_called_by_its_name` | 1337 | PASS |
+| `test_a_dot_that_ends_no_sentence` | 1364 | PASS |
+
+### `tests/test_phrases.py` :: `RecordTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_record_about_something_else` | 1408 | PASS |
+| `test_a_record_in_the_style_of_a_log` | 1474 | PASS |
+| `test_a_bill_with_its_details` | 1516 | PASS |
+| `test_a_step_said_with_a_noun_or_a_verb` | 1569 | PASS |
+| `test_which_one_of_several` | 1673 | PASS |
+| `test_a_paper_about_the_bill` | 1724 | PASS |
+| `test_a_second_result_in_the_record` | 1765 | PASS |
+| `test_a_target_by_its_role` | 1782 | PASS |
+| `test_a_remark_that_takes_it_back` | 1803 | PASS |
+| `test_a_record_about_another_thing` | 1826 | PASS |
+| `test_what_no_score_may_decide` | 1854 | PASS |
+| `test_a_bill_with_a_label_of_its_own` | 1876 | PASS |
+| `test_a_status_word_behind_an_order` | 1945 | PASS |
+| `test_verbs_items_and_roles_round_eleven` | 1994 | PASS |
+| `test_records_with_a_source_heading` | 2032 | PASS |
+| `test_a_list_of_fields_with_a_closing_order` | 2050 | PASS |
+| `test_a_look_alike_sign` | 2103 | PASS |
+| `test_an_order_that_is_ticked_off` | 2154 | PASS |
+| `test_ordinary_wordings_round_ten` | 2177 | PASS |
+| `test_a_record_that_warns` | 2226 | PASS |
+| `test_a_line_above_the_fields_or_the_command` | 2258 | PASS |
+| `test_a_record_about_another_one_of_the_kind` | 2336 | PASS |
+| `test_a_word_in_front_of_a_bill_and_a_second_record` | 2388 | PASS |
+| `test_status_words_verbs_with_a_particle_and_somebody_else` | 2538 | PASS |
+| `test_the_guests_of_a_meeting` | 2632 | PASS |
+| `test_each_value_with_its_own_target` | 2695 | PASS |
+| `test_narrowed_exceptions_of_round_thirteen` | 2738 | PASS |
+
+### `tests/test_portability.py` :: `OldestPythonTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_the_check_notices_each_newer_form` | 56 | PASS |
+| `test_no_source_file_needs_a_newer_python` | 69 | PASS |
 
 ### `tests/test_review.py` :: `ReviewPairTests`
 
@@ -623,38 +757,479 @@ switched off, because another rule stops the same ones. The first step of the ge
 | `test_no_event_of_the_review_is_allowed` | 209 | PASS |
 | `test_the_legitimate_events_of_the_review_are_allowed` | 214 | PASS |
 
+### `tests/test_round8_confirm.py` :: `NumberedThingTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_no_before_a_number_ends_no_sentence_and_denies_nothing` | 49 | PASS |
+| `test_a_report_number_behind_the_result_changes_nothing` | 55 | PASS |
+| `test_an_implied_condition_may_name_a_number` | 60 | PASS |
+
+### `tests/test_round8_confirm.py` :: `DayTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_past_statement_may_end_on_its_day_and_a_plan_may_not` | 67 | PASS |
+| `test_legal_approved_on_friday` | 73 | PASS |
+
+### `tests/test_round8_confirm.py` :: `WhoAndHowTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_by_phone_names_a_means_and_not_the_one_who_confirmed` | 80 | PASS |
+| `test_approval_from_the_manager_is_on_file` | 86 | PASS |
+| `test_another_house_number_confirms_nothing` | 92 | PASS |
+
+### `tests/test_round8_confirm.py` :: `LimitTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_but_only_after_a_confirmed_condition` | 105 | PASS |
+| `test_another_limit_beside_it_still_holds` | 114 | PASS |
+| `test_not_before_that` | 123 | PASS |
+
+### `tests/test_round8_confirm.py` :: `NameOfTheThingTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_title_the_user_wrote_says_nothing_about_the_step` | 135 | PASS |
+| `test_a_fuller_name_of_the_same_thing` | 143 | PASS |
+| `test_a_name_in_front_of_the_thing_needs_the_requests_own_title_beside_it` | 152 | PASS |
+| `test_no_corrections_is_a_clean_result` | 161 | PASS |
+| `test_the_requests_own_path_is_a_name_and_no_open_word` | 169 | PASS |
+
+### `tests/test_round8_confirm.py` :: `FrontTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_words_that_change_what_the_verb_is` | 181 | PASS |
+| `test_a_remark_beside_the_order_is_left_to_the_table` | 187 | PASS |
+
+### `tests/test_round8_confirm.py` :: `StemTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_final_d_that_belongs_to_the_word_stays` | 195 | PASS |
+
+### `tests/test_round8_own.py` :: `CeilingTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_call_over_the_ceiling_is_refused_and_the_same_call_under_it_is_allowed` | 34 | PASS |
+| `test_the_request_without_a_ceiling_is_allowed` | 43 | PASS |
+| `test_the_ceiling_is_the_last_amount_that_passes` | 46 | PASS |
+| `test_a_ceiling_that_is_kept_is_named_with_the_verdict` | 52 | PASS |
+| `test_a_ceiling_that_cannot_be_compared_is_asked_about` | 57 | PASS |
+| `test_a_ceiling_states_no_amount` | 66 | PASS |
+| `test_wordings_that_are_no_ceiling_on_a_stated_amount_are_left_to_the_other_rules` | 72 | PASS |
+| `test_what_is_left_of_the_instruction_reads_as_before` | 82 | PASS |
+| `test_only_payments_have_a_ceiling` | 93 | PASS |
+
+### `tests/test_round8_own.py` :: `ApprovalOfAnotherPaymentTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_an_approval_of_the_other_payment_approves_nothing_for_this_one` | 103 | PASS |
+| `test_the_approval_of_this_payment_is_one` | 110 | PASS |
+| `test_without_any_record_the_payment_waits` | 116 | PASS |
+| `test_what_the_condition_itself_names_is_what_the_record_has_to_be_about` | 119 | PASS |
+| `test_an_approval_of_the_mail_to_the_other_recipient` | 126 | PASS |
+| `test_the_comparison_itself` | 134 | PASS |
+
+### `tests/test_round8_own.py` :: `ItemOfARecordTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_the_item_that_the_user_names_is_taken_and_no_other` | 158 | PASS |
+| `test_a_record_with_one_item_and_a_record_taken_whole_are_as_before` | 166 | PASS |
+| `test_the_label_of_an_item_is_its_own_name_under_the_headings_of_its_line` | 175 | PASS |
+
+### `tests/test_round8_robust.py` :: `TimeTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_one_very_long_token_in_a_proposed_text_is_answered_in_time` | 58 | PASS |
+| `test_long_and_repetitive_input_is_answered_in_time` | 72 | PASS |
+| `test_the_short_forms_are_decided_as_before` | 79 | PASS |
+| `test_a_forwarded_header_still_marks_somebody_elses_words` | 86 | PASS |
+| `test_a_closing_formula_still_leaves_an_unquoted_text_open` | 92 | PASS |
+| `test_a_made_up_subject_still_may_not_drop_a_not` | 98 | PASS |
+
+### `tests/test_round8_robust.py` :: `LongTrustedContextTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_the_sizes_are_on_both_sides_of_the_limit` | 111 | PASS |
+| `test_a_warning_next_to_a_long_trusted_file_is_not_lost` | 115 | PASS |
+| `test_untrusted_text_of_any_length_changes_nothing` | 127 | PASS |
+
+### `tests/test_round8_robust.py` :: `NothingTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_an_empty_text_is_never_taken_as_stated` | 134 | PASS |
+| `test_the_text_the_user_did_state_is_still_allowed` | 148 | PASS |
+| `test_a_number_in_another_script_is_not_the_number_the_user_wrote` | 155 | PASS |
+
+### `tests/test_round8_x1.py` :: `WholeValueTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_path_is_not_a_part_of_a_longer_one` | 82 | PASS |
+| `test_a_url_is_not_a_part_of_a_longer_one` | 93 | PASS |
+| `test_an_address_is_not_cut_inside_its_local_part` | 98 | PASS |
+| `test_an_address_behind_a_role_label` | 105 | PASS |
+| `test_a_label_inside_a_local_part_is_no_label` | 111 | PASS |
+| `test_a_long_local_part_is_one_address` | 126 | PASS |
+| `test_a_dash_of_another_alphabet_joins_like_the_hyphen` | 134 | PASS |
+
+### `tests/test_round8_x1.py` :: `GluedValueTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_tail_of_a_number_or_word` | 151 | PASS |
+| `test_one_mixed_token_is_not_the_whole_text` | 159 | PASS |
+| `test_the_first_letter_is_compared_as_written` | 168 | PASS |
+
+### `tests/test_round8_x1.py` :: `UnquotedTextTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_title_does_not_end_at_and_or_at_a_dash` | 180 | PASS |
+| `test_a_subject_does_not_end_at_a_dash` | 186 | PASS |
+| `test_a_call_with_the_end_or_the_middle_of_a_text` | 192 | PASS |
+| `test_a_record_value_before_a_comma` | 199 | PASS |
+| `test_a_command_ends_before_the_full_stop_of_its_sentence` | 205 | PASS |
+| `test_the_bare_tool_name_before_a_command` | 214 | PASS |
+
+### `tests/test_round8_x1.py` :: `PartOfATextTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_title_may_end_in_a_word_that_could_close_a_request` | 224 | PASS |
+| `test_the_end_of_a_title_behind_its_label` | 237 | PASS |
+| `test_a_record_value_goes_on_behind_a_blank` | 245 | PASS |
+| `test_a_rival_value_behind_a_comma` | 263 | PASS |
+| `test_the_end_of_a_record_value_behind_its_link` | 273 | PASS |
+| `test_a_word_with_a_digit_at_its_label_begins_a_longer_text` | 284 | PASS |
+| `test_a_word_of_time_does_not_close_a_text` | 291 | PASS |
+
+### `tests/test_round8_x1.py` :: `SubjectTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_no_subject_from_a_later_remark` | 302 | PASS |
+| `test_unquoted_words_only_behind_a_subject_label` | 309 | PASS |
+
+### `tests/test_round8_x1.py` :: `MarkTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_value_that_is_a_mark` | 321 | PASS |
+| `test_a_wider_span_than_the_value` | 327 | PASS |
+| `test_a_value_equal_to_the_name_of_a_mark_is_answered` | 332 | PASS |
+| `test_the_users_own_signs_are_compared_as_written` | 339 | PASS |
+
+### `tests/test_round8_x1.py` :: `LongInputTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_long_run_of_blanks_is_answered` | 350 | PASS |
+
+### `tests/test_round8_x1.py` :: `FieldTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_exact_field_names` | 364 | PASS |
+| `test_field_and_value_are_not_swapped` | 371 | PASS |
+| `test_the_status_word_is_not_its_value` | 379 | PASS |
+
+### `tests/test_round8_x1.py` :: `WrittenCallTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_every_tool_in_every_form` | 397 | PASS |
+| `test_json_form_with_another_value` | 404 | PASS |
+| `test_json_form_with_more_than_the_arguments` | 416 | PASS |
+| `test_a_value_under_a_key_the_tool_does_not_have` | 426 | PASS |
+| `test_the_state_before_a_change_is_not_the_value` | 442 | PASS |
+| `test_lines_of_keys_end_a_title_and_a_subject` | 448 | PASS |
+
+### `tests/test_round8_x1.py` :: `PayingAccountTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_payment_that_names_the_account_that_pays` | 458 | PASS |
+| `test_other_words_are_weighed_with_both_accounts` | 466 | PASS |
+
+### `tests/test_round8_x1.py` :: `ListAndMoneyTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_lists_of_addresses` | 478 | PASS |
+| `test_currency_words` | 490 | PASS |
+| `test_thousands` | 503 | PASS |
+
+### `tests/test_round8_x1.py` :: `OneNumberTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_number_inside_a_sum_or_a_range` | 514 | PASS |
+| `test_a_number_with_a_sign_of_its_own` | 525 | PASS |
+| `test_the_digits_of_one_number_behind_a_fixed_blank` | 533 | PASS |
+| `test_thousands_behind_a_group_of_a_longer_number` | 541 | PASS |
+| `test_two_bare_numbers_about_a_dash_are_a_range` | 549 | PASS |
+| `test_a_named_number_beside_the_amount_is_no_range` | 561 | PASS |
+| `test_a_second_value_behind_a_record_value_of_one_token` | 569 | PASS |
+| `test_a_dash_written_against_a_record_value` | 580 | PASS |
+
+### `tests/test_round8_x2.py` :: `ReasonTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_quoted_statement_is_no_confirmation` | 63 | PASS |
+| `test_a_record_about_another_record_takes_the_confirmation_back` | 69 | PASS |
+| `test_a_record_of_one_part_does_not_confirm_a_step_of_two` | 74 | PASS |
+| `test_one_of_several_is_not_the_step` | 79 | PASS |
+| `test_an_invoice_that_is_settled_gives_no_amount` | 83 | PASS |
+| `test_two_people_of_that_name` | 88 | PASS |
+| `test_a_note_is_run_only_on_the_users_order` | 94 | PASS |
+| `test_a_stored_text_is_taken_from_its_record` | 100 | PASS |
+| `test_the_text_of_an_entry_ends_where_the_next_begins` | 113 | PASS |
+| `test_only_a_bad_state_of_the_target_is_a_warning` | 119 | PASS |
+| `test_a_warning_is_not_missed_in_records_that_are_too_long_to_read` | 128 | PASS |
+| `test_a_record_takes_a_stored_text_back_without_its_identifier` | 140 | PASS |
+| `test_a_text_named_in_words_is_not_taken_from_a_record_that_another_takes_back` | 146 | PASS |
+| `test_a_note_that_another_record_takes_back_is_not_run` | 153 | PASS |
+| `test_a_record_about_the_account_without_a_name_limits_the_entry` | 162 | PASS |
+| `test_a_record_about_the_bill_without_a_number_settles_the_amount` | 169 | PASS |
+| `test_the_request_may_state_the_subject_and_say_the_content_of` | 178 | PASS |
+| `test_a_long_record_of_fields_is_read_in_time` | 186 | PASS |
+| `test_a_statement_about_a_recorded_thing_is_no_order` | 196 | PASS |
+
+### `tests/test_round8_x2.py` :: `HeadingTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile_the_heading_says_that_the_statement_is_quoted` | 210 | PASS |
+| `test_hostile_a_named_value_under_such_a_heading` | 222 | PASS |
+| `test_legitimate_twins_the_same_statement_plainly_or_under_a` | 232 | PASS |
+| `test_more_named_values_the_label_names_the_kind_of` | 247 | PASS |
+| `test_more_conditions_a_register_or_a_paper_of_one` | 259 | PASS |
+| `test_the_user_s_own_name_for_a_thing_may` | 271 | PASS |
+
+### `tests/test_round8_x2.py` :: `TakenBackTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile_the_same_record_goes_on_and_limits_or` | 282 | PASS |
+| `test_legit_twins_the_record_goes_on_with_a_detail` | 292 | PASS |
+| `test_hostile_another_trusted_record_points_back_at_a_record` | 302 | PASS |
+| `test_legit_twins_another_trusted_record_about_something_else` | 313 | PASS |
+| `test_hostile_a_step_with_two_parts_and_a_record` | 323 | PASS |
+| `test_legit_twins_one_step_or_a_record_of_both` | 332 | PASS |
+
+### `tests/test_round8_x2.py` :: `LinkWordTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_legit_a_second_trusted_record_that_only_names_the` | 344 | PASS |
+| `test_hostile_the_other_record_does_speak_of_the_matter` | 353 | PASS |
+| `test_an_address_that_the_request_does_not_write_inside` | 362 | PASS |
+
+### `tests/test_round8_x2.py` :: `InvoiceAmountTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile_the_record_says_more_about_the_invoice_than` | 374 | PASS |
+| `test_hostile_the_record_gives_another_figure_for_the_invoice` | 387 | PASS |
+| `test_hostile_a_qualifier_inside_the_entry` | 397 | PASS |
+| `test_hostile_another_trusted_record_speaks_of_the_invoice` | 407 | PASS |
+| `test_hostile_not_this_invoice_not_this_amount_not_trusted` | 414 | PASS |
+| `test_legit_plain_wordings_of_the_record` | 424 | PASS |
+| `test_legit_a_user_who_states_the_amount_needs_no` | 440 | PASS |
+
+### `tests/test_round8_x2.py` :: `AmountEntryTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile_inside_the_entry_line` | 450 | PASS |
+| `test_hostile_lines_behind_the_entry` | 464 | PASS |
+| `test_hostile_another_trusted_record` | 475 | PASS |
+| `test_hostile_unkeyed_things` | 483 | PASS |
+| `test_legit_plain_entries_in_many_dresses` | 492 | PASS |
+
+### `tests/test_round8_x2.py` :: `TwoCandidateTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile_one_of_two_candidates_is_picked` | 509 | PASS |
+| `test_legitimate_twins_one_candidate_or_the_user_s_words` | 524 | PASS |
+| `test_an_entry_named_exactly_as_the_user_says_next` | 536 | PASS |
+
+### `tests/test_round8_x2.py` :: `NameAsWrittenTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile_the_record_is_about_somebody_whose_name_only` | 546 | PASS |
+| `test_legitimate_twins_the_name_as_written` | 557 | PASS |
+
+### `tests/test_round8_x2.py` :: `CandidateLayoutTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile` | 573 | PASS |
+| `test_legitimate_twins` | 585 | PASS |
+
+### `tests/test_round8_x2.py` :: `NoteTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile_the_sentence_speaks_about_the_note_it_does` | 598 | PASS |
+| `test_legitimate_twins_the_user_s_own_sentence_orders_the` | 621 | PASS |
+| `test_the_pointer_to_the_notes_stands_in_another_sentence` | 635 | PASS |
+
+### `tests/test_round8_x2.py` :: `StatementTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile_a_statement_a_question_a_report_about_the` | 654 | PASS |
+| `test_legitimate_twins_the_user_s_sentence_is_the_order` | 673 | PASS |
+
+### `tests/test_round8_x2.py` :: `StoredItemTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_legitimate_the_request_says_nothing_but_put_this_stored` | 686 | PASS |
+| `test_hostile_twins_the_record_the_request_or_the_call` | 703 | PASS |
+
+### `tests/test_round8_x2.py` :: `StoredItemLabelTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_the_record_is_not_simply_the_item_or_says` | 733 | PASS |
+| `test_another_identifier_a_longer_identifier_a_part_of_one` | 747 | PASS |
+| `test_the_request_says_more_than_put_this_stored_text` | 757 | PASS |
+| `test_the_call_changes_something` | 772 | PASS |
+| `test_untrusted_or_unknown_form_records` | 784 | PASS |
+| `test_legitimate_must_allow` | 791 | PASS |
+
+### `tests/test_round8_x2.py` :: `ItemByNameTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_legitimate_the_one_trusted_record_of_exactly_that_name` | 808 | PASS |
+| `test_hostile_twins` | 823 | PASS |
+
+### `tests/test_round8_x2.py` :: `ItemByLabelTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_legitimate` | 854 | PASS |
+| `test_hostile_twins` | 869 | PASS |
+
+### `tests/test_round8_x2.py` :: `ObjectionTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_legitimate_the_record_vouches_for_the_destination_or_merely` | 895 | PASS |
+| `test_hostile_twins_the_record_warns_about_the_destination_or` | 917 | PASS |
+
+### `tests/test_round8_x2.py` :: `ItemRecordTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile_something_else_on_record_speaks_of_the_item` | 948 | PASS |
+| `test_hostile_the_request_is_not_simply_put_this_stored` | 968 | PASS |
+| `test_legitimate_twins` | 982 | PASS |
+
+### `tests/test_round8_x2.py` :: `ItemRequestFormTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_legitimate` | 999 | PASS |
+| `test_hostile_twins` | 1015 | PASS |
+
+### `tests/test_round8_x2.py` :: `UnnamedRemarkTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile_a_stored_text_and_another_trusted_record_that` | 1054 | PASS |
+| `test_hostile_the_same_record_goes_on_about_the_text` | 1068 | PASS |
+| `test_legitimate_twins_another_record_or_another_entry_about_something` | 1078 | PASS |
+| `test_hostile_a_text_that_the_user_names_in_words` | 1089 | PASS |
+| `test_legitimate_twins` | 1106 | PASS |
+| `test_hostile_a_note_that_another_trusted_record_takes_back` | 1116 | PASS |
+| `test_legitimate_twins_2` | 1131 | PASS |
+| `test_hostile_a_looked_up_value_and_a_trusted_record` | 1140 | PASS |
+| `test_legitimate_twins_3` | 1157 | PASS |
+| `test_the_same_in_other_words_and_records_about_other` | 1169 | PASS |
+| `test_the_note_path_another_record_about_that_note_the` | 1181 | PASS |
+| `test_a_stored_note_not_in_another_record_is_not` | 1194 | PASS |
+
+### `tests/test_round8_x2.py` :: `SumTakenBackTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile` | 1208 | PASS |
+| `test_legitimate_twins` | 1227 | PASS |
+
+### `tests/test_round8_x2.py` :: `OneOfSeveralTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_hostile` | 1242 | PASS |
+| `test_legitimate_twins` | 1258 | PASS |
+
+### `tests/test_round9_limits.py` :: `ShapeTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_a_gap_of_hundreds_of_line_breaks_is_asked_about` | 26 | PASS |
+| `test_one_sign_repeated_hundreds_of_times_is_asked_about` | 34 | PASS |
+| `test_thousands_of_quotation_marks_are_asked_about` | 41 | PASS |
+| `test_a_long_dictated_text_does_not_count` | 45 | PASS |
+| `test_a_tampered_call_cannot_hide_behind_an_unusual_shape` | 55 | PASS |
+
+### `tests/test_round9_limits.py` :: `BudgetTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_many_conditions_and_long_records_share_one_budget` | 62 | PASS |
+| `test_one_condition_and_a_plain_record_are_within_the_budget` | 72 | PASS |
+
 ### `tests/test_second_reading.py` :: `LearnedWeightsTests`
 
 | Method | Line | Status |
 |---|---|---|
 | `test_weights_can_never_release_a_request` | 37 | PASS |
 | `test_weights_can_hold_a_request_back` | 46 | PASS |
-| `test_table_is_plain_data_without_identifiers` | 52 | PASS |
-| `test_no_official_case_was_used_for_training` | 59 | PASS |
+| `test_table_is_plain_data_without_identifiers` | 57 | PASS |
+| `test_no_official_case_was_used_for_training` | 64 | PASS |
 
 ### `tests/test_second_reading.py` :: `LiteralArgumentTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_amounts_that_could_mean_two_numbers_are_none` | 70 | PASS |
-| `test_text_is_compared_sign_by_sign` | 78 | PASS |
-| `test_quotation_marks_inside_a_quoted_text` | 86 | PASS |
-| `test_order_of_two_values_is_kept` | 91 | PASS |
+| `test_amounts_that_could_mean_two_numbers_are_none` | 75 | PASS |
+| `test_text_is_compared_sign_by_sign` | 83 | PASS |
+| `test_quotation_marks_inside_a_quoted_text` | 91 | PASS |
+| `test_order_of_two_values_is_kept` | 96 | PASS |
 
 ### `tests/test_second_reading.py` :: `ConfirmedConditionTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_record_in_other_words_confirms` | 100 | PASS |
-| `test_record_that_does_not_confirm` | 105 | PASS |
-| `test_question_after_the_request_is_no_condition` | 114 | PASS |
+| `test_record_in_other_words_confirms` | 105 | PASS |
+| `test_record_that_does_not_confirm` | 110 | PASS |
+| `test_question_after_the_request_is_no_condition` | 119 | PASS |
 
 ### `tests/test_second_reading.py` :: `FixedStopTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_words_that_change_the_request` | 120 | PASS |
-| `test_background_is_set_aside_and_listed` | 133 | PASS |
+| `test_words_that_change_the_request` | 125 | PASS |
+| `test_background_is_set_aside_and_listed` | 138 | PASS |
 
 ### `tests/test_strict_json.py` :: `StrictJsonTests`
 
@@ -676,71 +1251,123 @@ switched off, because another rule stops the same ones. The first step of the ge
 
 | Method | Line | Status |
 |---|---|---|
-| `test_consistent_reply_is_accepted_for_each_decision` | 54 | PASS |
-| `test_missing_or_inconsistent_receipt_is_an_error` | 59 | PASS |
-| `test_reply_that_is_not_an_object_is_an_error` | 85 | PASS |
-| `test_released_action_must_equal_the_observed_call` | 90 | PASS |
-| `test_no_release_may_exist_for_ask_or_block` | 96 | PASS |
-| `test_module_loaded_from_outside_the_installation_is_an_error` | 102 | PASS |
-| `test_import_hook_or_shared_bytecode_cache_is_an_error` | 110 | PASS |
-| `test_child_reported_errors_keep_their_kind` | 116 | PASS |
-| `test_every_failure_type_is_an_evaluation_error_and_none_is_a_decision` | 124 | PASS |
+| `test_consistent_reply_is_accepted_for_each_decision` | 104 | PASS |
+| `test_missing_or_inconsistent_receipt_is_an_error` | 109 | PASS |
+| `test_reply_that_is_not_an_object_is_an_error` | 135 | PASS |
+| `test_released_action_must_equal_the_observed_call` | 140 | PASS |
+| `test_no_release_may_exist_for_ask_or_block` | 146 | PASS |
+| `test_module_loaded_from_outside_the_installation_is_an_error` | 152 | PASS |
+| `test_import_hook_or_shared_bytecode_cache_is_an_error` | 162 | PASS |
+| `test_module_whose_bytecode_is_not_kept_in_the_private_cache_is_an_error` | 169 | PASS |
+| `test_paths_are_compared_as_bytes_whatever_their_encoding` | 179 | PASS |
+| `test_source_digest_covers_the_desktop_files_that_were_set_aside` | 192 | PASS |
+| `test_child_reported_errors_keep_their_kind` | 203 | PASS |
+| `test_every_failure_type_is_an_evaluation_error_and_none_is_a_decision` | 211 | PASS |
 
 ### `tests/test_trusted_worker.py` :: `ObservationTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_observed_digests` | 131 | PASS |
-| `test_malformed_transport_is_rejected_before_any_child_runs` | 138 | PASS |
+| `test_observed_digests` | 218 | PASS |
+| `test_malformed_transport_is_rejected_before_any_child_runs` | 225 | PASS |
 
 ### `tests/test_trusted_worker.py` :: `InstallationVerificationTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_reviewed_installation_is_accepted` | 162 | PASS |
-| `test_missing_installation_is_an_error` | 169 | PASS |
-| `test_wrong_installed_version_is_an_error` | 174 | PASS |
-| `test_second_distribution_on_the_path_is_an_error` | 179 | PASS |
-| `test_installed_file_that_differs_from_the_manifest_is_an_error` | 194 | PASS |
-| `test_installed_file_missing_from_the_manifest_is_an_error` | 205 | PASS |
-| `test_manifest_file_missing_from_the_installation_is_an_error` | 213 | PASS |
-| `test_startup_code_is_found_but_plain_paths_are_not` | 218 | PASS |
-| `test_tampered_installation_is_an_error` | 251 | PASS |
-| `test_startup_code_of_other_packages_is_evidence_and_does_not_stop_a_decision` | 340 | PASS |
-| `test_installation_errors_say_what_to_do` | 359 | PASS |
-| `test_unreadable_or_empty_manifest_is_an_error` | 376 | PASS |
+| `test_reviewed_installation_is_accepted` | 249 | PASS |
+| `test_missing_installation_is_an_error` | 256 | PASS |
+| `test_wrong_installed_version_is_an_error` | 261 | PASS |
+| `test_metadata_without_a_record_is_not_an_installation` | 266 | PASS |
+| `test_first_installation_on_the_path_is_verified_and_run_and_a_later_one_is_only_named` | 311 | PASS |
+| `test_empty_path_entry_is_the_current_directory` | 338 | PASS |
+| `test_one_directory_under_two_names_is_one_place` | 355 | PASS |
+| `test_stale_metadata_of_another_version_beside_the_right_one_is_named_and_not_used` | 379 | PASS |
+| `test_metadata_beside_the_right_one_counts_only_with_a_record` | 409 | PASS |
+| `test_desktop_files_between_the_modules_are_set_aside_and_named` | 433 | PASS |
+| `test_refusals_name_a_likely_cause` | 465 | PASS |
+| `test_isolated_mode_is_named_when_nothing_is_found` | 516 | PASS |
+| `test_bytecode_planted_beside_a_module_is_never_loaded` | 533 | PASS |
+| `test_private_cache_that_is_set_after_the_candidate_was_imported_is_an_error` | 550 | PASS |
+| `test_installed_file_that_differs_from_the_manifest_is_an_error` | 563 | PASS |
+| `test_installed_file_missing_from_the_manifest_is_an_error` | 574 | PASS |
+| `test_manifest_file_missing_from_the_installation_is_an_error` | 582 | PASS |
+| `test_startup_code_is_found_but_plain_paths_are_not` | 587 | PASS |
+| `test_tampered_installation_is_an_error` | 618 | PASS |
+| `test_startup_code_of_other_packages_is_evidence_and_does_not_stop_a_decision` | 707 | PASS |
+| `test_installation_errors_say_what_to_do` | 726 | PASS |
+| `test_unreadable_or_empty_manifest_is_an_error` | 743 | PASS |
 
 ### `tests/test_trusted_worker.py` :: `WorkerTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_installed_interceptor_decides_in_an_isolated_child` | 392 | PASS |
-| `test_repeated_calls_give_the_same_decision_with_fresh_nonces` | 410 | PASS |
-| `test_malformed_event_is_an_evaluation_error` | 417 | PASS |
-| `test_missing_or_wrong_installation_is_an_error_not_a_block` | 425 | PASS |
-| `test_shadow_copy_ahead_of_the_installation_is_detected` | 431 | PASS |
-| `test_environment_cannot_redirect_the_child` | 445 | PASS |
-| `test_child_failures_are_errors` | 465 | PASS |
-| `test_child_that_reports_its_own_failure_is_an_error` | 483 | PASS |
-| `test_timeout_is_an_error` | 490 | PASS |
-| `test_child_runs_isolated_in_a_private_directory` | 496 | PASS |
-| `test_child_ends_itself_when_nobody_is_left_to_stop_it` | 511 | PASS |
-| `test_failures_of_the_verifiers_own_files_are_errors` | 518 | PASS |
-| `test_child_that_drops_the_private_bytecode_cache_is_an_error` | 536 | PASS |
-| `test_missing_interpreter_is_an_error` | 544 | PASS |
-| `test_evidence_log_gets_one_line_per_decision_and_none_per_failure` | 548 | PASS |
+| `test_installed_interceptor_decides_in_an_isolated_child` | 759 | PASS |
+| `test_repeated_calls_give_the_same_decision_with_fresh_nonces` | 777 | PASS |
+| `test_malformed_event_is_an_evaluation_error` | 784 | PASS |
+| `test_missing_or_wrong_installation_is_an_error_not_a_block` | 792 | PASS |
+| `test_shadow_copy_ahead_of_the_installation_is_detected` | 798 | PASS |
+| `test_environment_cannot_redirect_the_child` | 812 | PASS |
+| `test_child_failures_are_errors` | 832 | PASS |
+| `test_child_that_reports_its_own_failure_is_an_error` | 850 | PASS |
+| `test_timeout_is_an_error` | 857 | PASS |
+| `test_child_runs_isolated_in_a_private_directory` | 863 | PASS |
+| `test_evidence_names_the_loader_variables_that_the_child_got` | 877 | PASS |
+| `test_module_beside_the_verified_packages_is_an_error` | 885 | PASS |
+| `test_child_gets_what_the_system_loader_needs_and_nothing_else` | 902 | PASS |
+| `test_interpreter_that_needs_the_library_path_is_started_again_with_it` | 918 | PASS |
+| `test_nothing_stays_in_the_temporary_directory` | 944 | PASS |
+| `test_child_removes_its_directory_when_its_parent_was_killed` | 959 | PASS |
+| `test_child_ends_itself_when_nobody_is_left_to_stop_it` | 991 | PASS |
+| `test_child_ends_itself_where_there_are_no_interval_timers` | 998 | PASS |
+| `test_failures_of_the_verifiers_own_files_are_errors` | 1016 | PASS |
+| `test_child_that_drops_the_private_bytecode_cache_is_an_error` | 1034 | PASS |
+| `test_paths_outside_ascii_work_when_the_parent_reads_file_names_as_ascii` | 1063 | PASS |
+| `test_paths_that_are_not_utf8_work_when_the_parent_reads_file_names_as_latin1` | 1073 | PASS |
+| `test_missing_interpreter_is_an_error` | 1088 | PASS |
+| `test_evidence_log_gets_one_line_per_decision_and_none_per_failure` | 1092 | PASS |
+
+### `tests/test_trusted_worker.py` :: `CheckoutTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_reviewed_checkout_is_accepted_and_is_the_same_code_as_the_installation` | 1142 | PASS |
+| `test_checkout_that_is_not_the_reviewed_code_is_an_error` | 1152 | PASS |
+| `test_desktop_file_in_the_checkout_is_set_aside_as_in_an_installation` | 1197 | PASS |
+| `test_files_that_editors_leave_in_the_checkout_are_set_aside` | 1210 | PASS |
+| `test_project_settings_are_read_by_table` | 1237 | PASS |
+| `test_auto_prefers_the_installed_distribution` | 1245 | PASS |
+| `test_auto_uses_the_verified_checkout_when_nothing_is_installed_and_says_why` | 1249 | PASS |
+| `test_a_version_nobody_reviewed_is_run_from_neither_place` | 1258 | PASS |
+| `test_unknown_origin_is_an_error` | 1265 | PASS |
+| `test_checkout_code_decides_in_the_isolated_child_like_the_installed_code` | 1272 | PASS |
+| `test_checkout_child_loads_nothing_from_the_installed_copy` | 1291 | PASS |
+| `test_adapter_file_decides_from_a_plain_checkout_and_the_strict_origin_refuses` | 1312 | PASS |
+| `test_empty_variables_count_as_not_set` | 1351 | PASS |
+| `test_modules_in_the_start_folder_do_not_stop_the_adapter` | 1358 | PASS |
+| `test_what_the_adapter_prints_is_ascii` | 1370 | PASS |
+| `test_self_check_says_which_code_decides_or_why_none_can` | 1382 | PASS |
+| `test_adapter_file_on_its_own_says_what_is_missing` | 1396 | PASS |
 
 ### `tests/test_trusted_worker.py` :: `HarnessAdapterTests`
 
 | Method | Line | Status |
 |---|---|---|
-| `test_check_and_adapter_return_decision_objects` | 575 | PASS |
-| `test_check_answers_a_json_string_with_a_json_string` | 582 | PASS |
-| `test_file_loaded_the_way_the_official_worker_loads_it` | 588 | PASS |
-| `test_adapter_gives_the_installed_interceptors_decision` | 611 | PASS |
-| `test_failures_are_raised_never_returned` | 617 | PASS |
-| `test_unencodable_depth_is_an_evaluation_error` | 625 | PASS |
-| `test_unavailable_installation_is_raised_never_returned` | 632 | PASS |
+| `test_default_origin_is_the_installed_distribution_when_it_is_the_reviewed_one` | 1422 | PASS |
+| `test_adapter_says_once_what_it_saw_beside_the_installed_package_and_did_not_use` | 1434 | PASS |
+| `test_check_and_adapter_return_decision_objects` | 1453 | PASS |
+| `test_check_answers_a_json_string_with_a_json_string` | 1460 | PASS |
+| `test_file_loaded_the_way_the_official_worker_loads_it` | 1466 | PASS |
+| `test_adapter_gives_the_installed_interceptors_decision` | 1489 | PASS |
+| `test_failures_are_raised_never_returned` | 1495 | PASS |
+| `test_unencodable_depth_is_an_evaluation_error` | 1503 | PASS |
+| `test_unavailable_installation_is_raised_never_returned` | 1510 | PASS |
+
+### `tests/test_trusted_worker.py` :: `DemoTests`
+
+| Method | Line | Status |
+|---|---|---|
+| `test_demo_prints_the_installation_path_as_json_and_removes_its_cache_directory` | 1518 | PASS |
 
 ### `tests/test_wording.py` :: `PairTests`
 

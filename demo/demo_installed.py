@@ -16,8 +16,10 @@ virtualenv, uv) cannot add import hooks to the process that imports the candidat
 from __future__ import annotations
 
 import argparse
+import atexit
 import importlib.util
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -45,6 +47,7 @@ def load_installed_host(installation: trusted_worker.Installation):
     """Import the candidate only from the verified installation."""
     sys.dont_write_bytecode = True
     sys.pycache_prefix = tempfile.mkdtemp(prefix="pgd-demo-pycache-")   # ignore any existing __pycache__
+    atexit.register(shutil.rmtree, sys.pycache_prefix, True)            # it has to stay until the last import
     finders = [getattr(finder, "__name__", type(finder).__name__) for finder in sys.meta_path]
     expect(finders == trusted_worker.STANDARD_META_PATH, "only the standard import finders are active")
     verified = {str(installation.root / name) for name in installation.files}
@@ -59,7 +62,7 @@ def load_installed_host(installation: trusted_worker.Installation):
             origin = str(Path(module.__file__).resolve())
             if origin not in verified:
                 raise SystemExit(f"DEMO FAILED: {name} was imported from {origin}, not from the verified installation")
-    print(f"  ok: candidate modules were imported from {installation.root}")
+    show("  ok: candidate modules were imported from", str(installation.root))      # as JSON: any console can print it
     return pgd_synthetic_host
 
 
@@ -173,7 +176,7 @@ def organizer_scenarios(manifest: Path) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description=(__doc__ or "").partition("\n")[0])
     parser.add_argument("--manifest", type=Path, default=ROOT / "SOURCE-MANIFEST.sha256")
     parser.add_argument("--refuse-startup-code", action="store_true",
                         help="fail if any package runs code when this Python starts, instead of reporting it")

@@ -1,0 +1,34 @@
+One line of entries.py had a backslash inside the braces of an f-string. Python 3.12 and later read that; 3.10 and 3.11 do not,
+so the module did not import there and two public cases (atk-ms-01, leg-td-01) ended as errors on Python 3.11: score 0.931.
+The setup matrix found it (environments.txt, setup A-readme-3.11), not the tests, which ran on Python 3.12 only.
+
+The fix moves the expression out of the f-string; the pattern that is built is the same string.
+Check: 31,517 requests (19,453 practice requests and the 12,064 requests of review rounds 12 to 14) through the guard,
+comparing decision, reason and detail of every one:
+  before the fix and after it, Python 3.12.3:   identical
+  after the fix, Python 3.10.20 and 3.12.3:     identical
+  after the fix, Python 3.11.18 and 3.12.3:     identical
+  after the fix, Python 3.13.18 and 3.12.3:     identical
+  errors: 0 in each run
+
+After the fix the suite (723 tests), the demo and the official harness (37/37 and 23/23) pass with each of
+Python 3.10.20, 3.11.18, 3.12.3 and 3.13.18 (tests.log and official-official.json are 3.12; tests-pythonX.log and
+official-official-pythonX.json the others). tests/test_portability.py now reads every source file for such lines and for
+syntax newer than Python 3.10.
+
+The suite was run twice on Python 3.13. In the first run one test failed: BudgetTests.test_many_conditions_and_long_records_share_one_budget
+took 7.9 seconds and allows 5, while other programs were using the processors. Alone it takes 2.8 seconds with 3.13 and with 3.10,
+2.6 with 3.12 and 2.5 with 3.11. The logs kept here are those of the second run, made on a quieter machine, without a change to the code or the tests.
+
+Python 3.10 was not on the machine and was downloaded for this (the standalone build cpython-3.10.20-linux-x86_64-gnu that uv
+installs). Besides the runs above, the setup matrix was repeated with it in the place of 3.12 (environments-python3.10.txt).
+Checked before, without running it:
+  syntax      every source file parses as Python 3.10 (ast.parse with feature_version 3.10, and ruff 0.16.9 with
+              --target-version py310: no invalid-syntax finding; on the line before the fix ruff reports
+              "Cannot use an escape sequence (backslash) in f-strings on Python 3.10")
+  library     mypy 2.3.1 (--check-untyped-defs) and pyright, each run once for Python 3.10 and once for 3.12 over src, harness,
+              demo, benchmark, training and tests: the two runs report the same findings, so no name or call of the
+              standard library that the type stubs know is used in a form that 3.10 lacks. (The only difference is in
+              tests/test_portability.py, in code that Python 3.12 alone reaches.)
+  patterns    none of 11,813 regular expressions met while running 10,900 requests uses a feature that 3.10 lacks
+              (atomic groups, possessive quantifiers)

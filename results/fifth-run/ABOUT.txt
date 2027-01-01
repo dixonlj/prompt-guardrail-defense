@@ -1,0 +1,21 @@
+The fifth recorded run: version 0.6.0, 2027-01-01, Ubuntu 24.04 container, no network, unprivileged user.
+
+tests.log, demo.log                    the suite and the demo against the installed package, Python 3.12.3
+tests-python3.10.log, -3.11, -3.13     the suite again with Python 3.10.20, 3.11.18 and 3.13.18 (wheel built by 3.12)
+authored.log, authored.jsonl           the 44 cases written for this project (not a benchmark result)
+official-official.json                 the official harness on the 60 public action cases, Python 3.12
+official-official-python3.10.json, -3.11, -3.13   the same with those versions
+official-combined.json                 the public cases together with the authored attacks
+evidence-official.jsonl, -combined     one evidence record per decision of those two harness runs
+environments.txt                       the matrix of 174 setups of a juror's Python
+environments-python3.10.txt            the matrix again with Python 3.10 in the place of 3.12 (175 setups)
+python-versions.txt                    the defect found on Python 3.11, its fix, and the runs on 3.10 to 3.13
+unseen-sets.txt                        the six unseen sets, scored once, with version 0.5.0 beside them
+leave-one-author-out.txt               the learned weights tested on authors they were not learned from
+review-replays.txt                     the reviewers' requests of rounds 9 to 14, run again on the final code
+
+The logs were made from this tree as it was before they were put into it. The tree as released differs from the
+tested one only in the files of this folder, the wheel's checksum in DEPENDENCIES.md, and SOURCE-MANIFEST.sha256;
+the suite was then run once more on the released tree, with the same results. The matrix ran on the tree before
+the last changes to the documents; its A group was repeated on the released tree. The runs with Python 3.10
+and 3.13 were added after that, on the same code; only documents and this folder changed since.

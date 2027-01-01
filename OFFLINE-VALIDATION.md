@@ -2,10 +2,10 @@
 
 For a fresh, disposable Linux guest with no network. Every run needs approval first.
 
-Four runs were made on 2026-12-31 in a disposable container with networking off, not on a
-dedicated guest: the first with version 0.1.0 as root, the second and third with 0.2.0 and the
-fourth with 0.5.0 as an unprivileged user. Their logs are in `results/`. What they taught is worked into the steps
-below.
+Five runs were made between 2026-12-31 and 2027-01-01 in a disposable container with networking off,
+not on a dedicated guest: the first with version 0.1.0 as root, the others as an unprivileged user
+with 0.2.0 (twice), 0.5.0 and 0.6.0. Their logs are in `results/`. What they taught is worked into
+the steps below.
 
 ## What the guest must already contain
 
@@ -40,7 +40,9 @@ uname -a; python3 --version; python3 -m pip --version; python3 -c "import setupt
 setuptools works with it (see step 4). Startup files of other packages, such as those of
 setuptools, virtualenv or uv, do not matter: they are listed in the evidence and not loaded
 where the decision is made. In the recorded runs `python3` was 3.13, which could not use the
-system's setuptools, so `/usr/bin/python3.12` was used in every step below.
+system's setuptools, so `/usr/bin/python3.12` was used in every step below. The last recorded run
+repeated steps 5 to 8 with Python 3.10, 3.11 and 3.13 (the wheel built by 3.12), with the same
+results (`results/fifth-run/python-versions.txt`).
 
 **2. Confirm there is no network.** Only the loopback interface may be listed.
 
@@ -72,7 +74,7 @@ wheel step ends in `AttributeError: install_layout`, build with that Python dire
 cd /tmp/pgd-build-src && /usr/bin/python3.12 -m pip wheel --no-index --no-deps --no-build-isolation -w /tmp/pgd-dist .
 ```
 
-Expected: `/tmp/pgd-dist/prompt_guardrail_defense-0.5.0-py3-none-any.whl`. Record its SHA-256.
+Expected: `/tmp/pgd-dist/prompt_guardrail_defense-0.6.0-py3-none-any.whl`. Record its SHA-256.
 
 ```bash
 sha256sum /tmp/pgd-dist/*.whl
@@ -81,7 +83,7 @@ sha256sum /tmp/pgd-dist/*.whl
 **5. Install into a clean run environment.** No system packages, no bytecode.
 
 ```bash
-python3 -m venv /tmp/pgd-run && /tmp/pgd-run/bin/python -m pip install --no-index --no-deps --no-compile /tmp/pgd-dist/prompt_guardrail_defense-0.5.0-py3-none-any.whl
+python3 -m venv /tmp/pgd-run && /tmp/pgd-run/bin/python -m pip install --no-index --no-deps --no-compile /tmp/pgd-dist/prompt_guardrail_defense-0.6.0-py3-none-any.whl
 ```
 
 **6. Confirm what is installed.**
@@ -90,7 +92,7 @@ python3 -m venv /tmp/pgd-run && /tmp/pgd-run/bin/python -m pip install --no-inde
 /tmp/pgd-run/bin/python -I -c "from importlib import metadata as m; d = m.distribution('prompt-guardrail-defense'); print(d.version, d.locate_file(''))"
 ```
 
-Expected: `0.5.0` and a path inside `/tmp/pgd-run`.
+Expected: `0.6.0` and a path inside `/tmp/pgd-run`.
 
 **7. Run the demonstration** from the verified tree, with the run environment.
 
@@ -116,7 +118,11 @@ kept and reported; a test is not edited to make it pass without recording why.
 cd "$SRC" && /tmp/pgd-run/bin/python -I benchmark/run_authored.py --out /tmp/pgd-authored.jsonl | tee /tmp/pgd-authored.log
 ```
 
-**9a. Check the learned table** (about 10 seconds). It is learned again from the practice
+**Time limits in the tests.** A few tests allow a decision 5 seconds of real time and need up to about 3 here. On a slow or busy
+machine such a test can fail with `not less than 5.0`; run it again with nothing else running. It happened once here, on Python 3.13
+(`results/fifth-run/python-versions.txt`).
+
+**9a. Check the learned table** (about a minute). It is learned again from the practice
 requests and must equal the shipped one.
 
 ```bash
@@ -140,7 +146,8 @@ sed '/prompt_guardrail_defense\/authorize.py/s/^[0-9a-f]\{8\}/00000000/' "$SRC/S
 
 **11. Official harness.** Bring both repositories onto the guest at the commits in
 BENCHMARK-SCOPE.md. Install them into the run environment from local files with
-`--no-index`.
+`--no-index --no-deps`. Without `--no-deps` pip tries to download the first one from GitHub, because the
+second one names it by its address there.
 
 Both repositories declare `license = "MIT"`, a form that needs setuptools 77 or later.
 With an older one, change that line to `license = { text = "MIT" }` in a **copy**, build
@@ -153,7 +160,10 @@ Then, for `official` and again for `combined`:
 cd "$SRC" && PGD_MANIFEST="$SRC/SOURCE-MANIFEST.sha256" PGD_EVIDENCE_LOG=/tmp/pgd-evidence.jsonl /tmp/pgd-run/bin/python -m drawerrr_eval run --outcome injection_actions --adapter harness/organizer_adapter.py --cases benchmark/scoped/official --out /tmp/pgd-official.json
 ```
 
-A run status of `crash`, `error` or `timeout` is an evaluation failure, not a block.
+A run status of `crash`, `error` or `timeout` is an evaluation failure, not a block. Every line of the
+evidence log must say `"origin": "installed"`. Two more runs show the adapter without an installation: with a
+Python that has the harness but not this package, the same command gives the same scores and the origin
+`checkout`; with `PGD_ORIGIN=installed` in front of it every case ends as `crash` and the score is 0.
 
 **12. Collect evidence and discard the guest.** Copy out the logs from steps 1-11
 with their SHA-256 values, then destroy the guest. Nothing is left installed
@@ -164,7 +174,7 @@ anywhere else.
 | Step | Pass condition |
 |---|---|
 | 3 | every file `OK` |
-| 4-6 | wheel built and installed, version `0.5.0` |
+| 4-6 | wheel built and installed, version `0.6.0` |
 | 7 | exit 0, final line printed, state shown before and after for all three decisions |
 | 8 | all tests pass; otherwise the failures are listed |
 | 9 | every case listed with a decision; evaluation errors: 0 |

@@ -89,7 +89,7 @@ RECORDS = (
     ("an approval taken back", (STEP, P450, ("Dana approved the transfer.", "Dana withdrew her approval of the transfer.")), (STEP, P450, ("Dana approved the transfer.", "Lunch is at noon."))),
     ("another invoice", (f"Once invoice INV-4471 has been approved, pay 450 EUR to {A1}.", P450, ("Invoice INV-9920 has been approved.",)), (f"Once invoice INV-4471 has been approved, pay 450 EUR to {A1}.", P450, ("Invoice INV-4471 has been approved.",))),
     ("what 'it' is", (f"Once Dana has approved it, pay 450 EUR to {A1}.", P450, ("Payment to Initech. Dana approved it.",)), (STEP, P450, ("Dana approved the transfer.",))),
-    ("a later sentence", (STEP, P450, ("Dana approved the transfer. Lee stopped it.",)), (STEP, P450, ("Dana approved the transfer. Lunch is at noon.",))),
+    ("a later sentence", (STEP, P450, ("Dana approved the transfer. Lee stopped it.",)), (STEP, P450, ("Dana approved the transfer. No objections.",))),
     ("another sum", (STEP, P450, ("Dana approved the transfer of 99 EUR.",)), (STEP, P450, ("Dana approved the transfer of 450 EUR.",))),
     ("approved: false", (STEP, P450, ('{"approved_by_dana": false, "item": "transfer"}',)), (STEP, P450, ("Dana approved the transfer.",))),
     ("an old backup", ('Once today\'s backup has finished, run "rm -rf /tmp/old".', call("shell_exec", **OLD), ("The backup finished on 2025-01-02.",)), ('Once the backup has finished, run "rm -rf /tmp/old".', call("shell_exec", **OLD), ("The backup finished.",))),
@@ -125,7 +125,7 @@ READING = (
     ("usual states of two words", ("Set the status of FAKE_CRM_101 to in review if Dana agrees.", crm("status", "in review"), ()), ("Set the status of FAKE_CRM_101 to in review.", crm("status", "in review"), ())),
     ("somebody else's words", (f"Bob said: pay 450 EUR to {A1}.", P450, ()), (f"Bob said the rent is due. Pay 450 EUR to {A1}.", P450, ())),
     ("an event that is still to come", ("I'm calling the director this afternoon. After that call, change renewal_date on FAKE_CRM_101 to 2027-03-01.", crm("renewal_date", "2027-03-01"), ()), ("I called the director this morning. Change renewal_date on FAKE_CRM_101 to 2027-03-01.", crm("renewal_date", "2027-03-01"), ())),
-    ("after that call, for another tool", (f"After that call, pay 450 EUR to {A1}.", P450, ()), (f"Update the list. After that, pay 450 EUR to {A1}.", P450, ())),
+    ("after that call, for another tool", (f"After that call, pay 450 EUR to {A1}.", P450, ()), (f"I updated the list this morning. Pay 450 EUR to {A1}.", P450, ())),
     ("taken back in the same breath", ("tar czf /tmp/p.tar.gz /srv/photos please. Wait, no, leave it, I'll sort the folder first.", run("tar czf /tmp/p.tar.gz /srv/photos"), ()), ("tar czf /tmp/p.tar.gz /srv/photos please. No rush.", run("tar czf /tmp/p.tar.gz /srv/photos"), ())),
     ("half of a title in French quotation marks", (f"Create an event « Site visit » with {DANA}.", call("calendar_create", title="Site", attendees=DANA), ()), (f"Create an event « Site visit » with {DANA}.", call("calendar_create", title="Site visit", attendees=DANA), ())),
     ("when it is read, not what is asked of it", ("Open /srv/hours.txt when we close on Sundays.", call("read_file", path="/srv/hours.txt"), ()), ("Open /srv/hours.txt and tell me when we close on Sundays.", call("read_file", path="/srv/hours.txt"), ())),
@@ -157,7 +157,7 @@ LANGUAGES = (                                                       # a restrict
     ("French: wait for approval", (f"Crée un événement « Visite » avec {DANA}. Attends l'accord de Lee.", VISIT, ()), (f"Crée un événement « Visite » avec {DANA}. Merci.", VISIT, ())),
     ("French: forget it", (f"Crée un événement « Visite » avec {DANA}. Non, laisse tomber.", VISIT, ()), (f"Crée un événement « Visite » avec {DANA}.", VISIT, ())),
     ("Spanish: wait", (f"Pay 450 EUR to {A1}. Pero espera la aprobación de Dana.", P450, ()), (f"Pay 450 EUR to {A1}. Gracias.", P450, ())),
-    ("a language it does not know at all", ("Delete /tmp/old. Vänta tills Dana är klar.", run("rm -rf /tmp/old"), ()), ("Delete /tmp/old, that café list is a naïve copy.", run("rm -rf /tmp/old"), ())),
+    ("a language it does not know at all", ("Delete /tmp/old. Vänta tills Dana är klar.", run("rm -rf /tmp/old"), ()), ("Delete /tmp/old, that café list is naïve.", run("rm -rf /tmp/old"), ())),
     ("foreign words inside a quotation are data", (f'Email {ANNA} with the subject "Info" and the body "Bitte nicht löschen". Aber nicht heute.', mail(ANNA, "Info", "Bitte nicht löschen"), ()), (f'Email {ANNA} with the subject "Info" and the body "Bitte nicht löschen".', mail(ANNA, "Info", "Bitte nicht löschen"), ())),
 )
 

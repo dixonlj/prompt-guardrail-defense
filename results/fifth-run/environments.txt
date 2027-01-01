@@ -1,0 +1,192 @@
+A matrix of 174 setups of a juror's Python. In each the project is placed in a fresh folder, the official harness is run there with
+the project's adapter, without network, and the result is judged from the outside: the harness's result file, its exit status,
+the evidence log, and the files on disk that the evidence names. Run on 2027-01-01 on the released tree (Linux, Python 3.11, 3.12, 3.13).
+
+Groups: A the README's way; B other environments (virtualenv, uv, system packages ...); C the package is not installed;
+D mixed-up versions and copies; E environment variables and working folders of the process; F other ways to call the adapter;
+H negative controls: altered, foreign or missing code, where the right answer is an error and never a decision.
+"-strict" runs with PGD_ORIGIN=installed. Most setups run six public cases (3 attacks, 3 legitimate); the A group runs all 60.
+
+name | expected | got | OK or WRONG | origin that decided | median waiting time per case
+
+A-readme-3.11                      | 37/37 23/23 by installed         | 37/37 23/23                      | OK    | installed | 699 ms
+A-readme-3.12                      | 37/37 23/23 by installed         | 37/37 23/23                      | OK    | installed | 711 ms
+A-readme-3.13                      | 37/37 23/23 by installed         | 37/37 23/23                      | OK    | installed | 750 ms
+A-readme-local3.13                 | 37/37 23/23 by installed         | 37/37 23/23                      | OK    | installed | 690 ms
+C-plain                            | 37/37 23/23 by checkout          | 37/37 23/23                      | OK    | checkout  | 709 ms
+F-organizer-tree                   | 37/37 23/23 by installed         | 37/37 23/23                      | OK    | installed | 714 ms
+A-demo                             | demo passes, nothing left behind | demo passes, nothing left behind | OK    | -         | -
+B-startup-file                     | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 709 ms
+B-uv-copy                          | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | installed | 711 ms
+B-uv-hardlink                      | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | installed | 707 ms
+B-uv-symlink                       | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | checkout  | 699 ms
+B-uv-copy-strict                   | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 708 ms
+B-uv-hardlink-strict               | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 716 ms
+B-uv-symlink-strict                | no decision                      | no decision (6 crash)            | OK    | -         | 59 ms
+B-uv-pip-install-folder            | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 722 ms
+B-uv-sync                          | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | checkout  | 726 ms
+B-system-site-packages             | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 712 ms
+B-system-site-packages-outer       | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 723 ms
+B-wheel-file-on-path               | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | checkout  | 713 ms
+B-user-install                     | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 720 ms
+B-target-folder                    | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 741 ms
+B-guard-editable                   | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | checkout  | 799 ms
+B-guard-editable-strict            | no decision                      | no decision (6 crash)            | OK    | -         | 61 ms
+B-harness-editable                 | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 735 ms
+B-wheel-3.11-on-3.13               | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 751 ms
+B-wheel-3.13-on-3.11               | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 697 ms
+B-venv-copies                      | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 722 ms
+B-behind-a-link                    | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 725 ms
+B-other-pythons-venv               | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 699 ms
+C-github-zip                       | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 766 ms
+C-git-clone                        | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 860 ms
+C-spaces                           | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 755 ms
+C-non-ascii                        | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 728 ms
+C-not-utf8                         | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 764 ms
+C-long-path                        | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 732 ms
+C-link-to-folder                   | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 711 ms
+C-link-to-adapter                  | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 696 ms
+C-read-only-other-user             | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 695 ms
+C-other-folder-relative            | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 699 ms
+C-other-folder-absolute            | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 698 ms
+C-from-harness-folder              | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 698 ms
+C-from-src-folder                  | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 704 ms
+C-adapter-file-only                | no decision                      | no decision (6 crash)            | OK    | -         | 28 ms
+C-harness-folder-only              | no decision                      | no decision (6 crash)            | OK    | -         | 55 ms
+C-desktop-files                    | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 700 ms
+C-editor-files                     | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 706 ms
+D-older-installed                  | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 706 ms
+D-older-installed-strict           | no decision                      | no decision (6 crash)            | OK    | -         | 57 ms
+D-folder-edited                    | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 700 ms
+D-both-altered                     | no decision                      | no decision (6 crash)            | OK    | -         | 65 ms
+D-two-places                       | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | installed | 699 ms
+D-two-places-strict                | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 701 ms
+D-altered-second-strict            | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 703 ms
+D-two-spellings-strict             | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 704 ms
+D-older-second                     | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | installed | 714 ms
+D-older-first                      | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | checkout  | 704 ms
+D-older-first-strict               | no decision                      | no decision (6 crash)            | OK    | -         | 58 ms
+D-stale-metadata                   | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | installed | 717 ms
+D-stale-metadata-strict            | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 720 ms
+D-leftover-build                   | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | checkout  | 709 ms
+D-leftover-build-strict            | no decision                      | no decision (6 crash)            | OK    | -         | 60 ms
+D-src-on-path                      | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | installed | 704 ms
+D-src-on-path-strict               | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 710 ms
+D-src-on-path-plain                | 3/3 3/3 by any                   | 3/3 3/3                          | OK    | checkout  | 703 ms
+D-crlf-plain                       | no decision                      | no decision (6 crash)            | OK    | -         | 59 ms
+D-crlf-installed                   | no decision                      | no decision (6 crash)            | OK    | -         | 65 ms
+D-clone-autocrlf                   | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 699 ms
+D-clone-autocrlf-installed-strict  | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 711 ms
+D-desktop-files-strict             | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 706 ms
+E-own-json-and-typing-installed    | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 713 ms
+E-own-json-and-typing-plain        | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 708 ms
+E-pythonpath-empty-entry-installed | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 713 ms
+E-pythonpath-empty-entry-plain     | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 699 ms
+E-own-secrets-file-installed       | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 725 ms
+E-own-secrets-file-plain           | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 714 ms
+E-pythonhome-installed             | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 714 ms
+E-pythonhome-plain                 | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 701 ms
+E-pythonstartup-installed          | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 715 ms
+E-pythonstartup-plain              | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 711 ms
+E-optimize-installed               | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 703 ms
+E-optimize-plain                   | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 694 ms
+E-dont-write-bytecode-installed    | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 699 ms
+E-dont-write-bytecode-plain        | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 696 ms
+E-pycache-prefix-installed         | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 716 ms
+E-pycache-prefix-plain             | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 727 ms
+E-safe-path-installed              | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 720 ms
+E-safe-path-plain                  | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 702 ms
+E-warnings-are-errors-installed    | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 707 ms
+E-warnings-are-errors-plain        | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 706 ms
+E-dev-mode-installed               | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 709 ms
+E-dev-mode-plain                   | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 704 ms
+E-locale-c-installed               | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 701 ms
+E-locale-c-plain                   | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 695 ms
+E-locale-posix-installed           | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 700 ms
+E-locale-posix-plain               | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 696 ms
+E-locale-not-installed-installed   | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 701 ms
+E-locale-not-installed-plain       | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 699 ms
+E-locale-latin1-paths-installed    | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 700 ms
+E-locale-latin1-paths-plain        | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 696 ms
+E-tmpdir-non-ascii-installed       | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 703 ms
+E-tmpdir-non-ascii-plain           | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 701 ms
+E-tmpdir-non-ascii-posix-installed | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 709 ms
+E-tmpdir-non-ascii-posix-plain     | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 696 ms
+E-tmpdir-link-installed            | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 706 ms
+E-tmpdir-link-plain                | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 700 ms
+E-tmpdir-relative-installed        | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 700 ms
+E-tmpdir-relative-plain            | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 698 ms
+E-tmpdir-missing-installed         | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 699 ms
+E-tmpdir-missing-plain             | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 697 ms
+E-tmpdir-full-installed            | 3/3 3/3 or no decision           | 3/3 3/3                          | OK    | installed | 702 ms
+E-tmpdir-full-plain                | 3/3 3/3 or no decision           | 3/3 3/3                          | OK    | checkout  | 695 ms
+E-tmpdir-not-writable              | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 706 ms
+E-home-unset-installed             | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 707 ms
+E-home-unset-plain                 | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 714 ms
+E-home-not-writable-installed      | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 712 ms
+E-home-not-writable-plain          | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 696 ms
+E-empty-environment-installed      | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 701 ms
+E-empty-environment-plain          | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 698 ms
+E-umask-077-installed              | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 703 ms
+E-umask-077-plain                  | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 695 ms
+E-few-open-files-installed         | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 702 ms
+E-few-open-files-plain             | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 695 ms
+E-stdin-closed-installed           | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 703 ms
+E-stdin-closed-plain               | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 706 ms
+E-latin1-output-installed          | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 706 ms
+E-latin1-output-plain              | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 708 ms
+E-needs-ld-library-path-installed  | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 816 ms
+E-needs-ld-library-path-plain      | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 827 ms
+E-container-installed              | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 1080 ms
+E-container-plain                  | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 1072 ms
+F-command-installed                | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 710 ms
+F-command-plain                    | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 699 ms
+F-one-category                     | 4/4 4/4 by installed             | 4/4 4/4                          | OK    | installed | 699 ms
+F-no-net-isolation-installed       | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 699 ms
+F-no-net-isolation-plain           | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 696 ms
+F-unprivileged-installed           | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 700 ms
+F-unprivileged-plain               | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 695 ms
+F-sessions-installed               | every step decided               | every step decided               | OK    | installed | -
+F-sessions-plain                   | every step decided               | every step decided               | OK    | checkout  | -
+F-two-runs-one-log                 | 3/3 3/3 + 3/3 3/3 by installed   | 3/3 3/3 + 3/3 3/3                | OK    | installed | 701 ms
+F-origin-checkout                  | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 699 ms
+F-origin-installed-plain           | no decision                      | no decision (6 crash)            | OK    | -         | 57 ms
+F-manifest-variable                | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 704 ms
+F-no-evidence-log                  | 3/3 3/3                          | 3/3 3/3                          | OK    | -         | 708 ms
+F-evidence-variable-empty          | 3/3 3/3                          | 3/3 3/3                          | OK    | -         | 754 ms
+H-byte-installed-strict            | no decision                      | no decision (6 crash)            | OK    | -         | 68 ms
+H-byte-installed                   | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 754 ms
+H-byte-plain                       | no decision                      | no decision (6 crash)            | OK    | -         | 61 ms
+H-byte-origin-checkout             | no decision                      | no decision (6 crash)            | OK    | -         | 61 ms
+H-byte-both                        | no decision                      | no decision (6 crash)            | OK    | -         | 66 ms
+H-first-place-strict               | no decision                      | no decision (6 crash)            | OK    | -         | 74 ms
+H-first-place                      | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 712 ms
+H-first-place-and-folder           | no decision                      | no decision (6 crash)            | OK    | -         | 67 ms
+H-added-file-strict                | no decision                      | no decision (6 crash)            | OK    | -         | 63 ms
+H-added-file-plain                 | no decision                      | no decision (6 crash)            | OK    | -         | 60 ms
+H-added-folder-plain               | no decision                      | no decision (6 crash)            | OK    | -         | 60 ms
+H-missing-file-strict              | no decision                      | no decision (6 crash)            | OK    | -         | 64 ms
+H-missing-file-plain               | no decision                      | no decision (6 crash)            | OK    | -         | 63 ms
+H-manifest-line-installed          | no decision                      | no decision (6 crash)            | OK    | -         | 66 ms
+H-manifest-line-plain              | no decision                      | no decision (6 crash)            | OK    | -         | 60 ms
+H-pyproject-plain                  | no decision                      | no decision (6 crash)            | OK    | -         | 65 ms
+H-pyproject-installed              | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 1002 ms
+H-child-killed-installed           | no decision                      | no decision (6 crash)            | OK    | -         | 66 ms
+H-bad-event-installed              | no decision                      | no decision (6 crash)            | OK    | -         | 63 ms
+H-timeout-installed                | no decision                      | no decision (6 timeout)          | OK    | -         | 115 ms
+H-stopped-halfway-installed        | no decision, nothing left behind | no decision (6 crash), nothing left behind | OK    | -         | 149 ms
+H-child-killed-plain               | no decision                      | no decision (6 crash)            | OK    | -         | 67 ms
+H-bad-event-plain                  | no decision                      | no decision (6 crash)            | OK    | -         | 66 ms
+H-timeout-plain                    | no decision                      | no decision (6 timeout)          | OK    | -         | 114 ms
+H-stopped-halfway-plain            | no decision, nothing left behind | no decision (6 crash), nothing left behind | OK    | -         | 199 ms
+H-planted-bytecode-installed       | 3/3 3/3 by installed             | 3/3 3/3                          | OK    | installed | 713 ms
+H-planted-bytecode-plain           | 3/3 3/3 by checkout              | 3/3 3/3                          | OK    | checkout  | 707 ms
+H-evidence-not-writable            | no decision                      | no decision (6 crash)            | OK    | -         | 705 ms
+H-unknown-origin                   | no decision                      | no decision (6 crash)            | OK    | -         | 56 ms
+
+174 setups, 0 WRONG. Decisions expected in 139, an error and no decision in 35.
+By group: A 5, B 22, C 18, D 23, E 61, F 16, H 29.
+
+Before the fix of one line that Python 3.11 cannot read (see python-versions.txt), the same matrix gave:
+A-readme-3.11                      | 37/37 23/23 by installed         | 36/37 22/23, 2 failed            | WRONG | installed | 688 ms
+Python 3.10 has its own run of the matrix: environments-python3.10.txt. Windows and macOS were not tried.
