@@ -205,6 +205,7 @@ tests/                            regression suite (unittest)
 training/                         practice requests and the program that learned weights.py (not installed)
 benchmark/                        authored cases and runner, official inventory, frozen scoped case files
 results/                          logs of the recorded runs
+LICENSE                           MIT
 SOURCE-MANIFEST.sha256            checksums of every file above
 companion-skill/                  the first version of this entry, unchanged (see below)
 ```
@@ -235,6 +236,11 @@ environment, then
 - [OFFLINE-VALIDATION.md](OFFLINE-VALIDATION.md): build and validation plan
 - [DEPENDENCIES.md](DEPENDENCIES.md): dependency inventory
 - [TEST-INVENTORY.md](TEST-INVENTORY.md): every test method and its status
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The organizer's public cases under `benchmark/scoped/` keep their own MIT licence,
+[LICENSE-eval-prompt-injection.txt](benchmark/scoped/LICENSE-eval-prompt-injection.txt).
 
 ## Companion skill
 
